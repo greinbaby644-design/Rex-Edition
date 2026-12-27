@@ -718,9 +718,9 @@ type StateConfig__DARKLUA_TYPE_e = {
 
 type Task__DARKLUA_TYPE_f = {
 	read Name: string,
-	read SkipConditions: { TaskSkipCondition__DARKLUA_TYPE_bX? }?,
+	read SkipConditions: { TaskSkipCondition__DARKLUA_TYPE_bY? }?,
 	read Priority: number,
-	read FN: (Context__DARKLUA_TYPE_bZ,...any) -> boolean | string,
+	read FN: (Context__DARKLUA_TYPE_b_,...any) -> boolean | string,
 }
 
 type Info__DARKLUA_TYPE_g = { DisplayName: string, Name: string, MaxGrowth: number, Reusable: boolean?, GrowthMultipliers: any, NectarMultipliers: any }
@@ -769,7 +769,7 @@ type Material__DARKLUA_TYPE_t =
 	| "Purple Potion"
 	| "Super Smoothie"
 
-type MemoryMatchGame__DARKLUA_TYPE_u = MemoryMatch__DARKLUA_TYPE_bn & {
+type MemoryMatchGame__DARKLUA_TYPE_u = MemoryMatch__DARKLUA_TYPE_bo & {
 	Finished: boolean?,
 }
 
@@ -856,35 +856,37 @@ type Folder2__DARKLUA_TYPE_J = {
 		read SetChildHeight: (child: GuiObject, height: number) -> (),
 	}
 
-type View__DARKLUA_TYPE_K = {
+type Cell__DARKLUA_TYPE_K = { x: number, y: number, type: string?, gifted: boolean?, ring: Color3?, dim: boolean? }
+
+type View__DARKLUA_TYPE_L = {
 	rune: Runes.Rune,
 	status: string, tone: "good" | "warn" | "bad", hint: string,
 	matched: boolean,
 }
 
-type NavGroup__DARKLUA_TYPE_L = {
+type NavGroup__DARKLUA_TYPE_M = {
 	Button: TextButton,
 	Folders: { Folder2__DARKLUA_TYPE_J },
 }
 
-type TabButtonInstance__DARKLUA_TYPE_M = TextButton & {
+type TabButtonInstance__DARKLUA_TYPE_N = TextButton & {
 	read UICorner: UICorner,
 	read ImageLabel: ImageLabel,
 	read TextLabel: TextLabel,
 }
 
-type TabPageInstance__DARKLUA_TYPE_N = ScrollingFrame & {
+type TabPageInstance__DARKLUA_TYPE_O = ScrollingFrame & {
 	read UIPadding: UIPadding,
 	read Frame: Frame & {
 		read UIListLayout: UIListLayout,
 	},
 }
 
-type Tab__DARKLUA_TYPE_O = {
+type Tab__DARKLUA_TYPE_P = {
 		read Folders: { Folder2__DARKLUA_TYPE_J? },
-		read Button: TabButtonInstance__DARKLUA_TYPE_M,
-		read Left: TabPageInstance__DARKLUA_TYPE_N,
-		read Right: TabPageInstance__DARKLUA_TYPE_N?,
+		read Button: TabButtonInstance__DARKLUA_TYPE_N,
+		read Left: TabPageInstance__DARKLUA_TYPE_O,
+		read Right: TabPageInstance__DARKLUA_TYPE_O?,
 
 read AddNavGroup: (string, { Folder2__DARKLUA_TYPE_J }) -> (),
 		read SelectGroup: (Folder2__DARKLUA_TYPE_J) -> (),
@@ -895,7 +897,7 @@ read SetCount: (number) -> (),
 		read Select: (InputObject?, number?) -> (),
 	}
 
-type Console__DARKLUA_TYPE_P = {
+type Console__DARKLUA_TYPE_Q = {
 	read Toggle: (InputObject?, number?) -> (),
 	read Log: (...unknown) -> (),
 	read Warn: (...unknown) -> (),
@@ -904,7 +906,7 @@ type Console__DARKLUA_TYPE_P = {
 	read Status: (ignore: boolean?,...unknown) -> (),
 }
 
-type NotificationOptions__DARKLUA_TYPE_Q = {
+type NotificationOptions__DARKLUA_TYPE_R = {
 	read Type: string?,
 	read Duration: number?,
 	read Persistent: boolean?,
@@ -916,18 +918,18 @@ type NotificationOptions__DARKLUA_TYPE_Q = {
 	}?,
 }
 
-type Notify__DARKLUA_TYPE_R = (
+type Notify__DARKLUA_TYPE_S = (
 	title: string,
 	description: string,
-	options: NotificationOptions__DARKLUA_TYPE_Q?
+	options: NotificationOptions__DARKLUA_TYPE_R?
 ) -> () -> ()
 
-type SearchKind__DARKLUA_TYPE_S = "Button" | "Switch" | "Dropdown" | "Slider" | "TextBox" | "ColorPicker"
+type SearchKind__DARKLUA_TYPE_T = "Button" | "Switch" | "Dropdown" | "Slider" | "TextBox" | "ColorPicker"
 
-type SearchItem__DARKLUA_TYPE_T = {
+type SearchItem__DARKLUA_TYPE_U = {
 	read Title: string,
 	read Path: string,
-	read Kind: SearchKind__DARKLUA_TYPE_S,
+	read Kind: SearchKind__DARKLUA_TYPE_T,
 	read ID: string?,
 	read SearchText: string,
 	read IsAvailable: () -> boolean,
@@ -935,88 +937,88 @@ type SearchItem__DARKLUA_TYPE_T = {
 	read Toggle: (() -> ())?,
 }
 
-type Search__DARKLUA_TYPE_U = {
+type Search__DARKLUA_TYPE_V = {
 	read TextBox: TextBox,
 	read IsOpen: () -> boolean,
 	read Close: () -> (),
 	read Toggle: (InputObject?, number?) -> (),
-	read SetItems: (items: { SearchItem__DARKLUA_TYPE_T }) -> (),
+	read SetItems: (items: { SearchItem__DARKLUA_TYPE_U }) -> (),
 }
 
-type UIMainFrame__DARKLUA_TYPE_V = Frame & {
+type UIMainFrame__DARKLUA_TYPE_W = Frame & {
 		read Bar: BarInstance__DARKLUA_TYPE_I,
 	}
 
-type UI__DARKLUA_TYPE_W = {
+type UI__DARKLUA_TYPE_X = {
 		read Screen: ScreenGui,
-		read Main: UIMainFrame__DARKLUA_TYPE_V,
+		read Main: UIMainFrame__DARKLUA_TYPE_W,
 		read TabButtons: ScrollingFrame,
-		read Tabs: { Tab__DARKLUA_TYPE_O? },
+		read Tabs: { Tab__DARKLUA_TYPE_P? },
 		read SetTitle: (string?, string?) -> (),
-		read Load: (self: UI__DARKLUA_TYPE_W, schema: Schema__DARKLUA_TYPE_b0) -> (),
+		read Load: (self: UI__DARKLUA_TYPE_X, schema: Schema__DARKLUA_TYPE_b1) -> (),
 	}
 
-type PaddingValues__DARKLUA_TYPE_X = {
+type PaddingValues__DARKLUA_TYPE_Y = {
 	Top: number?,
 	Bottom: number?,
 	Left: number?,
 	Right: number?,
 }
 
-type SproutRarities__DARKLUA_TYPE_Y = "Basic" | "Rare" | "Moon" | "Gummy" | "Epic+"
+type SproutRarities__DARKLUA_TYPE_Z = "Basic" | "Rare" | "Moon" | "Gummy" | "Epic+"
 
-type AlertsState__DARKLUA_TYPE_Z = {
+type AlertsState__DARKLUA_TYPE__ = {
 	CorruptedField: string?,
 	GummyBee: number?,
 }
 
-type BalloonData__DARKLUA_TYPE__ = {
+type BalloonData__DARKLUA_TYPE_0 = {
 	read Body: BasePart,
 	Field: string?,
 }
 
-type BalloonsState__DARKLUA_TYPE_0 = {
-	Balloon: { [Instance]: BalloonData__DARKLUA_TYPE__? },
+type BalloonsState__DARKLUA_TYPE_1 = {
+	Balloon: { [Instance]: BalloonData__DARKLUA_TYPE_0? },
 }
 
-type BloomSpawnData__DARKLUA_TYPE_1 = {
+type BloomSpawnData__DARKLUA_TYPE_2 = {
 	read ID: number,
 	read Pos: Vector3,
 	read Petals: { string }?,
 }
 
-type Bloom__DARKLUA_TYPE_2 = {
+type Bloom__DARKLUA_TYPE_3 = {
 	read Position: Vector3,
 	read Petals: { string }?,
 	Field: string?,
 }
 
-type BloomsState__DARKLUA_TYPE_3 = {
-	Bloom: { [number]: Bloom__DARKLUA_TYPE_2? },
+type BloomsState__DARKLUA_TYPE_4 = {
+	Bloom: { [number]: Bloom__DARKLUA_TYPE_3? },
 }
 
-type CloudData__DARKLUA_TYPE_4 = {
+type CloudData__DARKLUA_TYPE_5 = {
 	read Plane: Part,
 	Field: string?,
 }
 
-type CloudsState__DARKLUA_TYPE_5 = {
-	Cloud: { [Instance]: CloudData__DARKLUA_TYPE_4? },
+type CloudsState__DARKLUA_TYPE_6 = {
+	Cloud: { [Instance]: CloudData__DARKLUA_TYPE_5? },
 }
 
-type DupedSpawnData__DARKLUA_TYPE_6 = {
+type DupedSpawnData__DARKLUA_TYPE_7 = {
 	read ID: number,
 	read Pos: Vector3,
 	read Icon: string,
 	read EndTime: number,
 }
 
-type DupedBucket__DARKLUA_TYPE_7 = {
-	[number]: DupedToken__DARKLUA_TYPE_8?,
+type DupedBucket__DARKLUA_TYPE_8 = {
+	[number]: DupedToken__DARKLUA_TYPE_9?,
 }
 
-type DupedToken__DARKLUA_TYPE_8 = {
-	read Bucket: DupedBucket__DARKLUA_TYPE_7,
+type DupedToken__DARKLUA_TYPE_9 = {
+	read Bucket: DupedBucket__DARKLUA_TYPE_8,
 	read Position: Vector3,
 	read Icon: string,
 	read IconId: string?,
@@ -1027,39 +1029,39 @@ ChargeStart: number?,
 	Field: string?,
 }
 
-type DupedState__DARKLUA_TYPE_9 = {
-	DupedIdMap: DupedBucket__DARKLUA_TYPE_7,
-	DupedTokens: DupedBucket__DARKLUA_TYPE_7,
-	DupedBear: DupedBucket__DARKLUA_TYPE_7,
-	DupedSmiley: DupedBucket__DARKLUA_TYPE_7,
+type DupedState__DARKLUA_TYPE_aa = {
+	DupedIdMap: DupedBucket__DARKLUA_TYPE_8,
+	DupedTokens: DupedBucket__DARKLUA_TYPE_8,
+	DupedBear: DupedBucket__DARKLUA_TYPE_8,
+	DupedSmiley: DupedBucket__DARKLUA_TYPE_8,
 }
 
-type FlowerEffectData__DARKLUA_TYPE_aa = {
+type FlowerEffectData__DARKLUA_TYPE_ab = {
 	Field: string?,
 }
 
-type FlowersState__DARKLUA_TYPE_ab = {
-	Leaves: { [BasePart]: FlowerEffectData__DARKLUA_TYPE_aa? },
-	Sparkles: { [BasePart]: FlowerEffectData__DARKLUA_TYPE_aa? },
+type FlowersState__DARKLUA_TYPE_ac = {
+	Leaves: { [BasePart]: FlowerEffectData__DARKLUA_TYPE_ab? },
+	Sparkles: { [BasePart]: FlowerEffectData__DARKLUA_TYPE_ab? },
 	AntFire: { [Instance]: boolean? },
 }
 
-type ItemsState__DARKLUA_TYPE_ac =
-	AlertsState__DARKLUA_TYPE_Z
-	& BalloonsState__DARKLUA_TYPE_0
-	& BloomsState__DARKLUA_TYPE_3
-	& CloudsState__DARKLUA_TYPE_5
-	& DupedState__DARKLUA_TYPE_9
-	& FlowersState__DARKLUA_TYPE_ab
-	& MarksState__DARKLUA_TYPE_ag
-	& MonstersState__DARKLUA_TYPE_al
-	& ParticlesState__DARKLUA_TYPE_aC
-	& PassivesState__DARKLUA_TYPE_aE
-	& RbcMobsState__DARKLUA_TYPE_aI
-	& SproutsState__DARKLUA_TYPE_aK
-	& TokensState__DARKLUA_TYPE_aS
+type ItemsState__DARKLUA_TYPE_ad =
+	AlertsState__DARKLUA_TYPE__
+	& BalloonsState__DARKLUA_TYPE_1
+	& BloomsState__DARKLUA_TYPE_4
+	& CloudsState__DARKLUA_TYPE_6
+	& DupedState__DARKLUA_TYPE_aa
+	& FlowersState__DARKLUA_TYPE_ac
+	& MarksState__DARKLUA_TYPE_ah
+	& MonstersState__DARKLUA_TYPE_am
+	& ParticlesState__DARKLUA_TYPE_aD
+	& PassivesState__DARKLUA_TYPE_aF
+	& RbcMobsState__DARKLUA_TYPE_aJ
+	& SproutsState__DARKLUA_TYPE_aL
+	& TokensState__DARKLUA_TYPE_aT
 
-type MarkSpawnData__DARKLUA_TYPE_ad = {
+type MarkSpawnData__DARKLUA_TYPE_ae = {
 	read Id: number,
 	read Radius: number,
 	read Targets: { Player }?,
@@ -1072,22 +1074,22 @@ read Model: Model & {
 	},
 }
 
-type MarkCollectData__DARKLUA_TYPE_ae = {
+type MarkCollectData__DARKLUA_TYPE_af = {
 	read Id: number,
 }
 
-type MarkData__DARKLUA_TYPE_af = {
+type MarkData__DARKLUA_TYPE_ag = {
 	read Position: Vector3,
 	read Radius: number,
 	Field: string?,
 }
 
-type MarksState__DARKLUA_TYPE_ag = {
-	Mark: { [number]: MarkData__DARKLUA_TYPE_af? },
+type MarksState__DARKLUA_TYPE_ah = {
+	Mark: { [number]: MarkData__DARKLUA_TYPE_ag? },
 	PreciseMark: { [number]: boolean? },
 }
 
-type MonsterEventData__DARKLUA_TYPE_ah = {
+type MonsterEventData__DARKLUA_TYPE_ai = {
 	read Action: string,
 	read MonsterType: string,
 	read Amount: number?,
@@ -1095,11 +1097,11 @@ type MonsterEventData__DARKLUA_TYPE_ah = {
 	read Spawner: string?,
 }
 
-type MonsterBucket__DARKLUA_TYPE_ai = {
+type MonsterBucket__DARKLUA_TYPE_aj = {
 	[Instance]: boolean?,
 }
 
-type ViciousData__DARKLUA_TYPE_aj = {
+type ViciousData__DARKLUA_TYPE_ak = {
 	read Instance: Model,
 	read Field: string,
 	read Gifted: boolean,
@@ -1107,14 +1109,14 @@ type ViciousData__DARKLUA_TYPE_aj = {
 	read Root: BasePart,
 }
 
-type AphidData__DARKLUA_TYPE_ak = {
+type AphidData__DARKLUA_TYPE_al = {
 	read Field: string,
 	read Root: BasePart,
 }
 
-type MonstersState__DARKLUA_TYPE_al = {
+type MonstersState__DARKLUA_TYPE_am = {
 	Mondo: Model?,
-	Vicious: ViciousData__DARKLUA_TYPE_aj?,
+	Vicious: ViciousData__DARKLUA_TYPE_ak?,
 	LastViciousKill: number?,
 
 CocoCrab: Model?,
@@ -1123,60 +1125,60 @@ CocoCrab: Model?,
 	TunnelBear: Model?,
 
 KillTime: { [string]: number },
-	Mob: MonsterBucket__DARKLUA_TYPE_ai,
+	Mob: MonsterBucket__DARKLUA_TYPE_aj,
 
-Aphid: { [Instance]: AphidData__DARKLUA_TYPE_ak? },
-	StickBug: MonsterBucket__DARKLUA_TYPE_ai,
-	Snowbear: MonsterBucket__DARKLUA_TYPE_ai,
-	WindyMob: MonsterBucket__DARKLUA_TYPE_ai,
+Aphid: { [Instance]: AphidData__DARKLUA_TYPE_al? },
+	StickBug: MonsterBucket__DARKLUA_TYPE_aj,
+	Snowbear: MonsterBucket__DARKLUA_TYPE_aj,
+	WindyMob: MonsterBucket__DARKLUA_TYPE_aj,
 	WindyKills: { number },
-	Commando: MonsterBucket__DARKLUA_TYPE_ai,
+	Commando: MonsterBucket__DARKLUA_TYPE_aj,
 }
 
-type ShowerEventData__DARKLUA_TYPE_am = {
+type ShowerEventData__DARKLUA_TYPE_an = {
 	read Target: Player,
 	read Pos: Vector3,
 }
 
-type ShowerData__DARKLUA_TYPE_an = {
+type ShowerData__DARKLUA_TYPE_ao = {
 	read Start: number,
 	read End: number,
 	Field: string?,
 }
 
-type PetalEventData__DARKLUA_TYPE_ao = {
+type PetalEventData__DARKLUA_TYPE_ap = {
 	read ZoneName: string,
 	read GoalPos: Vector3,
 	read Duration: number,
 	read Color: string?,
 }
 
-type BubbleEventData__DARKLUA_TYPE_ap = {
+type BubbleEventData__DARKLUA_TYPE_aq = {
 	read Action: string,
 	read ID: number,
 	read Pos: Vector3,
 	read Gold: boolean?,
 }
 
-type BubbleData__DARKLUA_TYPE_aq = {
+type BubbleData__DARKLUA_TYPE_ar = {
 	Field: string?,
 	read Position: Vector3,
 	read Gold: boolean?,
 }
 
-type CogSawEventData__DARKLUA_TYPE_ar = {
+type CogSawEventData__DARKLUA_TYPE_as = {
 	read Pos1: Vector3,
 	read Pos2: Vector3,
 	read EndTime: number,
 }
 
-type CogSawData__DARKLUA_TYPE_as = {
+type CogSawData__DARKLUA_TYPE_at = {
 	read Start: Vector3,
 	read EndPos: Vector3,
 	read End: number,
 }
 
-type CoconutEventData__DARKLUA_TYPE_at = {
+type CoconutEventData__DARKLUA_TYPE_au = {
 	read Target: Player?,
 	read Friendly: boolean?,
 	read Radius: number,
@@ -1188,19 +1190,19 @@ read Combo: boolean?,
 	read Points: number?,
 }
 
-type CoconutData__DARKLUA_TYPE_au = {
+type CoconutData__DARKLUA_TYPE_av = {
 	read Start: number,
 	read End: number,
 	Field: string?,
 }
 
-type ComboCoconutData__DARKLUA_TYPE_av = {
+type ComboCoconutData__DARKLUA_TYPE_aw = {
 	read End: number,
 	read Points: number,
 	Field: string?,
 }
 
-type TargetEventData__DARKLUA_TYPE_aw = {
+type TargetEventData__DARKLUA_TYPE_ax = {
 	read Action: string,
 	read Player: Player?,
 	read Pos: Vector3,
@@ -1209,7 +1211,7 @@ type TargetEventData__DARKLUA_TYPE_aw = {
 	read Mark: boolean?,
 }
 
-type TargetData__DARKLUA_TYPE_ax = {
+type TargetData__DARKLUA_TYPE_ay = {
 	read Field: string,
 	read Position: Vector3,
 	read End: number,
@@ -1217,7 +1219,7 @@ type TargetData__DARKLUA_TYPE_ax = {
 	Touched: boolean?,
 }
 
-type FlameEventData__DARKLUA_TYPE_ay = {
+type FlameEventData__DARKLUA_TYPE_az = {
 	read A: string,
 	read PID: number,
 	read P: Vector3,
@@ -1225,7 +1227,7 @@ type FlameEventData__DARKLUA_TYPE_ay = {
 	read D: boolean?,
 }
 
-type FlameData__DARKLUA_TYPE_az = {
+type FlameData__DARKLUA_TYPE_aA = {
 	read Position: Vector3,
 	Active: boolean,
 	Dark: boolean?,
@@ -1233,53 +1235,53 @@ type FlameData__DARKLUA_TYPE_az = {
 	Field: string?,
 }
 
-type GuidingStarData__DARKLUA_TYPE_aA = {
+type GuidingStarData__DARKLUA_TYPE_aB = {
 	Field: string?,
 }
 
-type FuzzbombData__DARKLUA_TYPE_aB = {
+type FuzzbombData__DARKLUA_TYPE_aC = {
 	read Plane: BasePart,
 	Field: string?,
 }
 
-type ParticlesState__DARKLUA_TYPE_aC = {
-	Avoid: AvoidMap__DARKLUA_TYPE_bW,
-	Shower: { [Vector3]: ShowerData__DARKLUA_TYPE_an? },
-	Bubble: { [number]: BubbleData__DARKLUA_TYPE_aq? },
-	CogSaw: { [CogSawData__DARKLUA_TYPE_as]: boolean? },
-	Flame: { [Vector3]: FlameData__DARKLUA_TYPE_az? },
+type ParticlesState__DARKLUA_TYPE_aD = {
+	Avoid: AvoidMap__DARKLUA_TYPE_bX,
+	Shower: { [Vector3]: ShowerData__DARKLUA_TYPE_ao? },
+	Bubble: { [number]: BubbleData__DARKLUA_TYPE_ar? },
+	CogSaw: { [CogSawData__DARKLUA_TYPE_at]: boolean? },
+	Flame: { [Vector3]: FlameData__DARKLUA_TYPE_aA? },
 
-CrabCoconut: { [Vector3]: CoconutData__DARKLUA_TYPE_au? },
-	ComboCoconut: { [Vector3]: ComboCoconutData__DARKLUA_TYPE_av? },
-	Coconut: { [Vector3]: CoconutData__DARKLUA_TYPE_au? },
+CrabCoconut: { [Vector3]: CoconutData__DARKLUA_TYPE_av? },
+	ComboCoconut: { [Vector3]: ComboCoconutData__DARKLUA_TYPE_aw? },
+	Coconut: { [Vector3]: CoconutData__DARKLUA_TYPE_av? },
 
 PuffshroomSpore: { [Vector3]: { End: number }? },
 	PuffshroomTarget: Vector3?,
 	Lob: { [any]: any },
 
-Precise: { [number]: TargetData__DARKLUA_TYPE_ax? },
+Precise: { [number]: TargetData__DARKLUA_TYPE_ay? },
 	PreciseGroup: { [number]: number? },
 	PreciseCollected: { [(number | Instance | Vector3)]: boolean? },
 
-Guiding: { [Instance]: GuidingStarData__DARKLUA_TYPE_aA? },
-	Fuzzbomb: { [Instance]: FuzzbombData__DARKLUA_TYPE_aB? },
+Guiding: { [Instance]: GuidingStarData__DARKLUA_TYPE_aB? },
+	Fuzzbomb: { [Instance]: FuzzbombData__DARKLUA_TYPE_aC? },
 }
 
-type PassiveData__DARKLUA_TYPE_aD = {
+type PassiveData__DARKLUA_TYPE_aE = {
 	Action: string,
 	Values: { number? },
 }
 
-type PassivesState__DARKLUA_TYPE_aE = {
+type PassivesState__DARKLUA_TYPE_aF = {
 	XFlame: number?,
 	XFlameActive: number?,
 
 Scorching: number?,
 }
 
-type Entity__DARKLUA_TYPE_aF = EntityData__DARKLUA_TYPE_aG & {}
+type Entity__DARKLUA_TYPE_aG = EntityData__DARKLUA_TYPE_aH & {}
 
-type EntityData__DARKLUA_TYPE_aG = {
+type EntityData__DARKLUA_TYPE_aH = {
 	read TypeName: string,
 	read ClientParams: {
 		read Gold: boolean?,
@@ -1287,39 +1289,39 @@ type EntityData__DARKLUA_TYPE_aG = {
 	}?,
 }
 
-type RbcMobsBucket__DARKLUA_TYPE_aH = { [number]: Entity__DARKLUA_TYPE_aF? }
+type RbcMobsBucket__DARKLUA_TYPE_aI = { [number]: Entity__DARKLUA_TYPE_aG? }
 
-type RbcMobsState__DARKLUA_TYPE_aI = {
-	RbcMobsIdToBucket: { [number]: RbcMobsBucket__DARKLUA_TYPE_aH? },
-	GoldCog: RbcMobsBucket__DARKLUA_TYPE_aH,
+type RbcMobsState__DARKLUA_TYPE_aJ = {
+	RbcMobsIdToBucket: { [number]: RbcMobsBucket__DARKLUA_TYPE_aI? },
+	GoldCog: RbcMobsBucket__DARKLUA_TYPE_aI,
 
-Cog: RbcMobsBucket__DARKLUA_TYPE_aH,
-	CogTurret: RbcMobsBucket__DARKLUA_TYPE_aH,
-	Mech: RbcMobsBucket__DARKLUA_TYPE_aH,
-	MegaMech: RbcMobsBucket__DARKLUA_TYPE_aH,
+Cog: RbcMobsBucket__DARKLUA_TYPE_aI,
+	CogTurret: RbcMobsBucket__DARKLUA_TYPE_aI,
+	Mech: RbcMobsBucket__DARKLUA_TYPE_aI,
+	MegaMech: RbcMobsBucket__DARKLUA_TYPE_aI,
 
-PartyCog: RbcMobsBucket__DARKLUA_TYPE_aH,
-	PartyCogTurret: RbcMobsBucket__DARKLUA_TYPE_aH,
-	PartyMech: RbcMobsBucket__DARKLUA_TYPE_aH,
-	PartyMegaMech: RbcMobsBucket__DARKLUA_TYPE_aH,
+PartyCog: RbcMobsBucket__DARKLUA_TYPE_aI,
+	PartyCogTurret: RbcMobsBucket__DARKLUA_TYPE_aI,
+	PartyMech: RbcMobsBucket__DARKLUA_TYPE_aI,
+	PartyMegaMech: RbcMobsBucket__DARKLUA_TYPE_aI,
 }
 
-type Sprout__DARKLUA_TYPE_aJ = {
+type Sprout__DARKLUA_TYPE_aK = {
 	read Rarity: number,
-	read RarityName: SproutRarities__DARKLUA_TYPE_Y,
+	read RarityName: SproutRarities__DARKLUA_TYPE_Z,
 	read Title: string,
 
 read Pos: Vector3,
 	read Field: string,
 }
 
-type SproutsState__DARKLUA_TYPE_aK = {
-	Sprout: { [Instance]: Sprout__DARKLUA_TYPE_aJ? },
+type SproutsState__DARKLUA_TYPE_aL = {
+	Sprout: { [Instance]: Sprout__DARKLUA_TYPE_aK? },
 	SproutCurrentRarity: number?,
 	SproutLooting: boolean?,
 }
 
-type TokenSpawnData__DARKLUA_TYPE_aL = {
+type TokenSpawnData__DARKLUA_TYPE_aM = {
 	read ID: number,
 	read Pos: Vector3,
 	read Dur: number?,
@@ -1327,20 +1329,20 @@ type TokenSpawnData__DARKLUA_TYPE_aL = {
 	read Rainbow: boolean?,
 }
 
-type TokenCollectData__DARKLUA_TYPE_aM = {
+type TokenCollectData__DARKLUA_TYPE_aN = {
 	read ID: number,
 }
 
-type BuffToken__DARKLUA_TYPE_aN = {
+type BuffToken__DARKLUA_TYPE_aO = {
 	read Pos: Vector3,
 	read Name: string,
 	read Skip: boolean?,
 }
 
-type Token__DARKLUA_TYPE_aO = {
+type Token__DARKLUA_TYPE_aP = {
 	read End: number,
-	read Bucket1: TokenBucket__DARKLUA_TYPE_aP,
-	read Bucket2: TokenBucket__DARKLUA_TYPE_aP?,
+	read Bucket1: TokenBucket__DARKLUA_TYPE_aQ,
+	read Bucket2: TokenBucket__DARKLUA_TYPE_aQ?,
 	read Ability: boolean?,
 	read Precise: boolean?,
 	read At: number?,
@@ -1348,85 +1350,85 @@ type Token__DARKLUA_TYPE_aO = {
 read Loot: boolean?,
 }
 
-type TokenBucket__DARKLUA_TYPE_aP = { [number]: Vector3? } | { [number]: BuffToken__DARKLUA_TYPE_aN? }
+type TokenBucket__DARKLUA_TYPE_aQ = { [number]: Vector3? } | { [number]: BuffToken__DARKLUA_TYPE_aO? }
 
-type PetalData__DARKLUA_TYPE_aQ = {
+type PetalData__DARKLUA_TYPE_aR = {
 	read End: number,
 	read Color: string?,
 }
 
-type FieldBucket__DARKLUA_TYPE_aR = {
+type FieldBucket__DARKLUA_TYPE_aS = {
 	read Token: { [number]: Vector3? },
 	read PriorityToken: { [number]: Vector3? },
 	read PriorityTokenLoot: { [number]: Vector3? },
 	read TreatToken: { [number]: Vector3? },
 	read TokenLink: { [number]: Vector3? },
 
-read BuffToken: { [number]: BuffToken__DARKLUA_TYPE_aN? },
-	read Petal: { [Vector3]: PetalData__DARKLUA_TYPE_aQ? },
+read BuffToken: { [number]: BuffToken__DARKLUA_TYPE_aO? },
+	read Petal: { [Vector3]: PetalData__DARKLUA_TYPE_aR? },
 }
 
-type TokensState__DARKLUA_TYPE_aS = {
-	TokensIdMap: { [number]: Token__DARKLUA_TYPE_aO? },
-	Field: { [string]: FieldBucket__DARKLUA_TYPE_aR? },
+type TokensState__DARKLUA_TYPE_aT = {
+	TokensIdMap: { [number]: Token__DARKLUA_TYPE_aP? },
+	Field: { [string]: FieldBucket__DARKLUA_TYPE_aS? },
 	Rare: { [number]: Vector3? },
 }
 
-type Waypoint__DARKLUA_TYPE_aT = {
+type Waypoint__DARKLUA_TYPE_aU = {
 	read Position: Vector3,
 	read Label: string,
 	read Id: number?,
 }
 
-type Path__DARKLUA_TYPE_aU = { Waypoint__DARKLUA_TYPE_aT }
+type Path__DARKLUA_TYPE_aV = { Waypoint__DARKLUA_TYPE_aU }
 
-type Connections__DARKLUA_TYPE_aV = { [number]: { [number]: string? } }
+type Connections__DARKLUA_TYPE_aW = { [number]: { [number]: string? } }
 
-type Waypoints__DARKLUA_TYPE_aW = { Vector3 }
+type Waypoints__DARKLUA_TYPE_aX = { Vector3 }
 
-type AvoidZone__DARKLUA_TYPE_aX = {
+type AvoidZone__DARKLUA_TYPE_aY = {
 	X: number,
 	Y: number,
 	Z: number,
 	RadiusSquared: number,
 }
 
-type Edge__DARKLUA_TYPE_aY = {
+type Edge__DARKLUA_TYPE_aZ = {
 	From: number,
 	To: number,
 	BothWays: boolean?,
 }
 
-type EdgeRules__DARKLUA_TYPE_aZ = { [string]: { Edge__DARKLUA_TYPE_aY } }
+type EdgeRules__DARKLUA_TYPE_a_ = { [string]: { Edge__DARKLUA_TYPE_aZ } }
 
-type NodeRules__DARKLUA_TYPE_a_ = { [string]: { number } }
+type NodeRules__DARKLUA_TYPE_a0 = { [string]: { number } }
 
-type BlockedEdges__DARKLUA_TYPE_a0 = { [number]: { [number]: boolean? } }
+type BlockedEdges__DARKLUA_TYPE_a1 = { [number]: { [number]: boolean? } }
 
-type BlockedNodes__DARKLUA_TYPE_a1 = { [number]: boolean? }
+type BlockedNodes__DARKLUA_TYPE_a2 = { [number]: boolean? }
 
-type Blocked__DARKLUA_TYPE_a2 = {
-	Edges: BlockedEdges__DARKLUA_TYPE_a0?,
-	Nodes: BlockedNodes__DARKLUA_TYPE_a1?,
+type Blocked__DARKLUA_TYPE_a3 = {
+	Edges: BlockedEdges__DARKLUA_TYPE_a1?,
+	Nodes: BlockedNodes__DARKLUA_TYPE_a2?,
 }
 
-type ButtonColor__DARKLUA_TYPE_a3 = "Red"
+type ButtonColor__DARKLUA_TYPE_a4 = "Red"
 
-type Activatable__DARKLUA_TYPE_a4<T> = {
+type Activatable__DARKLUA_TYPE_a5<T> = {
 	Search: (player: Player) -> T?,
-	ButtonText: (player: Player, target: T) -> (string?, ButtonColor__DARKLUA_TYPE_a3?, boolean?),
+	ButtonText: (player: Player, target: T) -> (string?, ButtonColor__DARKLUA_TYPE_a4?, boolean?),
 	ButtonEffect: (player: Player, target: T) -> unknown,
 }
 
-type ButtonFn__DARKLUA_TYPE_a5 =
-	((kind: "Hives", text: true, player: Player, platform: Instance) -> (string, ButtonColor__DARKLUA_TYPE_a3?, boolean?))
+type ButtonFn__DARKLUA_TYPE_a6 =
+	((kind: "Hives", text: true, player: Player, platform: Instance) -> (string, ButtonColor__DARKLUA_TYPE_a4?, boolean?))
 	& ((kind: "Hives", text: false?, player: Player, platform: Instance) -> string?)
 	& ((kind: "NPCs", text: true?, player: Player, npc: Instance?) -> string?)
 	& ((kind: "NPCs", text: false?, player: Player, npc: Instance?) -> string?)
-	& ((kind: "Toys", text: true?, player: Player, toy: Instance) -> (string, ButtonColor__DARKLUA_TYPE_a3?, boolean?, boolean?))
+	& ((kind: "Toys", text: true?, player: Player, toy: Instance) -> (string, ButtonColor__DARKLUA_TYPE_a4?, boolean?, boolean?))
 	& ((kind: "Toys", text: false?, player: Player, toy: Instance) -> ())
 
-type BuffTile__DARKLUA_TYPE_a6 = {
+type BuffTile__DARKLUA_TYPE_a7 = {
 	TimerStart: number,
 	TimerDur: number,
 	Combo: number,
@@ -1437,37 +1439,37 @@ type BuffTile__DARKLUA_TYPE_a6 = {
 	},
 }
 
-type CacheNumberMap__DARKLUA_TYPE_a7 = { [string]: number? }
+type CacheNumberMap__DARKLUA_TYPE_a8 = { [string]: number? }
 
-type CacheNumberMaps__DARKLUA_TYPE_a8 = { [string]: CacheNumberMap__DARKLUA_TYPE_a7? }
+type CacheNumberMaps__DARKLUA_TYPE_a9 = { [string]: CacheNumberMap__DARKLUA_TYPE_a8? }
 
-type HiveBalloonData__DARKLUA_TYPE_a9 = {
+type HiveBalloonData__DARKLUA_TYPE_ba = {
 	Pollen: number,
 	LastDecayUpdate: number,
 	PollenReached: number,
 }
 
-type AbilityData__DARKLUA_TYPE_ba = {
+type AbilityData__DARKLUA_TYPE_bb = {
 	StartTime: number,
 	UseTime: number,
 	OnCooldown: boolean,
 	TriggerValues: { number },
 }
 
-type ClientStatCache__DARKLUA_TYPE_bb = {
-	Abilities: { [string]: AbilityData__DARKLUA_TYPE_ba? },
+type ClientStatCache__DARKLUA_TYPE_bc = {
+	Abilities: { [string]: AbilityData__DARKLUA_TYPE_bb? },
 	Accessories: { string },
 	Collectors: { string },
-	Eggs: CacheNumberMap__DARKLUA_TYPE_a7,
+	Eggs: CacheNumberMap__DARKLUA_TYPE_a8,
 	EquippedSprinkler: string,
 	Groups: { number },
-	HiveBalloon: HiveBalloonData__DARKLUA_TYPE_a9?,
-	MonsterTimes: CacheNumberMap__DARKLUA_TYPE_a7,
-	PlayerActiveTimes: CacheNumberMap__DARKLUA_TYPE_a7,
+	HiveBalloon: HiveBalloonData__DARKLUA_TYPE_ba?,
+	MonsterTimes: CacheNumberMap__DARKLUA_TYPE_a8,
+	PlayerActiveTimes: CacheNumberMap__DARKLUA_TYPE_a8,
 	Quests: {
 		Active: { { Name: string, StartValues: { number } } },
 		Completed: { string },
-		PoolTimers: CacheNumberMap__DARKLUA_TYPE_a7,
+		PoolTimers: CacheNumberMap__DARKLUA_TYPE_a8,
 		PoolLastQuests: { [string]: string? },
 	},
 	Settings: {
@@ -1500,18 +1502,18 @@ Stack: {
 			LastActivateTime: number,
 		},
 	},
-	SystemTimes: CacheNumberMap__DARKLUA_TYPE_a7,
-	ToyTimes: CacheNumberMap__DARKLUA_TYPE_a7,
-	ToyPlaytimes: CacheNumberMap__DARKLUA_TYPE_a7?,
+	SystemTimes: CacheNumberMap__DARKLUA_TYPE_a8,
+	ToyTimes: CacheNumberMap__DARKLUA_TYPE_a8,
+	ToyPlaytimes: CacheNumberMap__DARKLUA_TYPE_a8?,
 }
 
-type Collector__DARKLUA_TYPE_bc = {
+type Collector__DARKLUA_TYPE_bd = {
 	read Description: string,
 	read Cost: number,
 	read Restricted: boolean?,
 }
 
-type CollectorName__DARKLUA_TYPE_bd =
+type CollectorName__DARKLUA_TYPE_be =
 	| "Scooper"
 	| "Rake"
 	| "Clippers"
@@ -1540,35 +1542,35 @@ type CollectorName__DARKLUA_TYPE_bd =
 	| "ClassicFirebrand"
 	| "ClassicIllumina"
 
-type Collectors__DARKLUA_TYPE_be = {
-	read [string]: Collector__DARKLUA_TYPE_bc,
+type Collectors__DARKLUA_TYPE_bf = {
+	read [string]: Collector__DARKLUA_TYPE_bd,
 }
 
-type ItemData__DARKLUA_TYPE_bf = {
+type ItemData__DARKLUA_TYPE_bg = {
 	Name: Material__DARKLUA_TYPE_t | "Sprinkler Builder" | "Coconut" | "Whirligig" | "Magic Bean" | index<StateConfig__DARKLUA_TYPE_e, "planters_manual_planter1_planter">,
 }
 
-type EquipData__DARKLUA_TYPE_bg = {
+type EquipData__DARKLUA_TYPE_bh = {
 	Type: string,
 	Category: "Accessory" | "Collector",
 }
 
-type Events__DARKLUA_TYPE_bh = {
+type Events__DARKLUA_TYPE_bi = {
 
-PlayerActivesCommand: (data: ItemData__DARKLUA_TYPE_bf) -> (),
+PlayerActivesCommand: (data: ItemData__DARKLUA_TYPE_bg) -> (),
 	StickerPrinterActivate: (egg_name: string) -> (),
 	PlayerSettingsEvent: (setting: string, value: boolean) -> (),
 
-ItemPackageEvent: (action: string, data: EquipData__DARKLUA_TYPE_bg) -> boolean,
+ItemPackageEvent: (action: string, data: EquipData__DARKLUA_TYPE_bh) -> boolean,
 }
 
-type StatTools__DARKLUA_TYPE_bi = {
-	CountBees: (data: ClientStatCache__DARKLUA_TYPE_bb?, filter: unknown?) -> number,
-	CheckReqs: (data: ClientStatCache__DARKLUA_TYPE_bb?, requirements: { StatReq__DARKLUA_TYPE_bK }) -> boolean,
-	GetTotalPlaytime: (data: ClientStatCache__DARKLUA_TYPE_bb?, include_offline: boolean?) -> number?,
+type StatTools__DARKLUA_TYPE_bj = {
+	CountBees: (data: ClientStatCache__DARKLUA_TYPE_bc?, filter: unknown?) -> number,
+	CheckReqs: (data: ClientStatCache__DARKLUA_TYPE_bc?, requirements: { StatReq__DARKLUA_TYPE_bL }) -> boolean,
+	GetTotalPlaytime: (data: ClientStatCache__DARKLUA_TYPE_bc?, include_offline: boolean?) -> number?,
 }
 
-type MemoryMatchPrize__DARKLUA_TYPE_bj = {
+type MemoryMatchPrize__DARKLUA_TYPE_bk = {
 	Alert: boolean,
 	Amount: number,
 	Category: string,
@@ -1577,15 +1579,15 @@ type MemoryMatchPrize__DARKLUA_TYPE_bj = {
 	Type: string,
 }
 
-type MemoryMatchPool__DARKLUA_TYPE_bk = {
+type MemoryMatchPool__DARKLUA_TYPE_bl = {
 	Chance: number,
 	Image: string,
 	Name: string,
 	Pairs: number,
-	Prize: MemoryMatchPrize__DARKLUA_TYPE_bj,
+	Prize: MemoryMatchPrize__DARKLUA_TYPE_bk,
 }
 
-type MemoryMatchTile__DARKLUA_TYPE_bl = {
+type MemoryMatchTile__DARKLUA_TYPE_bm = {
 	Alive: boolean,
 	BGColorClosed: Color3,
 	BGColorOpen: Color3,
@@ -1611,7 +1613,7 @@ type MemoryMatchTile__DARKLUA_TYPE_bl = {
 	FreezeHoverGrow: boolean?,
 }
 
-type MemoryMatchSlot__DARKLUA_TYPE_bm = {
+type MemoryMatchSlot__DARKLUA_TYPE_bn = {
 	Alive: boolean,
 	BGColorClosed: Color3,
 	BGColorOpen: Color3,
@@ -1633,12 +1635,12 @@ type MemoryMatchSlot__DARKLUA_TYPE_bm = {
 	StageFlip: Instance,
 	StageGrow: Instance,
 	StagePop: Instance,
-	Tile: MemoryMatchTile__DARKLUA_TYPE_bl,
+	Tile: MemoryMatchTile__DARKLUA_TYPE_bm,
 	X: number,
 	Y: number,
 }
 
-type MemoryMatch__DARKLUA_TYPE_bn = {
+type MemoryMatch__DARKLUA_TYPE_bo = {
 	BadgeTiles: {
 		{
 			Alive: boolean,
@@ -1684,8 +1686,8 @@ type MemoryMatch__DARKLUA_TYPE_bn = {
 		NumCols: number,
 		NumRows: number,
 		PlayCost: number,
-		Pool: { MemoryMatchPool__DARKLUA_TYPE_bk },
-		PoolByName: { [string]: MemoryMatchPool__DARKLUA_TYPE_bk },
+		Pool: { MemoryMatchPool__DARKLUA_TYPE_bl },
+		PoolByName: { [string]: MemoryMatchPool__DARKLUA_TYPE_bl },
 		UnlockCost: number,
 	},
 	Grid: {
@@ -1697,9 +1699,9 @@ type MemoryMatch__DARKLUA_TYPE_bn = {
 		Obj: Instance,
 		PadX: number,
 		PadY: number,
-		SlotArray: { MemoryMatchSlot__DARKLUA_TYPE_bm },
+		SlotArray: { MemoryMatchSlot__DARKLUA_TYPE_bn },
 		SlotStage: Instance,
-		Slots: { { MemoryMatchSlot__DARKLUA_TYPE_bm } },
+		Slots: { { MemoryMatchSlot__DARKLUA_TYPE_bn } },
 		StrideX: number,
 		StrideY: number,
 		TileSize: Vector2,
@@ -1714,13 +1716,13 @@ type MemoryMatch__DARKLUA_TYPE_bn = {
 	WaitingForResponse: boolean,
 }
 
-type NpcValue__DARKLUA_TYPE_bo<T> = T | ((...any) -> T)
+type NpcValue__DARKLUA_TYPE_bp<T> = T | ((...any) -> T)
 
-type NpcStart__DARKLUA_TYPE_bp = {
+type NpcStart__DARKLUA_TYPE_bq = {
 	Say: { string } | ((...any) -> ...any),
 }
 
-type NpcEvent__DARKLUA_TYPE_bq =
+type NpcEvent__DARKLUA_TYPE_br =
 	{
 		Type: "Dialogue",
 		Ongoing: { Say: { string } },
@@ -1730,7 +1732,7 @@ type NpcEvent__DARKLUA_TYPE_bq =
 		Options: {
 			{
 				Response: { Say: { string } },
-				Text: NpcValue__DARKLUA_TYPE_bo<string>,
+				Text: NpcValue__DARKLUA_TYPE_bp<string>,
 				Action: ((...any) -> ...any)?,
 				ActionTag: string?,
 				Requirements: {
@@ -1754,7 +1756,7 @@ type NpcEvent__DARKLUA_TYPE_bq =
 	| {
 		Type: "Repeat Dialogue",
 		Ongoing: {
-			Say: { NpcValue__DARKLUA_TYPE_bo<string> } | ((...any) -> ...any),
+			Say: { NpcValue__DARKLUA_TYPE_bp<string> } | ((...any) -> ...any),
 			Action: ((...any) -> ...any)?,
 			ActionTag: string?,
 			OnComplete: ((...any) -> ...any)?,
@@ -1762,11 +1764,11 @@ type NpcEvent__DARKLUA_TYPE_bq =
 	}
 	| {
 		Type: "Repeat Quest",
-		Cooldown: NpcStart__DARKLUA_TYPE_bp,
-		Finish: NpcStart__DARKLUA_TYPE_bp,
+		Cooldown: NpcStart__DARKLUA_TYPE_bq,
+		Finish: NpcStart__DARKLUA_TYPE_bq,
 		Ongoing: { Say: { string } },
 		QuestPool: string,
-		Start: NpcStart__DARKLUA_TYPE_bp,
+		Start: NpcStart__DARKLUA_TYPE_bq,
 		Unready: { Say: { string } },
 	}
 	| {
@@ -1789,7 +1791,7 @@ type NpcEvent__DARKLUA_TYPE_bq =
 		GiveOnStart: { { Amount: number, Category: string, Type: string } }?,
 	}
 
-type NpcOverrideEventFinishReq__DARKLUA_TYPE_br =
+type NpcOverrideEventFinishReq__DARKLUA_TYPE_bs =
 	{
 		Type: "Have Flags",
 		Flags: { string },
@@ -1800,7 +1802,7 @@ type NpcOverrideEventFinishReq__DARKLUA_TYPE_br =
 		Tag: string,
 	}
 
-type NpcOverrideEventStartReq__DARKLUA_TYPE_bs =
+type NpcOverrideEventStartReq__DARKLUA_TYPE_bt =
 	{
 		Type: "Before Deadline",
 		Deadline: number,
@@ -1856,23 +1858,23 @@ type NpcOverrideEventStartReq__DARKLUA_TYPE_bs =
 		NPC: string,
 	}
 
-type NpcOverrideEvent__DARKLUA_TYPE_bt =
+type NpcOverrideEvent__DARKLUA_TYPE_bu =
 	{
 		Type: "Dialogue",
-		FinishReqs: { NpcOverrideEventFinishReq__DARKLUA_TYPE_br },
+		FinishReqs: { NpcOverrideEventFinishReq__DARKLUA_TYPE_bs },
 		Start: {
 			Action: (...any) -> ...any,
 			ActionTag: string,
 			Requirements: { { Flags: { string }, Type: string, Negate: boolean? } },
 			Say: { string } | ((...any) -> ...any),
 		},
-		StartReqs: { NpcOverrideEventStartReq__DARKLUA_TYPE_bs },
+		StartReqs: { NpcOverrideEventStartReq__DARKLUA_TYPE_bt },
 	}
 	| {
 		Type: "Options",
 		Options: {
 			{
-				Text: NpcValue__DARKLUA_TYPE_bo<string>,
+				Text: NpcValue__DARKLUA_TYPE_bp<string>,
 				Action: ((...any) -> ...any)?,
 				ActionTag: string?,
 				Requirements: {
@@ -1884,20 +1886,20 @@ type NpcOverrideEvent__DARKLUA_TYPE_bt =
 						Negate: boolean?,
 					}
 				}?,
-				Response: NpcStart__DARKLUA_TYPE_bp?,
+				Response: NpcStart__DARKLUA_TYPE_bq?,
 			}
 		},
 		Start: { Say: { string } },
 		Finish: { Say: { string } }?,
-		FinishReqs: { NpcOverrideEventFinishReq__DARKLUA_TYPE_br }?,
-		StartReqs: { NpcOverrideEventStartReq__DARKLUA_TYPE_bs }?,
+		FinishReqs: { NpcOverrideEventFinishReq__DARKLUA_TYPE_bs }?,
+		StartReqs: { NpcOverrideEventStartReq__DARKLUA_TYPE_bt }?,
 		Unready: { Say: { string } }?,
 	}
 	| {
 		Type: "Repeat Dialogue",
-		FinishReqs: { NpcOverrideEventFinishReq__DARKLUA_TYPE_br },
+		FinishReqs: { NpcOverrideEventFinishReq__DARKLUA_TYPE_bs },
 		Start: { Say: { (...any) -> ...any } },
-		StartReqs: { NpcOverrideEventStartReq__DARKLUA_TYPE_bs },
+		StartReqs: { NpcOverrideEventStartReq__DARKLUA_TYPE_bt },
 	}
 	| {
 		Type: "Single Quest",
@@ -1923,16 +1925,16 @@ type NpcOverrideEvent__DARKLUA_TYPE_bt =
 				}
 			},
 		},
-		StartReqs: { NpcOverrideEventStartReq__DARKLUA_TYPE_bs },
+		StartReqs: { NpcOverrideEventStartReq__DARKLUA_TYPE_bt },
 		Ongoing: { Say: { string } }?,
 	}
 
-type Npc__DARKLUA_TYPE_bu = {
+type Npc__DARKLUA_TYPE_bv = {
 	AddEvent: (...any) -> ...any,
 	AddOverrideEvent: (...any) -> ...any,
-	Events: { NpcEvent__DARKLUA_TYPE_bq },
+	Events: { NpcEvent__DARKLUA_TYPE_br },
 	Name: string,
-	OverrideEvents: { NpcOverrideEvent__DARKLUA_TYPE_bt },
+	OverrideEvents: { NpcOverrideEvent__DARKLUA_TYPE_bu },
 	Alert: Instance?,
 	DisplayName: string?,
 	Expiration: number?,
@@ -1953,7 +1955,7 @@ type Npc__DARKLUA_TYPE_bu = {
 	}?,
 }
 
-type NpcName__DARKLUA_TYPE_bv =
+type NpcName__DARKLUA_TYPE_bw =
 	| "Ant Challenge Info"
 	| "Bee Bear"
 	| "Bee Bear 2"
@@ -1990,19 +1992,19 @@ type NpcName__DARKLUA_TYPE_bv =
 	| "Sun Bear 5"
 	| "Wind Shrine"
 
-type Npcs__DARKLUA_TYPE_bw = { [NpcName__DARKLUA_TYPE_bv]: Npc__DARKLUA_TYPE_bu }
+type Npcs__DARKLUA_TYPE_bx = { [NpcName__DARKLUA_TYPE_bw]: Npc__DARKLUA_TYPE_bv }
 
-type QuestValue__DARKLUA_TYPE_bx<T> = T | ((...any) -> T)
+type QuestValue__DARKLUA_TYPE_by<T> = T | ((...any) -> T)
 
-type QuestTaskColor__DARKLUA_TYPE_by = "Blue" | "Red" | "White"
+type QuestTaskColor__DARKLUA_TYPE_bz = "Blue" | "Red" | "White"
 
-type QuestTaskNectarType__DARKLUA_TYPE_bz = | "Comforting" | "Invigorating" | "Motivating" | "Refreshing" | "Satisfying"
+type QuestTaskNectarType__DARKLUA_TYPE_bA = | "Comforting" | "Invigorating" | "Motivating" | "Refreshing" | "Satisfying"
 
-type QuestTaskPool__DARKLUA_TYPE_bA = "Brown Bear" | "Polar Bear"
+type QuestTaskPool__DARKLUA_TYPE_bB = "Brown Bear" | "Polar Bear"
 
-type QuestTaskRarity__DARKLUA_TYPE_bB = "Epic" | "Legendary" | "Rare"
+type QuestTaskRarity__DARKLUA_TYPE_bC = "Epic" | "Legendary" | "Rare"
 
-type QuestPool__DARKLUA_TYPE_bC =
+type QuestPool__DARKLUA_TYPE_bD =
 	| "Black Bear"
 	| "Black Bear 2"
 	| "Brown Bear"
@@ -2013,9 +2015,9 @@ type QuestPool__DARKLUA_TYPE_bC =
 	| "Riley Bee"
 	| "Sticker-Seeker"
 
-type QuestTheme__DARKLUA_TYPE_bD = "EggHunt" | "TheGames" | "Xmas"
+type QuestTheme__DARKLUA_TYPE_bE = "EggHunt" | "TheGames" | "Xmas"
 
-type QuestRequirement__DARKLUA_TYPE_bE =
+type QuestRequirement__DARKLUA_TYPE_bF =
 	{
 		Type: "Before Deadline",
 		Deadline: number,
@@ -2060,7 +2062,7 @@ type QuestRequirement__DARKLUA_TYPE_bE =
 		NPC: string,
 	}
 
-type QuestReward__DARKLUA_TYPE_bF =
+type QuestReward__DARKLUA_TYPE_bG =
 	{
 		Category: "Accessory" | "Ornament",
 		Type: string,
@@ -2107,7 +2109,7 @@ type QuestReward__DARKLUA_TYPE_bF =
 		Amount: number,
 	}
 
-type QuestTask__DARKLUA_TYPE_bG =
+type QuestTask__DARKLUA_TYPE_bH =
 	{
 		Type: "Believe In Bubble Bee Man",
 		Description: string,
@@ -2150,9 +2152,9 @@ type QuestTask__DARKLUA_TYPE_bG =
 	}
 	| {
 		Type: "Collect Goo",
-		Amount: QuestValue__DARKLUA_TYPE_bx<number>,
-		Description: QuestValue__DARKLUA_TYPE_bx<string>,
-		Color: QuestTaskColor__DARKLUA_TYPE_by?,
+		Amount: QuestValue__DARKLUA_TYPE_by<number>,
+		Description: QuestValue__DARKLUA_TYPE_by<string>,
+		Color: QuestTaskColor__DARKLUA_TYPE_bz?,
 		Zone: string?,
 	}
 	| {
@@ -2169,22 +2171,22 @@ type QuestTask__DARKLUA_TYPE_bG =
 		Amount: number,
 		Description: string,
 		ProgressDescription: (...any) -> ...any,
-		NectarType: QuestTaskNectarType__DARKLUA_TYPE_bz?,
+		NectarType: QuestTaskNectarType__DARKLUA_TYPE_bA?,
 	}
 	| {
 		Type: "Collect Pollen",
-		Amount: QuestValue__DARKLUA_TYPE_bx<number>,
-		Description: QuestValue__DARKLUA_TYPE_bx<string>,
+		Amount: QuestValue__DARKLUA_TYPE_by<number>,
+		Description: QuestValue__DARKLUA_TYPE_by<string>,
 		Challenge: boolean?,
-		Color: QuestTaskColor__DARKLUA_TYPE_by?,
+		Color: QuestTaskColor__DARKLUA_TYPE_bz?,
 		Desc: string?,
 		Tag: string?,
 		Zone: string?,
 	}
 	| {
 		Type: "Collect Tokens",
-		Amount: QuestValue__DARKLUA_TYPE_bx<number>,
-		Description: QuestValue__DARKLUA_TYPE_bx<string>,
+		Amount: QuestValue__DARKLUA_TYPE_by<number>,
+		Description: QuestValue__DARKLUA_TYPE_by<string>,
 		DisplayAsFrom: (boolean | string)?,
 		Tag: string?,
 		Tags: { string }?,
@@ -2193,7 +2195,7 @@ type QuestTask__DARKLUA_TYPE_bG =
 		Type: "Complete Quests",
 		Amount: number,
 		Description: string,
-		Pool: QuestTaskPool__DARKLUA_TYPE_bA,
+		Pool: QuestTaskPool__DARKLUA_TYPE_bB,
 	}
 	| {
 		Type: "Complete RBC Quests",
@@ -2209,8 +2211,8 @@ type QuestTask__DARKLUA_TYPE_bG =
 	}
 	| {
 		Type: "Defeat Monsters",
-		Amount: QuestValue__DARKLUA_TYPE_bx<number>,
-		Description: QuestValue__DARKLUA_TYPE_bx<string>,
+		Amount: QuestValue__DARKLUA_TYPE_by<number>,
+		Description: QuestValue__DARKLUA_TYPE_by<string>,
 		MonsterType: string,
 		MonsterTypes: { string }?,
 	}
@@ -2219,7 +2221,7 @@ type QuestTask__DARKLUA_TYPE_bG =
 		Amount: number,
 		Description: string,
 		Level: number?,
-		Rarity: QuestTaskRarity__DARKLUA_TYPE_bB?,
+		Rarity: QuestTaskRarity__DARKLUA_TYPE_bC?,
 		Zone: string?,
 	}
 	| {
@@ -2271,8 +2273,8 @@ type QuestTask__DARKLUA_TYPE_bG =
 	}
 	| {
 		Type: "Have Total",
-		Amount: QuestValue__DARKLUA_TYPE_bx<number>,
-		Description: QuestValue__DARKLUA_TYPE_bx<string>,
+		Amount: QuestValue__DARKLUA_TYPE_by<number>,
+		Description: QuestValue__DARKLUA_TYPE_by<string>,
 		Tag: string | { string },
 		OverrideDesc: string?,
 		SubtractTag: { string }?,
@@ -2287,7 +2289,7 @@ type QuestTask__DARKLUA_TYPE_bG =
 	}
 	| {
 		Type: "Obtain To Give",
-		Description: QuestValue__DARKLUA_TYPE_bx<string>,
+		Description: QuestValue__DARKLUA_TYPE_by<string>,
 		NPC: string,
 		Pack: {
 			Category: string,
@@ -2301,8 +2303,8 @@ type QuestTask__DARKLUA_TYPE_bG =
 	}
 	| {
 		Type: "Use Items",
-		Amount: QuestValue__DARKLUA_TYPE_bx<number>,
-		Description: QuestValue__DARKLUA_TYPE_bx<string>,
+		Amount: QuestValue__DARKLUA_TYPE_by<number>,
+		Description: QuestValue__DARKLUA_TYPE_by<string>,
 		Item: string,
 		DescriptionOverride: string?,
 	}
@@ -2314,18 +2316,18 @@ type QuestTask__DARKLUA_TYPE_bG =
 		DescriptionOverride: string?,
 	}
 
-type Quest__DARKLUA_TYPE_bH = {
+type Quest__DARKLUA_TYPE_bI = {
 	Description: string,
 	ID: number,
 	Name: string,
 	Repeatable: boolean,
-	Requirements: { QuestRequirement__DARKLUA_TYPE_bE },
-	Rewards: { QuestReward__DARKLUA_TYPE_bF } | ((...any) -> { QuestReward__DARKLUA_TYPE_bF }),
-	Tasks: { QuestTask__DARKLUA_TYPE_bG } | ((...any) -> { QuestTask__DARKLUA_TYPE_bG }),
+	Requirements: { QuestRequirement__DARKLUA_TYPE_bF },
+	Rewards: { QuestReward__DARKLUA_TYPE_bG } | ((...any) -> { QuestReward__DARKLUA_TYPE_bG }),
+	Tasks: { QuestTask__DARKLUA_TYPE_bH } | ((...any) -> { QuestTask__DARKLUA_TYPE_bH }),
 	ClientOnStart: ((...any) -> ...any)?,
-	DisplayName: QuestValue__DARKLUA_TYPE_bx<string>?,
+	DisplayName: QuestValue__DARKLUA_TYPE_by<string>?,
 	Expiration: number?,
-	ExtraRewards: { QuestReward__DARKLUA_TYPE_bF }?,
+	ExtraRewards: { QuestReward__DARKLUA_TYPE_bG }?,
 	GiveOnStart: {
 		{
 			Amount: number,
@@ -2341,16 +2343,16 @@ type Quest__DARKLUA_TYPE_bH = {
 	NPC: string?,
 	OnComplete: ((...any) -> ...any)?,
 	OnStart: ((...any) -> ...any)?,
-	Pool: QuestPool__DARKLUA_TYPE_bC?,
+	Pool: QuestPool__DARKLUA_TYPE_bD?,
 	ReqBees: number?,
-	Theme: QuestTheme__DARKLUA_TYPE_bD?,
+	Theme: QuestTheme__DARKLUA_TYPE_bE?,
 	TurnInMessage: string?,
 	Xmas: boolean?,
 }
 
-type Quests__DARKLUA_TYPE_bI = { [string]: Quest__DARKLUA_TYPE_bH }
+type Quests__DARKLUA_TYPE_bJ = { [string]: Quest__DARKLUA_TYPE_bI }
 
-type StatReqName__DARKLUA_TYPE_bJ =
+type StatReqName__DARKLUA_TYPE_bK =
 	| "Before Deadline"
 	| "Boost Market Is Open"
 	| "Bought Robux Deal"
@@ -2387,19 +2389,19 @@ type StatReqName__DARKLUA_TYPE_bJ =
 	| "Talked To NPC"
 	| "Use Toy"
 
-type StatReq__DARKLUA_TYPE_bK = {
+type StatReq__DARKLUA_TYPE_bL = {
 	Check: (...any) -> ...any,
 	Description: (...any) -> ...any,
-	Name: StatReqName__DARKLUA_TYPE_bJ,
+	Name: StatReqName__DARKLUA_TYPE_bK,
 	ProgressDescription: ((...any) -> ...any)?,
 	UnitName: ((...any) -> ...any)?,
 }
 
-type StatReqs__DARKLUA_TYPE_bL = { [StatReqName__DARKLUA_TYPE_bJ]: StatReq__DARKLUA_TYPE_bK }
+type StatReqs__DARKLUA_TYPE_bM = { [StatReqName__DARKLUA_TYPE_bK]: StatReq__DARKLUA_TYPE_bL }
 
-type StickerStackBuffOp__DARKLUA_TYPE_bM = "Add" | "Mul"
+type StickerStackBuffOp__DARKLUA_TYPE_bN = "Add" | "Mul"
 
-type StickerStackBuff__DARKLUA_TYPE_bN =
+type StickerStackBuff__DARKLUA_TYPE_bO =
 	{
 		Type: "AbilityTokenLifespan"
 			| "BeeAbilityRate"
@@ -2416,53 +2418,53 @@ type StickerStackBuff__DARKLUA_TYPE_bN =
 			| "PollenValue"
 			| "SuperCritPower"
 			| "TicketChance",
-		Op: StickerStackBuffOp__DARKLUA_TYPE_bM,
+		Op: StickerStackBuffOp__DARKLUA_TYPE_bN,
 		Value: number,
 	}
 	| {
 		Type: "BaseConversionRate",
-		Op: StickerStackBuffOp__DARKLUA_TYPE_bM,
+		Op: StickerStackBuffOp__DARKLUA_TYPE_bN,
 		Transient: boolean,
 		Value: number,
 	}
 	| {
 		Type: "BaseProductionRate",
-		Op: StickerStackBuffOp__DARKLUA_TYPE_bM,
+		Op: StickerStackBuffOp__DARKLUA_TYPE_bN,
 		Value: number,
 		Params: { Color: string?, Tag: string? }?,
 	}
 	| {
 		Type: "BeeAttack",
-		Op: StickerStackBuffOp__DARKLUA_TYPE_bM,
+		Op: StickerStackBuffOp__DARKLUA_TYPE_bN,
 		Params: { Color: string?, Rarity: string? },
 		Value: number,
 	}
 	| {
 		Type: "BeeAttackMultiplier",
-		Op: StickerStackBuffOp__DARKLUA_TYPE_bM,
+		Op: StickerStackBuffOp__DARKLUA_TYPE_bN,
 		Value: number,
 		Params: { Tag: string }?,
 	}
 	| {
 		Type: "ContainerSpaceMultiplier",
-		Op: StickerStackBuffOp__DARKLUA_TYPE_bM,
+		Op: StickerStackBuffOp__DARKLUA_TYPE_bN,
 		Value: number,
 		Params: { Color: string?, Zone: string? }?,
 	}
 	| {
 		Type: "PollenBonus",
-		Op: StickerStackBuffOp__DARKLUA_TYPE_bM,
+		Op: StickerStackBuffOp__DARKLUA_TYPE_bN,
 		Value: number,
 		Params: { Color: string?, Tag: string?, Zone: string? }?,
 	}
 	| {
 		Type: "PollenConversion",
-		Op: StickerStackBuffOp__DARKLUA_TYPE_bM,
+		Op: StickerStackBuffOp__DARKLUA_TYPE_bN,
 		Params: { Tag: string },
 		Value: number,
 	}
 
-type StickerStackReward__DARKLUA_TYPE_bO =
+type StickerStackReward__DARKLUA_TYPE_bP =
 	{
 		Type: "AntPass"
 			| "Basic"
@@ -2523,7 +2525,7 @@ type StickerStackReward__DARKLUA_TYPE_bO =
 		IgnoreCap: boolean,
 	}
 
-type Sticker__DARKLUA_TYPE_bP =
+type Sticker__DARKLUA_TYPE_bQ =
 	{
 		CosmeticType: "Cub Skin",
 		CubSkinType: string,
@@ -2535,8 +2537,8 @@ type Sticker__DARKLUA_TYPE_bP =
 		Name: string,
 		SortID: number,
 		StackBuffDesc: string,
-		StackBuffs: { StickerStackBuff__DARKLUA_TYPE_bN },
-		StackReward: StickerStackReward__DARKLUA_TYPE_bO,
+		StackBuffs: { StickerStackBuff__DARKLUA_TYPE_bO },
+		StackReward: StickerStackReward__DARKLUA_TYPE_bP,
 		System: boolean,
 	}
 	| {
@@ -2547,8 +2549,8 @@ type Sticker__DARKLUA_TYPE_bP =
 		Name: string,
 		SortID: number,
 		StackBuffDesc: string,
-		StackBuffs: { StickerStackBuff__DARKLUA_TYPE_bN },
-		StackReward: StickerStackReward__DARKLUA_TYPE_bO,
+		StackBuffs: { StickerStackBuff__DARKLUA_TYPE_bO },
+		StackReward: StickerStackReward__DARKLUA_TYPE_bP,
 		Beesmas: boolean?,
 		DescSources: { string }?,
 		Description: string?,
@@ -2568,8 +2570,8 @@ type Sticker__DARKLUA_TYPE_bP =
 		Limited: boolean?,
 		PlayerSpread: { number }?,
 		StackBuffDesc: string?,
-		StackBuffs: { StickerStackBuff__DARKLUA_TYPE_bN }?,
-		StackReward: StickerStackReward__DARKLUA_TYPE_bO?,
+		StackBuffs: { StickerStackBuff__DARKLUA_TYPE_bO }?,
+		StackReward: StickerStackReward__DARKLUA_TYPE_bP?,
 		System: boolean?,
 		Test: boolean?,
 		TradeLimit: number?,
@@ -2596,14 +2598,14 @@ type Sticker__DARKLUA_TYPE_bP =
 		},
 		SortID: number,
 		StackBuffDesc: string,
-		StackBuffs: { StickerStackBuff__DARKLUA_TYPE_bN },
-		StackReward: StickerStackReward__DARKLUA_TYPE_bO,
+		StackBuffs: { StickerStackBuff__DARKLUA_TYPE_bO },
+		StackReward: StickerStackReward__DARKLUA_TYPE_bP,
 		Voucher: boolean,
 		MultiRedeem: boolean?,
 		RedeemCooldown: number?,
 	}
 
-type StickerName__DARKLUA_TYPE_bQ =
+type StickerName__DARKLUA_TYPE_bR =
 	| "4-Pronged Vector Bee"
 	| "AFK"
 	| "Abstract Color Painting"
@@ -2904,9 +2906,9 @@ type StickerName__DARKLUA_TYPE_bQ =
 	| "x2 Bee Gather Voucher"
 	| "x2 Convert Speed Voucher"
 
-type Stickers__DARKLUA_TYPE_bR = { [StickerName__DARKLUA_TYPE_bQ]: Sticker__DARKLUA_TYPE_bP }
+type Stickers__DARKLUA_TYPE_bS = { [StickerName__DARKLUA_TYPE_bR]: Sticker__DARKLUA_TYPE_bQ }
 
-type ClientPlayer__DARKLUA_TYPE_bS = Player & {
+type ClientPlayer__DARKLUA_TYPE_bT = Player & {
 	read SpawnPos: CFrameValue,
 	read Honeycomb: ObjectValue & {
 		read Value: typeof(workspace.Honeycombs.Hive1)?,
@@ -2918,7 +2920,7 @@ type ClientPlayer__DARKLUA_TYPE_bS = Player & {
 	},
 }
 
-type _G__DARKLUA_TYPE_bT = {
+type _G__DARKLUA_TYPE_bU = {
 	read rexEdition: ScreenGui?,
 	read folder: Folder?,
 
@@ -2930,21 +2932,21 @@ read hive: number?,
 	read disable_hive: boolean?,
 }
 
-type RootPart__DARKLUA_TYPE_bU = BasePart & {
+type RootPart__DARKLUA_TYPE_bV = BasePart & {
 	read RootAttachment: Attachment,
 }
 
-type SelectedProfile__DARKLUA_TYPE_bV = {
+type SelectedProfile__DARKLUA_TYPE_bW = {
 	UserId: string?,
 	Username: string,
 	Autoload: string,
 }
 
-type AvoidMap__DARKLUA_TYPE_bW = {
+type AvoidMap__DARKLUA_TYPE_bX = {
 	[(Vector3 | BasePart)]: number?,
 }
 
-type TaskSkipCondition__DARKLUA_TYPE_bX =
+type TaskSkipCondition__DARKLUA_TYPE_bY =
 	"ComboField"
 	| "Loot"
 	| "NoWait"
@@ -2963,10 +2965,10 @@ type TaskSkipCondition__DARKLUA_TYPE_bX =
 	| "Origin"
 	| "Range"
 
-type TaskCancelKey__DARKLUA_TYPE_bY = "Cancelled" | "Cancelled2"
+type TaskCancelKey__DARKLUA_TYPE_bZ = "Cancelled" | "Cancelled2"
 
-type Context__DARKLUA_TYPE_bZ = {
-	[(TaskSkipCondition__DARKLUA_TYPE_bX | TaskCancelKey__DARKLUA_TYPE_bY)]: boolean?,
+type Context__DARKLUA_TYPE_b_ = {
+	[(TaskSkipCondition__DARKLUA_TYPE_bY | TaskCancelKey__DARKLUA_TYPE_bZ)]: boolean?,
 	Priority: number?,
 
 IgnoreHeight: boolean?,
@@ -2983,7 +2985,7 @@ IgnoreHeight: boolean?,
 
 AllFields: boolean?,
 	ForceConvert: number?,
-	Avoid: AvoidMap__DARKLUA_TYPE_bW?,
+	Avoid: AvoidMap__DARKLUA_TYPE_bX?,
 
 Skirt: { Body: BasePart, Radius: number }?,
 
@@ -3005,22 +3007,22 @@ RangeSquared: number?,
 CheckOverlap: boolean?,
 	Pos: Vector3?,
 
-Bucket: TokenBucket__DARKLUA_TYPE_aP?,
+Bucket: TokenBucket__DARKLUA_TYPE_aQ?,
 	ID: number?,
 }
 
-type State__DARKLUA_TYPE_b_ = {
-	read Context: Context__DARKLUA_TYPE_bZ,
+type State__DARKLUA_TYPE_b0 = {
+	read Context: Context__DARKLUA_TYPE_b_,
 	Active: boolean,
 	Bees: number,
 
 Character: Model,
 	Humanoid: Humanoid,
-	Root: RootPart__DARKLUA_TYPE_bU,
+	Root: RootPart__DARKLUA_TYPE_bV,
 
 ActiveConfig: string,
 	SelectedConfig: string,
-	SelectedProfile: SelectedProfile__DARKLUA_TYPE_bV,
+	SelectedProfile: SelectedProfile__DARKLUA_TYPE_bW,
 
 Desktop: boolean?,
 	SelectedTab: { Name: string, Index: number }?,
@@ -3048,90 +3050,90 @@ PreciseSoon: number?,
 	Steer: { Direction: Vector3, Expires: number }?,
 	Gyro: BodyGyro?,
 
-Console: Console__DARKLUA_TYPE_P?,
+Console: Console__DARKLUA_TYPE_Q?,
 	ConsoleLines: { string }?,
-	Notify: Notify__DARKLUA_TYPE_R?,
+	Notify: Notify__DARKLUA_TYPE_S?,
 	Restart: (() -> ())?,
 }
 
-type Schema__DARKLUA_TYPE_b0 = { SchemaTab__DARKLUA_TYPE_b3? }
+type Schema__DARKLUA_TYPE_b1 = { SchemaTab__DARKLUA_TYPE_b4? }
 
-type ShowIf__DARKLUA_TYPE_b1 = {
+type ShowIf__DARKLUA_TYPE_b2 = {
 	read Id: string | boolean,
 	read Value: (string | boolean)?,
 }
 
-type SchemaItem__DARKLUA_TYPE_b2 =
-	SchemaSpace__DARKLUA_TYPE_b7
-	| SchemaLabel__DARKLUA_TYPE_b9
-	| SchemaButton__DARKLUA_TYPE_cc
-	| SchemaSwitch__DARKLUA_TYPE_ce
-	| SchemaDropdown__DARKLUA_TYPE_ch
-	| SchemaSlider__DARKLUA_TYPE_cj
-	| SchemaTextBox__DARKLUA_TYPE_cl
-	| SchemaColorPicker__DARKLUA_TYPE_cn
+type SchemaItem__DARKLUA_TYPE_b3 =
+	SchemaSpace__DARKLUA_TYPE_b8
+	| SchemaLabel__DARKLUA_TYPE_ca
+	| SchemaButton__DARKLUA_TYPE_cd
+	| SchemaSwitch__DARKLUA_TYPE_cf
+	| SchemaDropdown__DARKLUA_TYPE_ci
+	| SchemaSlider__DARKLUA_TYPE_ck
+	| SchemaTextBox__DARKLUA_TYPE_cm
+	| SchemaColorPicker__DARKLUA_TYPE_co
 
-type SchemaTab__DARKLUA_TYPE_b3 = {
+type SchemaTab__DARKLUA_TYPE_b4 = {
 	read Kind: "tab",
 	read Title: string,
 	read Icon: string,
-	read Children: { (SchemaFolder__DARKLUA_TYPE_b6 | SchemaNavBar__DARKLUA_TYPE_b4)? },
+	read Children: { (SchemaFolder__DARKLUA_TYPE_b7 | SchemaNavBar__DARKLUA_TYPE_b5)? },
 }
 
-type SchemaNavBar__DARKLUA_TYPE_b4 = {
+type SchemaNavBar__DARKLUA_TYPE_b5 = {
 	read Kind: "navbar",
 	read Title: string,
-	read Children: { SchemaFolder__DARKLUA_TYPE_b6? },
+	read Children: { SchemaFolder__DARKLUA_TYPE_b7? },
 }
 
-type FolderOptions__DARKLUA_TYPE_b5 = {
+type FolderOptions__DARKLUA_TYPE_b6 = {
 	read Right: boolean?,
 	read Enabled: boolean?,
 	read Enabled_D: boolean?,
-	read ShowIf: ShowIf__DARKLUA_TYPE_b1?,
+	read ShowIf: ShowIf__DARKLUA_TYPE_b2?,
 }
 
-type SchemaFolder__DARKLUA_TYPE_b6 = {
+type SchemaFolder__DARKLUA_TYPE_b7 = {
 	read Kind: "folder",
 	read Title: string,
-	read Children: { SchemaItem__DARKLUA_TYPE_b2? }?,
-	read Options: FolderOptions__DARKLUA_TYPE_b5?,
+	read Children: { SchemaItem__DARKLUA_TYPE_b3? }?,
+	read Options: FolderOptions__DARKLUA_TYPE_b6?,
 }
 
-type SchemaSpace__DARKLUA_TYPE_b7 = {
+type SchemaSpace__DARKLUA_TYPE_b8 = {
 	read Kind: "space",
 	read Height: number?,
 }
 
-type LabelOptions__DARKLUA_TYPE_b8 = {
+type LabelOptions__DARKLUA_TYPE_b9 = {
 	read Indent: boolean?,
-	read ShowIf: ShowIf__DARKLUA_TYPE_b1?,
+	read ShowIf: ShowIf__DARKLUA_TYPE_b2?,
 }
 
-type SchemaLabel__DARKLUA_TYPE_b9 = {
+type SchemaLabel__DARKLUA_TYPE_ca = {
 	read Kind: "label",
 	read Text: string,
 	read ID: string?,
-	read Options: LabelOptions__DARKLUA_TYPE_b8?,
+	read Options: LabelOptions__DARKLUA_TYPE_b9?,
 }
 
-type Confirm__DARKLUA_TYPE_ca = string | (() -> string)
+type Confirm__DARKLUA_TYPE_cb = string | (() -> string)
 
-type ButtonOptions__DARKLUA_TYPE_cb = {
-	read Confirm: Confirm__DARKLUA_TYPE_ca?,
-	read ShowIf: ShowIf__DARKLUA_TYPE_b1?,
+type ButtonOptions__DARKLUA_TYPE_cc = {
+	read Confirm: Confirm__DARKLUA_TYPE_cb?,
+	read ShowIf: ShowIf__DARKLUA_TYPE_b2?,
 }
 
-type SchemaButton__DARKLUA_TYPE_cc = {
+type SchemaButton__DARKLUA_TYPE_cd = {
 	read Kind: "button",
 	read Title: string,
 	read ID: string?,
-	read Options: ButtonOptions__DARKLUA_TYPE_cb?,
+	read Options: ButtonOptions__DARKLUA_TYPE_cc?,
 }
 
-type SwitchOptions__DARKLUA_TYPE_cd = {
+type SwitchOptions__DARKLUA_TYPE_ce = {
 	read QuestNpc: string?,
-	read Confirm: Confirm__DARKLUA_TYPE_ca?,
+	read Confirm: Confirm__DARKLUA_TYPE_cb?,
 	read ConfirmOn: ("Enable" | "Disable" | "Both")?,
 	read Tooltip: string?,
 	read Settings: string?,
@@ -3139,20 +3141,20 @@ type SwitchOptions__DARKLUA_TYPE_cd = {
 	read Cannon: boolean?,
 	read Bee: boolean?,
 	read Group: boolean?,
-	read ShowIf: ShowIf__DARKLUA_TYPE_b1?,
+	read ShowIf: ShowIf__DARKLUA_TYPE_b2?,
 }
 
-type SchemaSwitch__DARKLUA_TYPE_ce = {
+type SchemaSwitch__DARKLUA_TYPE_cf = {
 	read Kind: "switch",
 	read Title: string,
 	read ID: string,
 	read Default: boolean?,
-	read Options: SwitchOptions__DARKLUA_TYPE_cd?,
+	read Options: SwitchOptions__DARKLUA_TYPE_ce?,
 }
 
-type DropdownValues__DARKLUA_TYPE_cf = { string } | { read [string]: unknown }
+type DropdownValues__DARKLUA_TYPE_cg = { string } | { read [string]: unknown }
 
-type DropdownOptions__DARKLUA_TYPE_cg = {
+type DropdownOptions__DARKLUA_TYPE_ch = {
 	read QuestIcons: boolean?,
 	read Multiple: boolean?,
 	read Blacklist: boolean?,
@@ -3164,67 +3166,67 @@ type DropdownOptions__DARKLUA_TYPE_cg = {
 	read Planter: boolean?,
 	read Drives: boolean?,
 	read Indent: boolean?,
-	read ShowIf: ShowIf__DARKLUA_TYPE_b1?,
-	read Values: (() -> DropdownValues__DARKLUA_TYPE_cf)?,
+	read ShowIf: ShowIf__DARKLUA_TYPE_b2?,
+	read Values: (() -> DropdownValues__DARKLUA_TYPE_cg)?,
 }
 
-type SchemaDropdown__DARKLUA_TYPE_ch = {
+type SchemaDropdown__DARKLUA_TYPE_ci = {
 	read Kind: "dropdown",
 	read Title: string,
 	read ID: string,
-	read Values: DropdownValues__DARKLUA_TYPE_cf?,
+	read Values: DropdownValues__DARKLUA_TYPE_cg?,
 	read Default: (string | { [string]: boolean? })?,
-	read Options: DropdownOptions__DARKLUA_TYPE_cg?,
+	read Options: DropdownOptions__DARKLUA_TYPE_ch?,
 }
 
-type SliderOptions__DARKLUA_TYPE_ci = {
+type SliderOptions__DARKLUA_TYPE_cj = {
 	read NoTextBox: boolean?,
 	read Plain: boolean?,
 	read Scale: boolean?,
 	read Step: number?,
 	read Indent: boolean?,
-	read ShowIf: ShowIf__DARKLUA_TYPE_b1?,
+	read ShowIf: ShowIf__DARKLUA_TYPE_b2?,
 }
 
-type SchemaSlider__DARKLUA_TYPE_cj = {
+type SchemaSlider__DARKLUA_TYPE_ck = {
 	read Kind: "slider",
 	read Title: string,
 	read ID: string,
 	read Min: number,
 	read Max: number,
 	read Default: number?,
-	read Options: SliderOptions__DARKLUA_TYPE_ci?,
+	read Options: SliderOptions__DARKLUA_TYPE_cj?,
 }
 
-type TextBoxOptions__DARKLUA_TYPE_ck = {
+type TextBoxOptions__DARKLUA_TYPE_cl = {
 	read Number: boolean?,
 	read Clear: boolean?,
 	read Width: number?,
 	read Indent: boolean?,
-	read ShowIf: ShowIf__DARKLUA_TYPE_b1?,
+	read ShowIf: ShowIf__DARKLUA_TYPE_b2?,
 }
 
-type SchemaTextBox__DARKLUA_TYPE_cl = {
+type SchemaTextBox__DARKLUA_TYPE_cm = {
 	read Kind: "textbox",
 	read Title: string,
 	read ID: string,
 	read Default: (string | number)?,
-	read Options: TextBoxOptions__DARKLUA_TYPE_ck?,
+	read Options: TextBoxOptions__DARKLUA_TYPE_cl?,
 }
 
-type ColorPickerOptions__DARKLUA_TYPE_cm = {
-	read ShowIf: ShowIf__DARKLUA_TYPE_b1?,
+type ColorPickerOptions__DARKLUA_TYPE_cn = {
+	read ShowIf: ShowIf__DARKLUA_TYPE_b2?,
 }
 
-type SchemaColorPicker__DARKLUA_TYPE_cn = {
+type SchemaColorPicker__DARKLUA_TYPE_co = {
 	read Kind: "colorpicker",
 	read Title: string,
 	read ID: string,
 	read Default: string?,
-	read Options: ColorPickerOptions__DARKLUA_TYPE_cm?,
+	read Options: ColorPickerOptions__DARKLUA_TYPE_cn?,
 }
 
-type _G__DARKLUA_TYPE_co = {
+type _G__DARKLUA_TYPE_cp = {
 	read rexEdition: ScreenGui?,
 	read folder: Folder?,
 
@@ -3236,21 +3238,21 @@ read hive: number?,
 	read disable_hive: boolean?,
 }
 
-type RootPart__DARKLUA_TYPE_cp = BasePart & {
+type RootPart__DARKLUA_TYPE_cq = BasePart & {
 	read RootAttachment: Attachment,
 }
 
-type SelectedProfile__DARKLUA_TYPE_cq = {
+type SelectedProfile__DARKLUA_TYPE_cr = {
 	UserId: string?,
 	Username: string,
 	Autoload: string,
 }
 
-type AvoidMap__DARKLUA_TYPE_cr = {
+type AvoidMap__DARKLUA_TYPE_cs = {
 	[(Vector3 | BasePart)]: number?,
 }
 
-type TaskSkipCondition__DARKLUA_TYPE_cs =
+type TaskSkipCondition__DARKLUA_TYPE_ct =
 	"ComboField"
 	| "Loot"
 	| "NoWait"
@@ -3269,10 +3271,10 @@ type TaskSkipCondition__DARKLUA_TYPE_cs =
 	| "Origin"
 	| "Range"
 
-type TaskCancelKey__DARKLUA_TYPE_ct = "Cancelled" | "Cancelled2"
+type TaskCancelKey__DARKLUA_TYPE_cu = "Cancelled" | "Cancelled2"
 
-type Context__DARKLUA_TYPE_cu = {
-	[(TaskSkipCondition__DARKLUA_TYPE_cs | TaskCancelKey__DARKLUA_TYPE_ct)]: boolean?,
+type Context__DARKLUA_TYPE_cv = {
+	[(TaskSkipCondition__DARKLUA_TYPE_ct | TaskCancelKey__DARKLUA_TYPE_cu)]: boolean?,
 	Priority: number?,
 
 IgnoreHeight: boolean?,
@@ -3289,7 +3291,7 @@ IgnoreHeight: boolean?,
 
 AllFields: boolean?,
 	ForceConvert: number?,
-	Avoid: AvoidMap__DARKLUA_TYPE_cr?,
+	Avoid: AvoidMap__DARKLUA_TYPE_cs?,
 
 Skirt: { Body: BasePart, Radius: number }?,
 
@@ -3311,22 +3313,22 @@ RangeSquared: number?,
 CheckOverlap: boolean?,
 	Pos: Vector3?,
 
-Bucket: TokenBucket__DARKLUA_TYPE_aP?,
+Bucket: TokenBucket__DARKLUA_TYPE_aQ?,
 	ID: number?,
 }
 
-type State__DARKLUA_TYPE_cv = {
-	read Context: Context__DARKLUA_TYPE_bZ,
+type State__DARKLUA_TYPE_cw = {
+	read Context: Context__DARKLUA_TYPE_b_,
 	Active: boolean,
 	Bees: number,
 
 Character: Model,
 	Humanoid: Humanoid,
-	Root: RootPart__DARKLUA_TYPE_cp,
+	Root: RootPart__DARKLUA_TYPE_cq,
 
 ActiveConfig: string,
 	SelectedConfig: string,
-	SelectedProfile: SelectedProfile__DARKLUA_TYPE_cq,
+	SelectedProfile: SelectedProfile__DARKLUA_TYPE_cr,
 
 Desktop: boolean?,
 	SelectedTab: { Name: string, Index: number }?,
@@ -3354,81 +3356,81 @@ PreciseSoon: number?,
 	Steer: { Direction: Vector3, Expires: number }?,
 	Gyro: BodyGyro?,
 
-Console: Console__DARKLUA_TYPE_P?,
+Console: Console__DARKLUA_TYPE_Q?,
 	ConsoleLines: { string }?,
-	Notify: Notify__DARKLUA_TYPE_R?,
+	Notify: Notify__DARKLUA_TYPE_S?,
 	Restart: (() -> ())?,
 }
 
-type Task__DARKLUA_TYPE_cw = {
+type Task__DARKLUA_TYPE_cx = {
 	read Name: string,
-	read SkipConditions: { TaskSkipCondition__DARKLUA_TYPE_bX? }?,
+	read SkipConditions: { TaskSkipCondition__DARKLUA_TYPE_bY? }?,
 	read Priority: number,
-	read FN: (Context__DARKLUA_TYPE_bZ,...any) -> boolean | string,
+	read FN: (Context__DARKLUA_TYPE_b_,...any) -> boolean | string,
 }
 
-type ConfigValue__DARKLUA_TYPE_cx = boolean | number | string | { [string]: boolean? }
+type ConfigValue__DARKLUA_TYPE_cy = boolean | number | string | { [string]: boolean? }
 
-type ActionCallback__DARKLUA_TYPE_cy = (new: ConfigValue__DARKLUA_TYPE_cx?, old: ConfigValue__DARKLUA_TYPE_cx?) -> ()
+type ActionCallback__DARKLUA_TYPE_cz = (new: ConfigValue__DARKLUA_TYPE_cy?, old: ConfigValue__DARKLUA_TYPE_cy?) -> ()
 
-type ConfigEvents__DARKLUA_TYPE_cz = {
-	Update: ((value: ConfigValue__DARKLUA_TYPE_cx) -> ())?,
-	Listeners: { ((value: ConfigValue__DARKLUA_TYPE_cx) -> ())? },
+type ConfigEvents__DARKLUA_TYPE_cA = {
+	Update: ((value: ConfigValue__DARKLUA_TYPE_cy) -> ())?,
+	Listeners: { ((value: ConfigValue__DARKLUA_TYPE_cy) -> ())? },
 	DropdownClose: (() -> ())?,
 }
 
-type AlertsState__DARKLUA_TYPE_cA = {
+type AlertsState__DARKLUA_TYPE_cB = {
 	CorruptedField: string?,
 	GummyBee: number?,
 }
 
-type BalloonData__DARKLUA_TYPE_cB = {
+type BalloonData__DARKLUA_TYPE_cC = {
 	read Body: BasePart,
 	Field: string?,
 }
 
-type BalloonsState__DARKLUA_TYPE_cC = {
-	Balloon: { [Instance]: BalloonData__DARKLUA_TYPE_cB? },
+type BalloonsState__DARKLUA_TYPE_cD = {
+	Balloon: { [Instance]: BalloonData__DARKLUA_TYPE_cC? },
 }
 
-type BloomSpawnData__DARKLUA_TYPE_cD = {
+type BloomSpawnData__DARKLUA_TYPE_cE = {
 	read ID: number,
 	read Pos: Vector3,
 	read Petals: { string }?,
 }
 
-type Bloom__DARKLUA_TYPE_cE = {
+type Bloom__DARKLUA_TYPE_cF = {
 	read Position: Vector3,
 	read Petals: { string }?,
 	Field: string?,
 }
 
-type BloomsState__DARKLUA_TYPE_cF = {
-	Bloom: { [number]: Bloom__DARKLUA_TYPE_cE? },
+type BloomsState__DARKLUA_TYPE_cG = {
+	Bloom: { [number]: Bloom__DARKLUA_TYPE_cF? },
 }
 
-type CloudData__DARKLUA_TYPE_cG = {
+type CloudData__DARKLUA_TYPE_cH = {
 	read Plane: Part,
 	Field: string?,
 }
 
-type CloudsState__DARKLUA_TYPE_cH = {
-	Cloud: { [Instance]: CloudData__DARKLUA_TYPE_cG? },
+type CloudsState__DARKLUA_TYPE_cI = {
+	Cloud: { [Instance]: CloudData__DARKLUA_TYPE_cH? },
 }
 
-type DupedSpawnData__DARKLUA_TYPE_cI = {
+type DupedSpawnData__DARKLUA_TYPE_cJ = {
 	read ID: number,
 	read Pos: Vector3,
 	read Icon: string,
 	read EndTime: number,
 }
 
-type DupedBucket__DARKLUA_TYPE_cJ = {
-	[number]: DupedToken__DARKLUA_TYPE_cK?,
+type DupedBucket__DARKLUA_TYPE_cK = {
+	[number]: DupedToken__DARKLUA_TYPE_cL?,
 }
 
-type DupedToken__DARKLUA_TYPE_cK = {
-	read Bucket: DupedBucket__DARKLUA_TYPE_cJ,
+type DupedToken__DARKLUA_TYPE_cL = {
+	read Bucket: DupedBucket__DARKLUA_TYPE_cK,
 	read Position: Vector3,
 	read Icon: string,
 	read IconId: string?,
@@ -3439,24 +3441,24 @@ ChargeStart: number?,
 	Field: string?,
 }
 
-type DupedState__DARKLUA_TYPE_cL = {
-	DupedIdMap: DupedBucket__DARKLUA_TYPE_cJ,
-	DupedTokens: DupedBucket__DARKLUA_TYPE_cJ,
-	DupedBear: DupedBucket__DARKLUA_TYPE_cJ,
-	DupedSmiley: DupedBucket__DARKLUA_TYPE_cJ,
+type DupedState__DARKLUA_TYPE_cM = {
+	DupedIdMap: DupedBucket__DARKLUA_TYPE_cK,
+	DupedTokens: DupedBucket__DARKLUA_TYPE_cK,
+	DupedBear: DupedBucket__DARKLUA_TYPE_cK,
+	DupedSmiley: DupedBucket__DARKLUA_TYPE_cK,
 }
 
-type FlowerEffectData__DARKLUA_TYPE_cM = {
+type FlowerEffectData__DARKLUA_TYPE_cN = {
 	Field: string?,
 }
 
-type FlowersState__DARKLUA_TYPE_cN = {
-	Leaves: { [BasePart]: FlowerEffectData__DARKLUA_TYPE_cM? },
-	Sparkles: { [BasePart]: FlowerEffectData__DARKLUA_TYPE_cM? },
+type FlowersState__DARKLUA_TYPE_cO = {
+	Leaves: { [BasePart]: FlowerEffectData__DARKLUA_TYPE_cN? },
+	Sparkles: { [BasePart]: FlowerEffectData__DARKLUA_TYPE_cN? },
 	AntFire: { [Instance]: boolean? },
 }
 
-type MarkSpawnData__DARKLUA_TYPE_cO = {
+type MarkSpawnData__DARKLUA_TYPE_cP = {
 	read Id: number,
 	read Radius: number,
 	read Targets: { Player }?,
@@ -3469,22 +3471,22 @@ read Model: Model & {
 	},
 }
 
-type MarkCollectData__DARKLUA_TYPE_cP = {
+type MarkCollectData__DARKLUA_TYPE_cQ = {
 	read Id: number,
 }
 
-type MarkData__DARKLUA_TYPE_cQ = {
+type MarkData__DARKLUA_TYPE_cR = {
 	read Position: Vector3,
 	read Radius: number,
 	Field: string?,
 }
 
-type MarksState__DARKLUA_TYPE_cR = {
-	Mark: { [number]: MarkData__DARKLUA_TYPE_cQ? },
+type MarksState__DARKLUA_TYPE_cS = {
+	Mark: { [number]: MarkData__DARKLUA_TYPE_cR? },
 	PreciseMark: { [number]: boolean? },
 }
 
-type MonsterEventData__DARKLUA_TYPE_cS = {
+type MonsterEventData__DARKLUA_TYPE_cT = {
 	read Action: string,
 	read MonsterType: string,
 	read Amount: number?,
@@ -3492,11 +3494,11 @@ type MonsterEventData__DARKLUA_TYPE_cS = {
 	read Spawner: string?,
 }
 
-type MonsterBucket__DARKLUA_TYPE_cT = {
+type MonsterBucket__DARKLUA_TYPE_cU = {
 	[Instance]: boolean?,
 }
 
-type ViciousData__DARKLUA_TYPE_cU = {
+type ViciousData__DARKLUA_TYPE_cV = {
 	read Instance: Model,
 	read Field: string,
 	read Gifted: boolean,
@@ -3504,14 +3506,14 @@ type ViciousData__DARKLUA_TYPE_cU = {
 	read Root: BasePart,
 }
 
-type AphidData__DARKLUA_TYPE_cV = {
+type AphidData__DARKLUA_TYPE_cW = {
 	read Field: string,
 	read Root: BasePart,
 }
 
-type MonstersState__DARKLUA_TYPE_cW = {
+type MonstersState__DARKLUA_TYPE_cX = {
 	Mondo: Model?,
-	Vicious: ViciousData__DARKLUA_TYPE_cU?,
+	Vicious: ViciousData__DARKLUA_TYPE_cV?,
 	LastViciousKill: number?,
 
 CocoCrab: Model?,
@@ -3520,60 +3522,60 @@ CocoCrab: Model?,
 	TunnelBear: Model?,
 
 KillTime: { [string]: number },
-	Mob: MonsterBucket__DARKLUA_TYPE_cT,
+	Mob: MonsterBucket__DARKLUA_TYPE_cU,
 
-Aphid: { [Instance]: AphidData__DARKLUA_TYPE_cV? },
-	StickBug: MonsterBucket__DARKLUA_TYPE_cT,
-	Snowbear: MonsterBucket__DARKLUA_TYPE_cT,
-	WindyMob: MonsterBucket__DARKLUA_TYPE_cT,
+Aphid: { [Instance]: AphidData__DARKLUA_TYPE_cW? },
+	StickBug: MonsterBucket__DARKLUA_TYPE_cU,
+	Snowbear: MonsterBucket__DARKLUA_TYPE_cU,
+	WindyMob: MonsterBucket__DARKLUA_TYPE_cU,
 	WindyKills: { number },
-	Commando: MonsterBucket__DARKLUA_TYPE_cT,
+	Commando: MonsterBucket__DARKLUA_TYPE_cU,
 }
 
-type ShowerEventData__DARKLUA_TYPE_cX = {
+type ShowerEventData__DARKLUA_TYPE_cY = {
 	read Target: Player,
 	read Pos: Vector3,
 }
 
-type ShowerData__DARKLUA_TYPE_cY = {
+type ShowerData__DARKLUA_TYPE_cZ = {
 	read Start: number,
 	read End: number,
 	Field: string?,
 }
 
-type PetalEventData__DARKLUA_TYPE_cZ = {
+type PetalEventData__DARKLUA_TYPE_c_ = {
 	read ZoneName: string,
 	read GoalPos: Vector3,
 	read Duration: number,
 	read Color: string?,
 }
 
-type BubbleEventData__DARKLUA_TYPE_c_ = {
+type BubbleEventData__DARKLUA_TYPE_c0 = {
 	read Action: string,
 	read ID: number,
 	read Pos: Vector3,
 	read Gold: boolean?,
 }
 
-type BubbleData__DARKLUA_TYPE_c0 = {
+type BubbleData__DARKLUA_TYPE_c1 = {
 	Field: string?,
 	read Position: Vector3,
 	read Gold: boolean?,
 }
 
-type CogSawEventData__DARKLUA_TYPE_c1 = {
+type CogSawEventData__DARKLUA_TYPE_c2 = {
 	read Pos1: Vector3,
 	read Pos2: Vector3,
 	read EndTime: number,
 }
 
-type CogSawData__DARKLUA_TYPE_c2 = {
+type CogSawData__DARKLUA_TYPE_c3 = {
 	read Start: Vector3,
 	read EndPos: Vector3,
 	read End: number,
 }
 
-type CoconutEventData__DARKLUA_TYPE_c3 = {
+type CoconutEventData__DARKLUA_TYPE_c4 = {
 	read Target: Player?,
 	read Friendly: boolean?,
 	read Radius: number,
@@ -3585,19 +3587,19 @@ read Combo: boolean?,
 	read Points: number?,
 }
 
-type CoconutData__DARKLUA_TYPE_c4 = {
+type CoconutData__DARKLUA_TYPE_c5 = {
 	read Start: number,
 	read End: number,
 	Field: string?,
 }
 
-type ComboCoconutData__DARKLUA_TYPE_c5 = {
+type ComboCoconutData__DARKLUA_TYPE_c6 = {
 	read End: number,
 	read Points: number,
 	Field: string?,
 }
 
-type TargetEventData__DARKLUA_TYPE_c6 = {
+type TargetEventData__DARKLUA_TYPE_c7 = {
 	read Action: string,
 	read Player: Player?,
 	read Pos: Vector3,
@@ -3606,7 +3608,7 @@ type TargetEventData__DARKLUA_TYPE_c6 = {
 	read Mark: boolean?,
 }
 
-type TargetData__DARKLUA_TYPE_c7 = {
+type TargetData__DARKLUA_TYPE_c8 = {
 	read Field: string,
 	read Position: Vector3,
 	read End: number,
@@ -3614,7 +3616,7 @@ type TargetData__DARKLUA_TYPE_c7 = {
 	Touched: boolean?,
 }
 
-type FlameEventData__DARKLUA_TYPE_c8 = {
+type FlameEventData__DARKLUA_TYPE_c9 = {
 	read A: string,
 	read PID: number,
 	read P: Vector3,
@@ -3622,7 +3624,7 @@ type FlameEventData__DARKLUA_TYPE_c8 = {
 	read D: boolean?,
 }
 
-type FlameData__DARKLUA_TYPE_c9 = {
+type FlameData__DARKLUA_TYPE_da = {
 	read Position: Vector3,
 	Active: boolean,
 	Dark: boolean?,
@@ -3630,41 +3632,41 @@ type FlameData__DARKLUA_TYPE_c9 = {
 	Field: string?,
 }
 
-type GuidingStarData__DARKLUA_TYPE_da = {
+type GuidingStarData__DARKLUA_TYPE_db = {
 	Field: string?,
 }
 
-type FuzzbombData__DARKLUA_TYPE_db = {
+type FuzzbombData__DARKLUA_TYPE_dc = {
 	read Plane: BasePart,
 	Field: string?,
 }
 
-type ParticlesState__DARKLUA_TYPE_dc = {
-	Avoid: AvoidMap__DARKLUA_TYPE_bW,
-	Shower: { [Vector3]: ShowerData__DARKLUA_TYPE_cY? },
-	Bubble: { [number]: BubbleData__DARKLUA_TYPE_c0? },
-	CogSaw: { [CogSawData__DARKLUA_TYPE_c2]: boolean? },
-	Flame: { [Vector3]: FlameData__DARKLUA_TYPE_c9? },
+type ParticlesState__DARKLUA_TYPE_dd = {
+	Avoid: AvoidMap__DARKLUA_TYPE_bX,
+	Shower: { [Vector3]: ShowerData__DARKLUA_TYPE_cZ? },
+	Bubble: { [number]: BubbleData__DARKLUA_TYPE_c1? },
+	CogSaw: { [CogSawData__DARKLUA_TYPE_c3]: boolean? },
+	Flame: { [Vector3]: FlameData__DARKLUA_TYPE_da? },
 
-CrabCoconut: { [Vector3]: CoconutData__DARKLUA_TYPE_c4? },
-	ComboCoconut: { [Vector3]: ComboCoconutData__DARKLUA_TYPE_c5? },
-	Coconut: { [Vector3]: CoconutData__DARKLUA_TYPE_c4? },
+CrabCoconut: { [Vector3]: CoconutData__DARKLUA_TYPE_c5? },
+	ComboCoconut: { [Vector3]: ComboCoconutData__DARKLUA_TYPE_c6? },
+	Coconut: { [Vector3]: CoconutData__DARKLUA_TYPE_c5? },
 
 PuffshroomSpore: { [Vector3]: { End: number }? },
 	PuffshroomTarget: Vector3?,
 	Lob: { [any]: any },
 
-Precise: { [number]: TargetData__DARKLUA_TYPE_c7? },
+Precise: { [number]: TargetData__DARKLUA_TYPE_c8? },
 	PreciseGroup: { [number]: number? },
 	PreciseCollected: { [(number | Instance | Vector3)]: boolean? },
 
-Guiding: { [Instance]: GuidingStarData__DARKLUA_TYPE_da? },
-	Fuzzbomb: { [Instance]: FuzzbombData__DARKLUA_TYPE_db? },
+Guiding: { [Instance]: GuidingStarData__DARKLUA_TYPE_db? },
+	Fuzzbomb: { [Instance]: FuzzbombData__DARKLUA_TYPE_dc? },
 }
 
-type Entity__DARKLUA_TYPE_dd = EntityData__DARKLUA_TYPE_de & {}
+type Entity__DARKLUA_TYPE_de = EntityData__DARKLUA_TYPE_df & {}
 
-type EntityData__DARKLUA_TYPE_de = {
+type EntityData__DARKLUA_TYPE_df = {
 	read TypeName: string,
 	read ClientParams: {
 		read Gold: boolean?,
@@ -3672,39 +3674,39 @@ type EntityData__DARKLUA_TYPE_de = {
 	}?,
 }
 
-type RbcMobsBucket__DARKLUA_TYPE_df = { [number]: Entity__DARKLUA_TYPE_dd? }
+type RbcMobsBucket__DARKLUA_TYPE_dg = { [number]: Entity__DARKLUA_TYPE_de? }
 
-type RbcMobsState__DARKLUA_TYPE_dg = {
-	RbcMobsIdToBucket: { [number]: RbcMobsBucket__DARKLUA_TYPE_df? },
-	GoldCog: RbcMobsBucket__DARKLUA_TYPE_df,
+type RbcMobsState__DARKLUA_TYPE_dh = {
+	RbcMobsIdToBucket: { [number]: RbcMobsBucket__DARKLUA_TYPE_dg? },
+	GoldCog: RbcMobsBucket__DARKLUA_TYPE_dg,
 
-Cog: RbcMobsBucket__DARKLUA_TYPE_df,
-	CogTurret: RbcMobsBucket__DARKLUA_TYPE_df,
-	Mech: RbcMobsBucket__DARKLUA_TYPE_df,
-	MegaMech: RbcMobsBucket__DARKLUA_TYPE_df,
+Cog: RbcMobsBucket__DARKLUA_TYPE_dg,
+	CogTurret: RbcMobsBucket__DARKLUA_TYPE_dg,
+	Mech: RbcMobsBucket__DARKLUA_TYPE_dg,
+	MegaMech: RbcMobsBucket__DARKLUA_TYPE_dg,
 
-PartyCog: RbcMobsBucket__DARKLUA_TYPE_df,
-	PartyCogTurret: RbcMobsBucket__DARKLUA_TYPE_df,
-	PartyMech: RbcMobsBucket__DARKLUA_TYPE_df,
-	PartyMegaMech: RbcMobsBucket__DARKLUA_TYPE_df,
+PartyCog: RbcMobsBucket__DARKLUA_TYPE_dg,
+	PartyCogTurret: RbcMobsBucket__DARKLUA_TYPE_dg,
+	PartyMech: RbcMobsBucket__DARKLUA_TYPE_dg,
+	PartyMegaMech: RbcMobsBucket__DARKLUA_TYPE_dg,
 }
 
-type Sprout__DARKLUA_TYPE_dh = {
+type Sprout__DARKLUA_TYPE_di = {
 	read Rarity: number,
-	read RarityName: SproutRarities__DARKLUA_TYPE_Y,
+	read RarityName: SproutRarities__DARKLUA_TYPE_Z,
 	read Title: string,
 
 read Pos: Vector3,
 	read Field: string,
 }
 
-type SproutsState__DARKLUA_TYPE_di = {
-	Sprout: { [Instance]: Sprout__DARKLUA_TYPE_dh? },
+type SproutsState__DARKLUA_TYPE_dj = {
+	Sprout: { [Instance]: Sprout__DARKLUA_TYPE_di? },
 	SproutCurrentRarity: number?,
 	SproutLooting: boolean?,
 }
 
-type TokenSpawnData__DARKLUA_TYPE_dj = {
+type TokenSpawnData__DARKLUA_TYPE_dk = {
 	read ID: number,
 	read Pos: Vector3,
 	read Dur: number?,
@@ -3712,20 +3714,20 @@ type TokenSpawnData__DARKLUA_TYPE_dj = {
 	read Rainbow: boolean?,
 }
 
-type TokenCollectData__DARKLUA_TYPE_dk = {
+type TokenCollectData__DARKLUA_TYPE_dl = {
 	read ID: number,
 }
 
-type BuffToken__DARKLUA_TYPE_dl = {
+type BuffToken__DARKLUA_TYPE_dm = {
 	read Pos: Vector3,
 	read Name: string,
 	read Skip: boolean?,
 }
 
-type Token__DARKLUA_TYPE_dm = {
+type Token__DARKLUA_TYPE_dn = {
 	read End: number,
-	read Bucket1: TokenBucket__DARKLUA_TYPE_dn,
-	read Bucket2: TokenBucket__DARKLUA_TYPE_dn?,
+	read Bucket1: TokenBucket__DARKLUA_TYPE_do,
+	read Bucket2: TokenBucket__DARKLUA_TYPE_do?,
 	read Ability: boolean?,
 	read Precise: boolean?,
 	read At: number?,
@@ -3733,45 +3735,45 @@ type Token__DARKLUA_TYPE_dm = {
 read Loot: boolean?,
 }
 
-type TokenBucket__DARKLUA_TYPE_dn = { [number]: Vector3? } | { [number]: BuffToken__DARKLUA_TYPE_dl? }
+type TokenBucket__DARKLUA_TYPE_do = { [number]: Vector3? } | { [number]: BuffToken__DARKLUA_TYPE_dm? }
 
-type PetalData__DARKLUA_TYPE_do = {
+type PetalData__DARKLUA_TYPE_dp = {
 	read End: number,
 	read Color: string?,
 }
 
-type FieldBucket__DARKLUA_TYPE_dp = {
+type FieldBucket__DARKLUA_TYPE_dq = {
 	read Token: { [number]: Vector3? },
 	read PriorityToken: { [number]: Vector3? },
 	read PriorityTokenLoot: { [number]: Vector3? },
 	read TreatToken: { [number]: Vector3? },
 	read TokenLink: { [number]: Vector3? },
 
-read BuffToken: { [number]: BuffToken__DARKLUA_TYPE_dl? },
-	read Petal: { [Vector3]: PetalData__DARKLUA_TYPE_do? },
+read BuffToken: { [number]: BuffToken__DARKLUA_TYPE_dm? },
+	read Petal: { [Vector3]: PetalData__DARKLUA_TYPE_dp? },
 }
 
-type TokensState__DARKLUA_TYPE_dq = {
-	TokensIdMap: { [number]: Token__DARKLUA_TYPE_dm? },
-	Field: { [string]: FieldBucket__DARKLUA_TYPE_dp? },
+type TokensState__DARKLUA_TYPE_dr = {
+	TokensIdMap: { [number]: Token__DARKLUA_TYPE_dn? },
+	Field: { [string]: FieldBucket__DARKLUA_TYPE_dq? },
 	Rare: { [number]: Vector3? },
 }
 
-type ItemsState__DARKLUA_TYPE_dr =
-AlertsState__DARKLUA_TYPE_Z
-& BalloonsState__DARKLUA_TYPE_0
-& BloomsState__DARKLUA_TYPE_3
-& CloudsState__DARKLUA_TYPE_5
-& DupedState__DARKLUA_TYPE_9
-& FlowersState__DARKLUA_TYPE_ab
-& MarksState__DARKLUA_TYPE_ag
-& MonstersState__DARKLUA_TYPE_al
-& ParticlesState__DARKLUA_TYPE_aC
-& PassivesState__DARKLUA_TYPE_aE
-& RbcMobsState__DARKLUA_TYPE_aI
-& SproutsState__DARKLUA_TYPE_aK
-& TokensState__DARKLUA_TYPE_aS type Lob__DARKLUA_TYPE_ds = { flight: any, start: number, radius: number, bounces: number, wallBounces: number?, walls: any, kind: string? }
-type QuestData__DARKLUA_TYPE_dt = {
+type ItemsState__DARKLUA_TYPE_ds =
+AlertsState__DARKLUA_TYPE__
+& BalloonsState__DARKLUA_TYPE_1
+& BloomsState__DARKLUA_TYPE_4
+& CloudsState__DARKLUA_TYPE_6
+& DupedState__DARKLUA_TYPE_aa
+& FlowersState__DARKLUA_TYPE_ac
+& MarksState__DARKLUA_TYPE_ah
+& MonstersState__DARKLUA_TYPE_am
+& ParticlesState__DARKLUA_TYPE_aD
+& PassivesState__DARKLUA_TYPE_aF
+& RbcMobsState__DARKLUA_TYPE_aJ
+& SproutsState__DARKLUA_TYPE_aL
+& TokensState__DARKLUA_TYPE_aT type Lob__DARKLUA_TYPE_dt = { flight: any, start: number, radius: number, bounces: number, wallBounces: number?, walls: any, kind: string? }
+type QuestData__DARKLUA_TYPE_du = {
 	Title: string,
 	Description: string,
 	Theme: string?,
@@ -3796,27 +3798,27 @@ Type: string,
 	NectarType: string?,
 	Lob: string?,
 }
-type StateQuests__DARKLUA_TYPE_du = {
-	List: { QuestData__DARKLUA_TYPE_dt },
-	Priority: { QuestData__DARKLUA_TYPE_dt },
-	Planters: { QuestData__DARKLUA_TYPE_dt },
-	Puffshrooms: { QuestData__DARKLUA_TYPE_dt },
-	Lobs: { QuestData__DARKLUA_TYPE_dt },
+type StateQuests__DARKLUA_TYPE_dv = {
+	List: { QuestData__DARKLUA_TYPE_du },
+	Priority: { QuestData__DARKLUA_TYPE_du },
+	Planters: { QuestData__DARKLUA_TYPE_du },
+	Puffshrooms: { QuestData__DARKLUA_TYPE_du },
+	Lobs: { QuestData__DARKLUA_TYPE_du },
 }
-type MemoryMatchGame__DARKLUA_TYPE_dv = MemoryMatch__DARKLUA_TYPE_bn& {
+type MemoryMatchGame__DARKLUA_TYPE_dw = MemoryMatch__DARKLUA_TYPE_bo& {
 	Finished: boolean?,
 }
-type SproutRarities__DARKLUA_TYPE_dw = "Basic" | "Rare" | "Moon" | "Gummy" | "Epic+"
+type SproutRarities__DARKLUA_TYPE_dx = "Basic" | "Rare" | "Moon" | "Gummy" | "Epic+"
 
-type AutoloadMap__DARKLUA_TYPE_dx = { [string]: { string }? }
+type AutoloadMap__DARKLUA_TYPE_dy = { [string]: { string }? }
 
-type Options__DARKLUA_TYPE_dy = {
+type Options__DARKLUA_TYPE_dz = {
 	SkipRefresh: boolean?,
 	Message: (string | (() -> string))?,
 	CloseDropdown: ("config_select" | "profile_select")?,
 }
 
-type SearchNode__DARKLUA_TYPE_dz = {
+type SearchNode__DARKLUA_TYPE_dA = {
 	Serial: number,
 	Cost: number,
 	Heuristic: number,
@@ -3826,97 +3828,99 @@ type SearchNode__DARKLUA_TYPE_dz = {
 	Label: string,
 }
 
-type SearchNodes__DARKLUA_TYPE_dA = { [number]: SearchNode__DARKLUA_TYPE_dz? }
-type Edge__DARKLUA_TYPE_dB = {
+type SearchNodes__DARKLUA_TYPE_dB = { [number]: SearchNode__DARKLUA_TYPE_dA? }
+type Edge__DARKLUA_TYPE_dC = {
 	From: number,
 	To: number,
 	BothWays: boolean?,
 }
-type EdgeRules__DARKLUA_TYPE_dC = { [string]: { Edge__DARKLUA_TYPE_dB } }
-type NodeRules__DARKLUA_TYPE_dD = { [string]: { number } }
-type BlockedEdges__DARKLUA_TYPE_dE = { [number]: { [number]: boolean? } }
-type BlockedNodes__DARKLUA_TYPE_dF = { [number]: boolean? }
-type Blocked__DARKLUA_TYPE_dG = {
-	Edges: BlockedEdges__DARKLUA_TYPE_dE?,
-	Nodes: BlockedNodes__DARKLUA_TYPE_dF?,
+type EdgeRules__DARKLUA_TYPE_dD = { [string]: { Edge__DARKLUA_TYPE_dC } }
+type NodeRules__DARKLUA_TYPE_dE = { [string]: { number } }
+type BlockedEdges__DARKLUA_TYPE_dF = { [number]: { [number]: boolean? } }
+type BlockedNodes__DARKLUA_TYPE_dG = { [number]: boolean? }
+type Blocked__DARKLUA_TYPE_dH = {
+	Edges: BlockedEdges__DARKLUA_TYPE_dF?,
+	Nodes: BlockedNodes__DARKLUA_TYPE_dG?,
 }
 
-type Handler__DARKLUA_TYPE_dH = (Vector3) -> boolean
-type CannonTime__DARKLUA_TYPE_dI = { read Delay: number, read Duration: number }
+type Handler__DARKLUA_TYPE_dI = (Vector3) -> boolean
+type CannonTime__DARKLUA_TYPE_dJ = { read Delay: number, read Duration: number }
 
-type Entry__DARKLUA_TYPE_dJ = { Id: number, Position: Vector3 }
-type Axis__DARKLUA_TYPE_dK = "X" | "Y" | "Z"
+type Entry__DARKLUA_TYPE_dK = { Id: number, Position: Vector3 }
+type Axis__DARKLUA_TYPE_dL = "X" | "Y" | "Z"
 
-type Node__DARKLUA_TYPE_dL = {
-	Entry: Entry__DARKLUA_TYPE_dJ,
-	Axis: Axis__DARKLUA_TYPE_dK,
-	Left: Node__DARKLUA_TYPE_dL?,
-	Right: Node__DARKLUA_TYPE_dL?,
+type Node__DARKLUA_TYPE_dM = {
+	Entry: Entry__DARKLUA_TYPE_dK,
+	Axis: Axis__DARKLUA_TYPE_dL,
+	Left: Node__DARKLUA_TYPE_dM?,
+	Right: Node__DARKLUA_TYPE_dM?,
 }
 
-type Point__DARKLUA_TYPE_dM = { Position: Vector3, Label: string }
+type Point__DARKLUA_TYPE_dN = { Position: Vector3, Label: string }
 
-type Waypoint__DARKLUA_TYPE_dN = {
+type Waypoint__DARKLUA_TYPE_dO = {
 	read Position: Vector3,
 	read Label: string,
 	read Id: number?,
 }
 
-type Path__DARKLUA_TYPE_dO = { Waypoint__DARKLUA_TYPE_dN }
+type Path__DARKLUA_TYPE_dP = { Waypoint__DARKLUA_TYPE_dO }
 
-type Connections__DARKLUA_TYPE_dP = { [number]: { [number]: string? } }
+type Connections__DARKLUA_TYPE_dQ = { [number]: { [number]: string? } }
 
-type Waypoints__DARKLUA_TYPE_dQ = { Vector3 }
+type Waypoints__DARKLUA_TYPE_dR = { Vector3 }
 
-type PaddingValues__DARKLUA_TYPE_dR = {
+type PaddingValues__DARKLUA_TYPE_dS = {
 	Top: number?,
 	Bottom: number?,
 	Left: number?,
 	Right: number?,
 }
 
-type BarInstance__DARKLUA_TYPE_dS = Frame & {
+type BarInstance__DARKLUA_TYPE_dT = Frame & {
 	read UICorner: UICorner,
 	read UIDragDetector: UIDragDetector,
 	read TextLabel: TextLabel,
 	read ImageButton: ImageButton,
 }
 
-type Options__DARKLUA_TYPE_dT = {
+type Options__DARKLUA_TYPE_dU = {
 	OnSizeChanged: ((Vector2) -> ())?,
 	PreviewDrag: boolean?,
 }
 
-type IconRenderer__DARKLUA_TYPE_dU = {
+type IconRenderer__DARKLUA_TYPE_dV = {
 	Has: (string) -> boolean,
 	Make: (string) -> GuiObject,
 }
 
-type Transition__DARKLUA_TYPE_dV = {
+type Transition__DARKLUA_TYPE_dW = {
 	Visible: boolean,
 	Size: UDim2,
 	Clipped: boolean,
 	Animation: { Tween: Tween, Visible: boolean }?,
 }
 
-type Handler__DARKLUA_TYPE_dW = (GuiObject, boolean, boolean) -> ()
+type Handler__DARKLUA_TYPE_dX = (GuiObject, boolean, boolean) -> ()
 
-type Bee__DARKLUA_TYPE_dX = {
+type Bee__DARKLUA_TYPE_dY = {
 	type: string, gifted: boolean, lvl: number, groups: {[string]: boolean}, mutated: boolean, equipped: boolean,
 }
 
-type Hive__DARKLUA_TYPE_dY = { [number]: Bee__DARKLUA_TYPE_dX }
+type Hive__DARKLUA_TYPE_dZ = { [number]: Bee__DARKLUA_TYPE_dY }
 
-type Swap__DARKLUA_TYPE_dZ = { a: number, b: number, origin: number, beeA: Bee__DARKLUA_TYPE_dX, beeB: Bee__DARKLUA_TYPE_dX }
+type Swap__DARKLUA_TYPE_d_ = { a: number, b: number, origin: number, beeA: Bee__DARKLUA_TYPE_dY, beeB: Bee__DARKLUA_TYPE_dY }
 
-type Fit__DARKLUA_TYPE_d_ = { swaps: {Swap__DARKLUA_TYPE_dZ}, slots: {number} }
+type Fit__DARKLUA_TYPE_d0 = { swaps: {Swap__DARKLUA_TYPE_d_}, slots: {number} }
 
-type Goal__DARKLUA_TYPE_d0 = { stats: {[string]: number}, stacks: {[string]: number}, words: {[string]: number} }
-type Level__DARKLUA_TYPE_d1 = "First" | "Normal" | "Skip"
+type Goal__DARKLUA_TYPE_d1 = { stats: {[string]: number}, stacks: {[string]: number}, words: {[string]: number} }
+type Cell__DARKLUA_TYPE_d2 = { x: number, y: number, type: string?, gifted: boolean?, ring: Color3?, dim: boolean? }
 
-type ConfirmMode__DARKLUA_TYPE_d2 = index<SwitchOptions__DARKLUA_TYPE_cd, "ConfirmOn">
+type Level__DARKLUA_TYPE_d3 = "First" | "Normal" | "Skip"
 
-type Folder2__DARKLUA_TYPE_d3 = {
+type ConfirmMode__DARKLUA_TYPE_d4 = index<SwitchOptions__DARKLUA_TYPE_ce, "ConfirmOn">
+
+type Folder2__DARKLUA_TYPE_d5 = {
 		read Instance: Frame,
 		read Box: Frame,
 		read IsHidden: () -> boolean,
@@ -3927,7 +3931,7 @@ type Folder2__DARKLUA_TYPE_d3 = {
 		read SetChildHeight: (child: GuiObject, height: number) -> (),
 	}
 
-type Material__DARKLUA_TYPE_d4 =
+type Material__DARKLUA_TYPE_d6 =
 	"Gumdrops"
 	| "Stinger"
 	| "Enzymes"
@@ -3942,13 +3946,13 @@ type Material__DARKLUA_TYPE_d4 =
 	| "Purple Potion"
 	| "Super Smoothie"
 
-type MaterialData__DARKLUA_TYPE_d5 = {
-	Name: Material__DARKLUA_TYPE_d4,
+type MaterialData__DARKLUA_TYPE_d7 = {
+	Name: Material__DARKLUA_TYPE_d6,
 	DefaultInterval: number,
 	Seconds: number?,
 }
 
-type Options__DARKLUA_TYPE_d6 = {
+type Options__DARKLUA_TYPE_d8 = {
 	QuestItems: {[string]: string}?,
 	Skip: boolean?,
 	Gumdrops: boolean?,
@@ -3958,7 +3962,7 @@ type Options__DARKLUA_TYPE_d6 = {
 	StarSaw: boolean?,
 }
 
-type Tile__DARKLUA_TYPE_d7 = {
+type Tile__DARKLUA_TYPE_d9 = {
 	Button: ImageButton,
 	Icon: ImageLabel,
 	Check: TextLabel,
@@ -3968,16 +3972,16 @@ Name: string,
 	Buff: string?,
 }
 
-type Condition__DARKLUA_TYPE_d8 = {
+type Condition__DARKLUA_TYPE_ea = {
 	read title: string,
 	read value: string,
 }
 
-type Kind__DARKLUA_TYPE_d9 = "farm" | "convert" | "planters" | "mobs" | "errands"
+type Kind__DARKLUA_TYPE_eb = "farm" | "convert" | "planters" | "mobs" | "errands"
 
-type Segment__DARKLUA_TYPE_ea = { from: number, to: number, kind: Kind__DARKLUA_TYPE_d9 }
+type Segment__DARKLUA_TYPE_ec = { from: number, to: number, kind: Kind__DARKLUA_TYPE_eb }
 
-type NotificationOptions__DARKLUA_TYPE_eb = {
+type NotificationOptions__DARKLUA_TYPE_ed = {
 	read Type: string?,
 	read Duration: number?,
 	read Persistent: boolean?,
@@ -3989,13 +3993,13 @@ type NotificationOptions__DARKLUA_TYPE_eb = {
 	}?,
 }
 
-type Notify__DARKLUA_TYPE_ec = (
+type Notify__DARKLUA_TYPE_ee = (
 	title: string,
 	description: string,
-	options: NotificationOptions__DARKLUA_TYPE_eb?
+	options: NotificationOptions__DARKLUA_TYPE_ed?
 ) -> () -> ()
 
-type Console__DARKLUA_TYPE_ed = {
+type Console__DARKLUA_TYPE_ef = {
 	read Toggle: (InputObject?, number?) -> (),
 	read Log: (...unknown) -> (),
 	read Warn: (...unknown) -> (),
@@ -4004,11 +4008,11 @@ type Console__DARKLUA_TYPE_ed = {
 	read Status: (ignore: boolean?,...unknown) -> (),
 }
 
-type Tab__DARKLUA_TYPE_eh = {
+type Tab__DARKLUA_TYPE_ej = {
 		read Folders: { Folder2__DARKLUA_TYPE_J? },
-		read Button: TabButtonInstance__DARKLUA_TYPE_ef,
-		read Left: TabPageInstance__DARKLUA_TYPE_eg,
-		read Right: TabPageInstance__DARKLUA_TYPE_eg?,
+		read Button: TabButtonInstance__DARKLUA_TYPE_eh,
+		read Left: TabPageInstance__DARKLUA_TYPE_ei,
+		read Right: TabPageInstance__DARKLUA_TYPE_ei?,
 
 read AddNavGroup: (string, { Folder2__DARKLUA_TYPE_J}) -> (),
 		read SelectGroup: (Folder2__DARKLUA_TYPE_J) -> (),
@@ -4019,30 +4023,30 @@ read SetCount: (number) -> (),
 		read Select: (InputObject?, number?) -> (),
 	}
 
-type NavGroup__DARKLUA_TYPE_ee = {
+type NavGroup__DARKLUA_TYPE_eg = {
 	Button: TextButton,
 	Folders: { Folder2__DARKLUA_TYPE_J},
 }
 
-type TabButtonInstance__DARKLUA_TYPE_ef = TextButton & {
+type TabButtonInstance__DARKLUA_TYPE_eh = TextButton & {
 	read UICorner: UICorner,
 	read ImageLabel: ImageLabel,
 	read TextLabel: TextLabel,
 }
 
-type TabPageInstance__DARKLUA_TYPE_eg = ScrollingFrame & {
+type TabPageInstance__DARKLUA_TYPE_ei = ScrollingFrame & {
 	read UIPadding: UIPadding,
 	read Frame: Frame & {
 		read UIListLayout: UIListLayout,
 	},
 }
 
-type SearchKind__DARKLUA_TYPE_ei = "Button" | "Switch" | "Dropdown" | "Slider" | "TextBox" | "ColorPicker"
+type SearchKind__DARKLUA_TYPE_ek = "Button" | "Switch" | "Dropdown" | "Slider" | "TextBox" | "ColorPicker"
 
-type SearchItem__DARKLUA_TYPE_ej = {
+type SearchItem__DARKLUA_TYPE_el = {
 	read Title: string,
 	read Path: string,
-	read Kind: SearchKind__DARKLUA_TYPE_ei,
+	read Kind: SearchKind__DARKLUA_TYPE_ek,
 	read ID: string?,
 	read SearchText: string,
 	read IsAvailable: () -> boolean,
@@ -4050,143 +4054,143 @@ type SearchItem__DARKLUA_TYPE_ej = {
 	read Toggle: (() -> ())?,
 }
 
-type Search__DARKLUA_TYPE_ek = {
+type Search__DARKLUA_TYPE_em = {
 	read TextBox: TextBox,
 	read IsOpen: () -> boolean,
 	read Close: () -> (),
 	read Toggle: (InputObject?, number?) -> (),
-	read SetItems: (items: { SearchItem__DARKLUA_TYPE_ej }) -> (),
+	read SetItems: (items: { SearchItem__DARKLUA_TYPE_el }) -> (),
 }
 
-type Draw__DARKLUA_TYPE_el = (string, string?, string?, string?, number?) -> ()
+type Draw__DARKLUA_TYPE_en = (string, string?, string?, string?, number?) -> ()
 
-type Rune__DARKLUA_TYPE_em = {
+type Rune__DARKLUA_TYPE_eo = {
 	id: number, field: string, anomaly: string, shape: string, position: Vector3?, model: Instance?,
 	cooldown: number, left: number, change: number?, ends: number?, active: boolean,
 }
 
-type View__DARKLUA_TYPE_en = {
-	rune: Rune__DARKLUA_TYPE_em,
+type View__DARKLUA_TYPE_ep = {
+	rune: Rune__DARKLUA_TYPE_eo,
 	status: string, tone: "good" | "warn" | "bad", hint: string,
 	matched: boolean,
 }
 
-type Card__DARKLUA_TYPE_eo = {
+type Card__DARKLUA_TYPE_eq = {
 	frame: Frame, icon: ImageLabel, field: TextLabel, anomaly: TextLabel, timer: TextLabel, fill: Frame,
 	picture: Frame, status: TextLabel, hint: TextLabel, change: TextLabel, shape: string?, cells: { Frame },
 }
 
-type Cell__DARKLUA_TYPE_ep = { root: ImageButton, ring: Frame, fill: { Frame }, face: ImageLabel, text: string? }
+type Cell__DARKLUA_TYPE_er = { root: ImageButton, ring: Frame, fill: { Frame }, face: ImageLabel, text: string? }
 
-type UIMainFrame__DARKLUA_TYPE_eq = Frame & {
+type UIMainFrame__DARKLUA_TYPE_es = Frame & {
 		read Bar: BarInstance__DARKLUA_TYPE_I,
 	}
 
-type UI__DARKLUA_TYPE_er = {
+type UI__DARKLUA_TYPE_et = {
 		read Screen: ScreenGui,
-		read Main: UIMainFrame__DARKLUA_TYPE_eq,
+		read Main: UIMainFrame__DARKLUA_TYPE_es,
 		read TabButtons: ScrollingFrame,
-		read Tabs: { Tab__DARKLUA_TYPE_O? },
+		read Tabs: { Tab__DARKLUA_TYPE_P? },
 		read SetTitle: (string?, string?) -> (),
-		read Load: (self: UI__DARKLUA_TYPE_er, schema: Schema__DARKLUA_TYPE_b0) -> (),
+		read Load: (self: UI__DARKLUA_TYPE_et, schema: Schema__DARKLUA_TYPE_b1) -> (),
 	}
 
-type Hive__DARKLUA_TYPE_es = typeof(workspace.Honeycombs.Hive1)?
+type Hive__DARKLUA_TYPE_eu = typeof(workspace.Honeycombs.Hive1)?
 
-type Drop__DARKLUA_TYPE_et = { kind: string, pos: Vector3, zone: string?, at: number, started: number? }
+type Drop__DARKLUA_TYPE_ev = { kind: string, pos: Vector3, zone: string?, at: number, started: number? }
 
-type Dead__DARKLUA_TYPE_eu = { name: string, pos: Vector3, at: number }
+type Dead__DARKLUA_TYPE_ew = { name: string, pos: Vector3, at: number }
 
-type Token__DARKLUA_TYPE_ev = { At: number?, End: number, Loot: boolean?, Bucket1: any }
+type Token__DARKLUA_TYPE_ex = { At: number?, End: number, Loot: boolean?, Bucket1: any }
 
-type BossKey__DARKLUA_TYPE_ew = "CocoCrab" | "KingBeetle" | "StumpSnail" | "TunnelBear"
+type BossKey__DARKLUA_TYPE_ey = "CocoCrab" | "KingBeetle" | "StumpSnail" | "TunnelBear"
 
-type Puff__DARKLUA_TYPE_ex = {
+type Puff__DARKLUA_TYPE_ez = {
 	model: any, pos: Vector3, zone: string,
 	rarity: number, level: number?, left: number?, quest: boolean?,
 }
 
-type Pot__DARKLUA_TYPE_ey = {
+type Pot__DARKLUA_TYPE_eA = {
 	ActorID: number, Type: string, Pos: Vector3, GrowthPercent: number,
 	IsMine: boolean, Active: boolean?, Owner: Player?,
 }
 
-type Sample__DARKLUA_TYPE_ez = {
+type Sample__DARKLUA_TYPE_eB = {
 	start: number, initial: number, progress: number, finish: number, duration: number, kind: string,
 }
 
-type Info__DARKLUA_TYPE_eA = {
+type Info__DARKLUA_TYPE_eC = {
 	honey: number, gained: number, perHour: string, session: string, pollen: string,
 	quests: number, questsTotal: number?, minutes: { [number]: number }, minute: number,
 }
 
-type Danger__DARKLUA_TYPE_eB = { center: Vector3, radius: number }
+type Danger__DARKLUA_TYPE_eD = { center: Vector3, radius: number }
 
-type Boss__DARKLUA_TYPE_eC = { Position: Vector3, Velocity: Vector3, WalkSpeed: number, AttackRadius: number }
+type Boss__DARKLUA_TYPE_eE = { Position: Vector3, Velocity: Vector3, WalkSpeed: number, AttackRadius: number }
 
-type Info__DARKLUA_TYPE_eD = { DisplayName: string, Name: string, MaxGrowth: number, Reusable: boolean?, GrowthMultipliers: any, NectarMultipliers: any }
+type Info__DARKLUA_TYPE_eF = { DisplayName: string, Name: string, MaxGrowth: number, Reusable: boolean?, GrowthMultipliers: any, NectarMultipliers: any }
 
-type Place__DARKLUA_TYPE_eE = { zone: string, nectar: string, color: string }
+type Place__DARKLUA_TYPE_eG = { zone: string, nectar: string, color: string }
 
-type Placed__DARKLUA_TYPE_eF = { id: any, info: Info__DARKLUA_TYPE_eD?, nectar: string?, progress: number }
+type Placed__DARKLUA_TYPE_eH = { id: any, info: Info__DARKLUA_TYPE_eF?, nectar: string?, progress: number }
 
-type Choice__DARKLUA_TYPE_eG = { zone: string, name: string, kind: string, nectar: string }
+type Choice__DARKLUA_TYPE_eI = { zone: string, name: string, kind: string, nectar: string }
 
-type Reward__DARKLUA_TYPE_eH = { Planter: string, Field: string, Item: string, Name: string, Group: string, Days: number }
+type Reward__DARKLUA_TYPE_eJ = { Planter: string, Field: string, Item: string, Name: string, Group: string, Days: number }
 
-type Log__DARKLUA_TYPE_eI = { [string]: { next: number, got: boolean? } }
+type Log__DARKLUA_TYPE_eK = { [string]: { next: number, got: boolean? } }
 
-type Toy__DARKLUA_TYPE_eJ = {
+type Toy__DARKLUA_TYPE_eL = {
 	Instance: Instance,
 	Position: Vector3,
 }
 
-type Route__DARKLUA_TYPE_eK = {
+type Route__DARKLUA_TYPE_eM = {
 	Name: string,
-	Waypoints: Path__DARKLUA_TYPE_aU?,
+	Waypoints: Path__DARKLUA_TYPE_aV?,
 }
 
-type Boost__DARKLUA_TYPE_eL = { zone: string, stacks: number, left: number }
+type Boost__DARKLUA_TYPE_eN = { zone: string, stacks: number, left: number }
 
-type Bee__DARKLUA_TYPE_eM = { x: number, y: number, type: string, lvl: number, bond: number, need: number }
+type Bee__DARKLUA_TYPE_eO = { x: number, y: number, type: string, lvl: number, bond: number, need: number }
 
-type Gift__DARKLUA_TYPE_eN = { item: string, amount: number, reason: string }
+type Gift__DARKLUA_TYPE_eP = { item: string, amount: number, reason: string }
 
-type Target__DARKLUA_TYPE_eO = { id: number, x: number, z: number, left: number }
+type Target__DARKLUA_TYPE_eQ = { id: number, x: number, z: number, left: number }
 
-type Options__DARKLUA_TYPE_eP = { group: number?, stay: boolean? }
+type Options__DARKLUA_TYPE_eR = { group: number?, stay: boolean? }
 
-type Target__DARKLUA_TYPE_eQ = {
+type Target__DARKLUA_TYPE_eS = {
 	Pos: Vector3,
 	ArriveTime: number,
 	EndTime: number,
 }
 
-type AvoidZone__DARKLUA_TYPE_eR = {
+type AvoidZone__DARKLUA_TYPE_eT = {
 	X: number,
 	Y: number,
 	Z: number,
 	RadiusSquared: number,
 }
 
-type CachedMesh__DARKLUA_TYPE_eS = {
+type CachedMesh__DARKLUA_TYPE_eU = {
 	FieldPosition: Vector3,
 	FieldSize: Vector3,
-	Avoid: AvoidMap__DARKLUA_TYPE_bW,
+	Avoid: AvoidMap__DARKLUA_TYPE_bX,
 	Positions: { [BasePart]: Vector3? },
 	AvoidCount: number,
-	Waypoints: Waypoints__DARKLUA_TYPE_aW,
-	Connections: Connections__DARKLUA_TYPE_aV,
+	Waypoints: Waypoints__DARKLUA_TYPE_aX,
+	Connections: Connections__DARKLUA_TYPE_aW,
 	PointIds: { number },
 }
 
-type Zone__DARKLUA_TYPE_eT = {
+type Zone__DARKLUA_TYPE_eV = {
 	x: number,
 	z: number,
 	radius_sq: number,
 }
 
-type ZoneData__DARKLUA_TYPE_eU = {
+type ZoneData__DARKLUA_TYPE_eW = {
 	x: { number },
 	z: { number },
 	r: { number },
@@ -4361,25 +4365,25 @@ if runes then
 	(activatables_fns :: any).Runes = require(runes)
 end
 
-const Button: ButtonFn__DARKLUA_TYPE_a5= function(kind: string, text: boolean?, ...: unknown): ...unknown
+const Button: ButtonFn__DARKLUA_TYPE_a6= function(kind: string, text: boolean?, ...: unknown): ...unknown
 	const action = if text then "ButtonText" else "ButtonEffect"
 	return SecureCall(activatables_fns[kind][action], Activatables, ...)
 end :: any
 
-const function Cache(): ClientStatCache__DARKLUA_TYPE_bb
+const function Cache(): ClientStatCache__DARKLUA_TYPE_bc
 return debug.getupvalue(ClientStatCache.Get, 1)
 end
 
-const StatTools: StatTools__DARKLUA_TYPE_bi= setmetatable({}, {
+const StatTools: StatTools__DARKLUA_TYPE_bj= setmetatable({}, {
 	__index = function(_, name: string)
-		return function(data: ClientStatCache__DARKLUA_TYPE_bb?, ...: unknown): ...unknown
+		return function(data: ClientStatCache__DARKLUA_TYPE_bc?, ...: unknown): ...unknown
 			const fn = (StatTools2 :: any)[name]
 			return SecureCall(fn, ReplicatedStorage.ClientStatCache, data or Cache(), ...)
 		end
 	end,
 }) :: any
 
-const Event: Events__DARKLUA_TYPE_bh= setmetatable({}, {
+const Event: Events__DARKLUA_TYPE_bi= setmetatable({}, {
 	__index = function(_, name: string)
 		return function(...: unknown): ...unknown
 			return SecureCall(ClientCall, ReplicatedStorage.ClientStatTools, name, ...)
@@ -4405,7 +4409,7 @@ const function GetBuffInfo(name: string, permanent: boolean?): (number?, number?
 	return nil, nil
 end
 
-const function GetBuffTile(name: string): BuffTile__DARKLUA_TYPE_a6?
+const function GetBuffTile(name: string): BuffTile__DARKLUA_TYPE_a7?
 	return buffs[name]
 end
 
@@ -4413,14 +4417,14 @@ const function IsPlayerFrozen(): boolean
 	return CameraTools.PlayerFrozen
 end
 
-const function IsGateOpen(gate_name: string, data: ClientStatCache__DARKLUA_TYPE_bb): boolean
+const function IsGateOpen(gate_name: string, data: ClientStatCache__DARKLUA_TYPE_bc): boolean
 	local reqs = GateReqs[gate_name]
 	if not reqs then
 		const gate = workspace.Gates:FindFirstChild(gate_name)
 		const module = if gate then gate:FindFirstChild"HideRequirements"else nil
 
 if module then
-			const stat_reqs = require(module) :: { StatReq__DARKLUA_TYPE_bK}
+			const stat_reqs = require(module) :: { StatReq__DARKLUA_TYPE_bL}
 
 reqs = stat_reqs
 			GateReqs[gate_name] = stat_reqs
@@ -4450,8 +4454,8 @@ const last = Cache().MonsterTimes[mob]
 end
 
 const function QuestProgress(
-	tasks: index<Quest__DARKLUA_TYPE_bH, "Tasks">,
-	data: ClientStatCache__DARKLUA_TYPE_bb,
+	tasks: index<Quest__DARKLUA_TYPE_bI, "Tasks">,
+	data: ClientStatCache__DARKLUA_TYPE_bc,
 	start_values: { number },
 	name: string
 ): { [number]: { number } }
@@ -4470,8 +4474,8 @@ const function CreateLocalFlyingEntity(
 	id: number,
 	pos: Vector3?,
 	facing: Vector3?,
-	data: EntityData__DARKLUA_TYPE_aG
-): Entity__DARKLUA_TYPE_aF
+	data: EntityData__DARKLUA_TYPE_aH
+): Entity__DARKLUA_TYPE_aG
 return SecureCall(LocalFlyingEntity, ReplicatedStorage.LocalFlyingEntity, id, pos, facing, data)
 end
 
@@ -4508,13 +4512,13 @@ CameraCutScenes = require(ReplicatedStorage.CameraTools.CameraCutScenes).ZoomDis
 MemoryMatchManager = require(ReplicatedStorage.MemoryMatchManager).SetActiveGame,
 	MemoryMatchGameTypes = require(ReplicatedStorage.MemoryMatchGameTypes),
 
-StickerTypes = debug.getupvalue(require(ReplicatedStorage.Stickers.StickerTypes).GetTypes, 1) :: Stickers__DARKLUA_TYPE_bR,
+StickerTypes = debug.getupvalue(require(ReplicatedStorage.Stickers.StickerTypes).GetTypes, 1) :: Stickers__DARKLUA_TYPE_bS,
 
 StickerPrinterAnimator = require(ReplicatedStorage.Stickers.StickerPrinters.StickerPrinterAnimator),
 
-Collectors = debug.getupvalue(require(ReplicatedStorage.Collectors).SyncStats, 1) :: Collectors__DARKLUA_TYPE_be,
-	NPCData = debug.getupvalue(require(ReplicatedStorage.NPCs).Get, 1) :: Npcs__DARKLUA_TYPE_bw,
-	QuestData = debug.getupvalue(Quests.Get, 1) :: Quests__DARKLUA_TYPE_bI,
+Collectors = debug.getupvalue(require(ReplicatedStorage.Collectors).SyncStats, 1) :: Collectors__DARKLUA_TYPE_bf,
+	NPCData = debug.getupvalue(require(ReplicatedStorage.NPCs).Get, 1) :: Npcs__DARKLUA_TYPE_bx,
+	QuestData = debug.getupvalue(Quests.Get, 1) :: Quests__DARKLUA_TYPE_bJ,
 	QuestProgress = QuestProgress,
 
 LocalBees = (require(LocalAnimation.LocalBees) :: any).UpdateAppearance,
@@ -4564,9 +4568,9 @@ const Listeners = __DARKLUA_BUNDLE_MODULES.e()
 
 const character = Player.Character or Player.CharacterAdded:Wait() :: Model
 const humanoid = character:WaitForChild"Humanoid":: Humanoid
-const root = character:WaitForChild"HumanoidRootPart":: RootPart__DARKLUA_TYPE_cp
+const root = character:WaitForChild"HumanoidRootPart":: RootPart__DARKLUA_TYPE_cq
 
-const State: State__DARKLUA_TYPE_cv = {
+const State: State__DARKLUA_TYPE_cw = {
 	Context = {},
 	Active = true,
 	Bees = 0,
@@ -4591,7 +4595,7 @@ end
 
 const function set_state(character: Model)
 	const humanoid = character:WaitForChild"Humanoid":: Humanoid
-	const root = character:WaitForChild"HumanoidRootPart":: RootPart__DARKLUA_TYPE_cp
+	const root = character:WaitForChild"HumanoidRootPart":: RootPart__DARKLUA_TYPE_cq
 	Listeners.Add("died", humanoid.Died:Connect(died))
 
 State.Character = character
@@ -4607,14 +4611,14 @@ end __DARKLUA_BUNDLE_MODULES.f=function()local v=__DARKLUA_BUNDLE_MODULES.cache.
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Context = State.Context
 
-const Queue: { Task__DARKLUA_TYPE_cw } = {}
-const Fallback: { Task__DARKLUA_TYPE_cw } = {}
+const Queue: { Task__DARKLUA_TYPE_cx } = {}
+const Fallback: { Task__DARKLUA_TYPE_cx } = {}
 const EnabledTasks: { [string]: boolean? } = {}
 
 const Priorities: { [string]: number? } = {}
 local last_priority = 0
 
-const function find_priority_index(list: { Task__DARKLUA_TYPE_cw }, target_prio: number, high: number, inclusive: boolean): number
+const function find_priority_index(list: { Task__DARKLUA_TYPE_cx }, target_prio: number, high: number, inclusive: boolean): number
 	local low = 1
 
 while low <= high do
@@ -4633,9 +4637,9 @@ end
 
 const function Add(
 	name: string,
-	fn: (Context__DARKLUA_TYPE_bZ,...any) -> boolean | string,
+	fn: (Context__DARKLUA_TYPE_b_,...any) -> boolean | string,
 	fallback: boolean?,
-	skip_conditions: { TaskSkipCondition__DARKLUA_TYPE_bX? }?,
+	skip_conditions: { TaskSkipCondition__DARKLUA_TYPE_bY? }?,
 	priority: number?
 )
 	const target_queue = if fallback then Fallback else Queue
@@ -4667,7 +4671,7 @@ const prio = Priorities[name]
 	if not prio then return end
 
 Priorities[name] = nil
-	const target_queue: { Task__DARKLUA_TYPE_cw } = if fallback then Fallback else Queue
+	const target_queue: { Task__DARKLUA_TYPE_cx } = if fallback then Fallback else Queue
 	const start_index = find_priority_index(target_queue, prio, #target_queue, false)
 
 for i = start_index, #target_queue do
@@ -4683,7 +4687,7 @@ if entry.Name == name then
 	end
 end
 
-const function Cancel(name: string, bool: boolean?, task: Task__DARKLUA_TYPE_cw?, cancel_key: TaskCancelKey__DARKLUA_TYPE_bY, set_value: boolean?)
+const function Cancel(name: string, bool: boolean?, task: Task__DARKLUA_TYPE_cx?, cancel_key: TaskCancelKey__DARKLUA_TYPE_bZ, set_value: boolean?)
 	if set_value then
 		EnabledTasks[name] = bool or nil
 	end
@@ -4741,13 +4745,13 @@ const State = __DARKLUA_BUNDLE_MODULES.f()
 const HttpService = __DARKLUA_BUNDLE_MODULES.a()
 .HttpService
 
-const StateConfig: { [string]: ConfigValue__DARKLUA_TYPE_cx? } = { favorites = {} }
-const Defaults: { [string]: ConfigValue__DARKLUA_TYPE_cx? } = { favorites = {} }
-const Sliders: { [string]: SchemaSlider__DARKLUA_TYPE_cj? } = {}
-const Actions: { [string]: ActionCallback__DARKLUA_TYPE_cy? } = {}
-const Events: { [string]: ConfigEvents__DARKLUA_TYPE_cz? } = {}
+const StateConfig: { [string]: ConfigValue__DARKLUA_TYPE_cy? } = { favorites = {} }
+const Defaults: { [string]: ConfigValue__DARKLUA_TYPE_cy? } = { favorites = {} }
+const Sliders: { [string]: SchemaSlider__DARKLUA_TYPE_ck? } = {}
+const Actions: { [string]: ActionCallback__DARKLUA_TYPE_cz? } = {}
+const Events: { [string]: ConfigEvents__DARKLUA_TYPE_cA? } = {}
 
-const function values_equal(a: ConfigValue__DARKLUA_TYPE_cx?, b: ConfigValue__DARKLUA_TYPE_cx?): boolean
+const function values_equal(a: ConfigValue__DARKLUA_TYPE_cy?, b: ConfigValue__DARKLUA_TYPE_cy?): boolean
 	if a == b then
 		return true
 	end
@@ -4776,9 +4780,9 @@ const function GetSliderValue(value: number, min: number, max: number, step: num
 	return math.clamp(rounded, min, max)
 end
 
-const function GenerateDefaults(schema: Schema__DARKLUA_TYPE_b0)
+const function GenerateDefaults(schema: Schema__DARKLUA_TYPE_b1)
 	for _, tab in schema do
-		const folders: { SchemaFolder__DARKLUA_TYPE_b6} = {}
+		const folders: { SchemaFolder__DARKLUA_TYPE_b7} = {}
 
 for _, child in tab.Children do
 			if child.Kind == "navbar" then
@@ -4797,7 +4801,7 @@ for _, folder in folders do
 
 for _, item in folder.Children do
 				local id: string
-				local default: ConfigValue__DARKLUA_TYPE_cx?
+				local default: ConfigValue__DARKLUA_TYPE_cy?
 
 if item.Kind == "slider" then
 					id = item.ID
@@ -4891,7 +4895,7 @@ if not ok and err then
 return true, nil
 end
 
-const function RunAction(id: string, value: ConfigValue__DARKLUA_TYPE_cx?, old: ConfigValue__DARKLUA_TYPE_cx?)
+const function RunAction(id: string, value: ConfigValue__DARKLUA_TYPE_cy?, old: ConfigValue__DARKLUA_TYPE_cy?)
 
 const action = Actions[id]
 	if not action then return end
@@ -4908,7 +4912,7 @@ if not ok then
 	end
 end
 
-const function Set(id: string, value: ConfigValue__DARKLUA_TYPE_cx, silent: boolean?): boolean
+const function Set(id: string, value: ConfigValue__DARKLUA_TYPE_cy, silent: boolean?): boolean
 	const old = StateConfig[id]
 	if values_equal(old, value) then
 		return false
@@ -4937,23 +4941,23 @@ if Defaults[id] ~= nil then
 	return true
 end
 
-const function GetUpdateEvent(id: string): ((value: ConfigValue__DARKLUA_TYPE_cx) -> ())?
+const function GetUpdateEvent(id: string): ((value: ConfigValue__DARKLUA_TYPE_cy) -> ())?
 	const events_map = Events[id]
 	return events_map and events_map.Update
 end
 
-const function GetEvents(id: string): ConfigEvents__DARKLUA_TYPE_cz
+const function GetEvents(id: string): ConfigEvents__DARKLUA_TYPE_cA
 	local events_map = Events[id]
 	if events_map then
 		return events_map
 	else
-		const new: ConfigEvents__DARKLUA_TYPE_cz = { Listeners = {} }
+		const new: ConfigEvents__DARKLUA_TYPE_cA = { Listeners = {} }
 		Events[id] = new
 		return new
 	end
 end
 
-const function BindUpdate(instance: Instance, id: string, update: (ConfigValue__DARKLUA_TYPE_cx) -> ())
+const function BindUpdate(instance: Instance, id: string, update: (ConfigValue__DARKLUA_TYPE_cy) -> ())
 	const events = GetEvents(id)
 	events.Update = update
 
@@ -4962,11 +4966,11 @@ instance.Destroying:Once(function()
 	end)
 end
 
-const function OnChange(id: string, fn: ActionCallback__DARKLUA_TYPE_cy)
+const function OnChange(id: string, fn: ActionCallback__DARKLUA_TYPE_cz)
 	Actions[id] = fn
 end
 
-const function Subscribe(id: string, fn: (value: ConfigValue__DARKLUA_TYPE_cx) -> ())
+const function Subscribe(id: string, fn: (value: ConfigValue__DARKLUA_TYPE_cy) -> ())
 	const listeners = GetEvents(id).Listeners
 	table.insert(listeners, fn)
 
@@ -5158,22 +5162,22 @@ end __DARKLUA_BUNDLE_MODULES.i=function()local v=__DARKLUA_BUNDLE_MODULES.cache.
 return nil
 end __DARKLUA_BUNDLE_MODULES.j=function()local v=__DARKLUA_BUNDLE_MODULES.cache.j if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.j=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.Balloon = {}
 end
 end __DARKLUA_BUNDLE_MODULES.k=function()local v=__DARKLUA_BUNDLE_MODULES.cache.k if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.k=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.Bloom = {}
 end
 end __DARKLUA_BUNDLE_MODULES.l=function()local v=__DARKLUA_BUNDLE_MODULES.cache.l if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.l=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.Cloud = {}
 end
 end __DARKLUA_BUNDLE_MODULES.m=function()local v=__DARKLUA_BUNDLE_MODULES.cache.m if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.m=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.DupedIdMap = {}
 	items.DupedTokens = {}
 	items.DupedBear = {}
@@ -5181,20 +5185,20 @@ return function(items: ItemsState__DARKLUA_TYPE_ac)
 end
 end __DARKLUA_BUNDLE_MODULES.n=function()local v=__DARKLUA_BUNDLE_MODULES.cache.n if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.n=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.Leaves = {}
 	items.Sparkles = {}
 	items.AntFire = {}
 end
 end __DARKLUA_BUNDLE_MODULES.o=function()local v=__DARKLUA_BUNDLE_MODULES.cache.o if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.o=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.Mark = {}
 	items.PreciseMark = {}
 end
 end __DARKLUA_BUNDLE_MODULES.p=function()local v=__DARKLUA_BUNDLE_MODULES.cache.p if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.p=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.KillTime = {}
 	items.Mob = {}
 
@@ -5207,7 +5211,7 @@ items.Aphid = {}
 end
 end __DARKLUA_BUNDLE_MODULES.q=function()local v=__DARKLUA_BUNDLE_MODULES.cache.q if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.q=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.Avoid = {}
 
 items.Shower = {}
@@ -5234,7 +5238,7 @@ const function weak_values(): { [any]: any? }
 	return setmetatable({}, { __mode = "v" }) :: any
 end
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.RbcMobsIdToBucket = weak_values()
 	items.GoldCog = weak_values()
 
@@ -5250,12 +5254,12 @@ items.PartyCog = weak_values()
 end
 end __DARKLUA_BUNDLE_MODULES.s=function()local v=__DARKLUA_BUNDLE_MODULES.cache.s if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.s=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	items.Sprout = {}
 end
 end __DARKLUA_BUNDLE_MODULES.t=function()local v=__DARKLUA_BUNDLE_MODULES.cache.t if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.t=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const function create_field_bucket(): FieldBucket__DARKLUA_TYPE_dp
+const function create_field_bucket(): FieldBucket__DARKLUA_TYPE_dq
 	return {
 		Token = {},
 		PriorityToken = {},
@@ -5268,7 +5272,7 @@ BuffToken = {},
 	}
 end
 
-return function(items: ItemsState__DARKLUA_TYPE_ac)
+return function(items: ItemsState__DARKLUA_TYPE_ad)
 	const fields = { None = create_field_bucket() }
 	for _, field in workspace.FlowerZones:GetChildren() do
 		fields[field.Name] = create_field_bucket()
@@ -5282,7 +5286,7 @@ end __DARKLUA_BUNDLE_MODULES.u=function()local v=__DARKLUA_BUNDLE_MODULES.cache.
 
 const Hooks: { [(...any) -> ...any]: boolean? } = setmetatable({}, { __mode = "k" }) :: any
 
-const Items: ItemsState__DARKLUA_TYPE_dr = {} :: ItemsState__DARKLUA_TYPE_dr
+const Items: ItemsState__DARKLUA_TYPE_ds = {} :: ItemsState__DARKLUA_TYPE_ds
 
 const list = {
 __DARKLUA_BUNDLE_MODULES.j(),
@@ -5327,7 +5331,7 @@ local function count(value: any): number
 	return if type(value) == "number" and value >= 1 then math.floor(value) else 0
 end
 
-local function create(Path: any, data: any, now: number): Lob__DARKLUA_TYPE_ds?
+local function create(Path: any, data: any, now: number): Lob__DARKLUA_TYPE_dt?
 	if data.ID == nil or typeof(data.Start) ~= "Vector3" or typeof(data.Goal) ~= "Vector3" then return nil end
 	local size = if type(data.Size) == "number" and data.Size > 0 then data.Size else Path.BALL_DIAMETER
 	local walls = count(data.WallBounces)
@@ -5339,7 +5343,7 @@ local function create(Path: any, data: any, now: number): Lob__DARKLUA_TYPE_ds?
 	}
 end
 
-local function bounce(Path: any, lob: Lob__DARKLUA_TYPE_ds, data: any, now: number)
+local function bounce(Path: any, lob: Lob__DARKLUA_TYPE_dt, data: any, now: number)
 	if typeof(data.Pos) ~= "Vector3" or typeof(data.Velocity) ~= "Vector3" or type(data.Gravity) ~= "number" then return end
 	lob.flight = Path.MakeFrom(data.Pos, data.Velocity, data.Gravity, data.FloorY or lob.flight.FloorY, data.TopY or lob.flight.TopY)
 	lob.start = data.StartTime or now
@@ -5350,7 +5354,7 @@ local function bounce(Path: any, lob: Lob__DARKLUA_TYPE_ds, data: any, now: numb
 	end
 end
 
-local function landing(Path: any, lob: Lob__DARKLUA_TYPE_ds, now: number): (Vector3?, number?)
+local function landing(Path: any, lob: Lob__DARKLUA_TYPE_dt, now: number): (Vector3?, number?)
 	local flight, start, bounces = lob.flight, lob.start, lob.bounces
 	local walls, wallBounces = lob.walls, lob.wallBounces
 	for _ = 1, MAX_TURNS do
@@ -5377,7 +5381,7 @@ local function landing(Path: any, lob: Lob__DARKLUA_TYPE_ds, now: number): (Vect
 	return nil, nil
 end
 
-local function rank(lob: Lob__DARKLUA_TYPE_ds, farm: boolean, quests: {any}): number?
+local function rank(lob: Lob__DARKLUA_TYPE_dt, farm: boolean, quests: {any}): number?
 	if lob.kind == "Inspire" then return INSPIRE end
 	for _, quest in quests do
 		if quest.Lob == "Any" or quest.Lob == (lob.kind or "Other") then return QUEST end
@@ -5411,7 +5415,7 @@ const ReplicatedStorage = __DARKLUA_BUNDLE_MODULES.a()
 const Remotes = __DARKLUA_BUNDLE_MODULES.d()
 const Cache = Remotes.Cache
 
-const StateQuests: StateQuests__DARKLUA_TYPE_du = {
+const StateQuests: StateQuests__DARKLUA_TYPE_dv = {
 	List = {},
 	Priority = {},
 	Planters = {},
@@ -5438,7 +5442,7 @@ or string.find(npc, "Gummy Bear", 1, true) and StateConfig.quest_gummybear
 		or string.find(npc, "Bee Bear", 1, true) and StateConfig.quest_beebear
 end
 
-const function get_quest_type(task_info: QuestTask__DARKLUA_TYPE_bG): string?
+const function get_quest_type(task_info: QuestTask__DARKLUA_TYPE_bH): string?
 	if LobKind(task_info) then
 		return if StateConfig.quest_lobs then "Lob" else nil
 	elseif task_info.Type == "Collect Pollen" then
@@ -5584,7 +5588,7 @@ local description = task_info.Description
 					end
 					const display_name = quest_data.DisplayName
 
-const quest: QuestData__DARKLUA_TYPE_dt = {
+const quest: QuestData__DARKLUA_TYPE_du = {
 						Type = quest_type,
 						Title = if type(display_name) == "string" then display_name else quest_data.Name,
 						Description = if type(description) == "string" then description else task_info.Type,
@@ -5742,7 +5746,7 @@ const map = {
 	Winter = "Winter Memory Match",
 }
 
-const function get_matches(active_game: MemoryMatchGame__DARKLUA_TYPE_dv): { MemoryMatchSlot__DARKLUA_TYPE_bm}?
+const function get_matches(active_game: MemoryMatchGame__DARKLUA_TYPE_dw): { MemoryMatchSlot__DARKLUA_TYPE_bn}?
 	const slots = active_game.Grid.SlotArray
 	const matched = active_game.MatchedTiles
 	const revealed = active_game.RevealedTiles
@@ -5775,7 +5779,7 @@ const reward2 = revealed[i2]
 			end
 
 if reward1 == reward2 then
-				const matches = table.create(2) :: { MemoryMatchSlot__DARKLUA_TYPE_bm}
+				const matches = table.create(2) :: { MemoryMatchSlot__DARKLUA_TYPE_bn}
 
 if slot1.Tile.Flipped then
 					table.insert(matches, slot1)
@@ -5797,7 +5801,7 @@ end
 
 return function(): boolean
 	const console = assert(State.Console)
-	const active_game = debug.getupvalue(Remotes.MemoryMatchManager, 2) :: MemoryMatchGame__DARKLUA_TYPE_dv?
+	const active_game = debug.getupvalue(Remotes.MemoryMatchManager, 2) :: MemoryMatchGame__DARKLUA_TYPE_dw?
 	const grid = if active_game then active_game.Grid else nil
 
 if not active_game or not grid then
@@ -6875,7 +6879,7 @@ const function cancel_lineup()
 		CancelTask2"xflamelineup"	end
 end
 
-const function on_event(passives: { [string]: PassiveData__DARKLUA_TYPE_aD? })
+const function on_event(passives: { [string]: PassiveData__DARKLUA_TYPE_aE? })
 	for passive, data in passives do
 		if passive == "X-Flame" then
 			const action = data.Action
@@ -6948,7 +6952,7 @@ const rarities = {
 const UNKNOWN = 8
 const TITLES = { "Basic", "Rare", "Moon", "Gummy", "Epic", "Festive", "Legendary", "Supreme" }
 
-const rarities_name: { [number]: SproutRarities__DARKLUA_TYPE_dw } = {
+const rarities_name: { [number]: SproutRarities__DARKLUA_TYPE_dx } = {
 	"Basic",
 	"Rare",
 	"Moon",
@@ -7059,7 +7063,7 @@ local orig_spawn: (...unknown) -> ...unknown
 local orig_update: (...unknown) -> ...unknown
 local orig_remove: (...unknown) -> ...unknown
 
-const function on_spawn(data: BloomSpawnData__DARKLUA_TYPE_1, ...: unknown): ...unknown
+const function on_spawn(data: BloomSpawnData__DARKLUA_TYPE_2, ...: unknown): ...unknown
 	const farm = StateConfig.blooms or StateConfig.quest_near_blooms
 
 if farm or StateConfig.face_blooms then
@@ -7174,7 +7178,7 @@ const default_bucket = {
 	Task = "dupedtokens",
 }
 
-const icon_to_bucket: { [string]: { read Bucket: DupedBucket__DARKLUA_TYPE_7, read Task: string }? } = {
+const icon_to_bucket: { [string]: { read Bucket: DupedBucket__DARKLUA_TYPE_8, read Task: string }? } = {
 	["rbxassetid://5877939956"] = smiley_bucket,
 }
 
@@ -7182,7 +7186,7 @@ for _, icon in BearMorphIcons do
 	icon_to_bucket[icon] = bear_bucket
 end
 
-const function on_create(data: DupedSpawnData__DARKLUA_TYPE_6): ...unknown
+const function on_create(data: DupedSpawnData__DARKLUA_TYPE_7): ...unknown
 	if StateConfig.duped_tokens or StateConfig.quest_duped_tokens or StateConfig.smiley then
 		const route = icon_to_bucket[data.Icon] or default_bucket
 		const bucket = route.Bucket
@@ -7194,7 +7198,7 @@ const now = os.clock()
 		const end_time = now + (data.EndTime - workspace.ServerTime.Value)
 		const icon_id = if route == default_bucket then string.match(data.Icon, "%d+") else nil
 
-const token: DupedToken__DARKLUA_TYPE_8= {
+const token: DupedToken__DARKLUA_TYPE_9= {
 			Position = data.Pos,
 			Icon = data.Icon,
 			IconId = icon_id,
@@ -7330,7 +7334,7 @@ const function on_event(t: unknown, name: string, ...: unknown): ...unknown
 			original(t, name, ...)
 		end
 
-const data = t :: MarkSpawnData__DARKLUA_TYPE_ad		const model = data.Model
+const data = t :: MarkSpawnData__DARKLUA_TYPE_ae		const model = data.Model
 		const id = data.Id
 
 if data.Targets then
@@ -7369,7 +7373,7 @@ if decal.Texture == PRECISE_MARK_TEXTURE then
 		end
 	else
 		if name == "AnimDestroy" then
-			const data = t :: MarkCollectData__DARKLUA_TYPE_ae
+			const data = t :: MarkCollectData__DARKLUA_TYPE_af
 const id = data.Id
 
 Marks[id] = nil
@@ -7801,7 +7805,7 @@ const PartyMech = Items.PartyMech
 const PartyMegaMech = Items.PartyMegaMech
 
 const function on_move(id: number, ...: unknown)
-	local entity = Remotes.FlyingEntitiesByID[id] :: Entity__DARKLUA_TYPE_aF?
+	local entity = Remotes.FlyingEntitiesByID[id] :: Entity__DARKLUA_TYPE_aG?
 	if entity then
 		const type_name = entity.TypeName
 		if type_name ~= "Bee" or not StateConfig.hide_bees then
@@ -7819,7 +7823,7 @@ if (type_name == "Cogmower" or type_name == "Cogturret") and State.Status == "fa
 end
 
 const function on_move_to_part(id: number, ...: unknown)
-	local entity = Remotes.FlyingEntitiesByID[id] :: Entity__DARKLUA_TYPE_aF?
+	local entity = Remotes.FlyingEntitiesByID[id] :: Entity__DARKLUA_TYPE_aG?
 	if entity then
 		const type_name = entity.TypeName
 		if type_name ~= "Bee" or not StateConfig.hide_bees then
@@ -7836,7 +7840,7 @@ if (type_name == "Cogmower" or type_name == "Cogturret") and State.Status == "fa
 	end
 end
 
-const function on_create(id: number, pos: Vector3?, facing: Vector3?, data: EntityData__DARKLUA_TYPE_aG)
+const function on_create(id: number, pos: Vector3?, facing: Vector3?, data: EntityData__DARKLUA_TYPE_aH)
 
 const instance = Remotes.CreateLocalFlyingEntity(id, pos, facing, data)
 	local type_name = data.TypeName
@@ -7859,7 +7863,7 @@ if bucket then
 end
 
 const function on_destroy(id: number): ...unknown
-	local entity = Remotes.FlyingEntitiesByID[id] :: Entity__DARKLUA_TYPE_aF?
+	local entity = Remotes.FlyingEntitiesByID[id] :: Entity__DARKLUA_TYPE_aG?
 	if entity then
 		if entity.TypeName ~= "Bee" then
 			local bucket = RbcMobsIdToBucket[id]
@@ -8133,7 +8137,7 @@ if not isfile(`Rex-Edition/{DEFAULT}.json`) then
 	if not ok then warn(`Failed to create default config: {err}`) end
 end
 
-local autoload_map: AutoloadMap__DARKLUA_TYPE_dx = {}
+local autoload_map: AutoloadMap__DARKLUA_TYPE_dy = {}
 
 if isfile(AUTOLOAD_PATH) then
 	const ok, raw = pcall(readfile, AUTOLOAD_PATH)
@@ -8156,7 +8160,7 @@ end
 const own_entry = autoload_map[OWN_ID]
 const alias = autoload_map[Player.Name]
 
-const function save_autoload_file(map: AutoloadMap__DARKLUA_TYPE_dx): (boolean, string?)
+const function save_autoload_file(map: AutoloadMap__DARKLUA_TYPE_dy): (boolean, string?)
 	const ok, err = pcall(function()
 		writefile(AUTOLOAD_PATH, HttpService:JSONEncode(map))
 	end)
@@ -8188,7 +8192,7 @@ const function GetMap(): { string }
 	return t
 end
 
-const function save_autoload(map: AutoloadMap__DARKLUA_TYPE_dx): (boolean, string?)
+const function save_autoload(map: AutoloadMap__DARKLUA_TYPE_dy): (boolean, string?)
 	const ok, err = save_autoload_file(map)
 	if ok then
 		autoload_map = map
@@ -8299,7 +8303,7 @@ end
 
 const function Redirect(name: string, replacement: string): (boolean, string?)
 	const old_map = autoload_map
-	local updated: AutoloadMap__DARKLUA_TYPE_dx?
+	local updated: AutoloadMap__DARKLUA_TYPE_dy?
 
 for index, entry in old_map do
 		if entry and entry[1] == name then
@@ -8594,8 +8598,8 @@ if loaded_name then
 const changed: {
 		{
 			Id: string,
-			Value: ConfigValue__DARKLUA_TYPE_cx,
-			Old: ConfigValue__DARKLUA_TYPE_cx?,
+			Value: ConfigValue__DARKLUA_TYPE_cy,
+			Old: ConfigValue__DARKLUA_TYPE_cy?,
 		}
 	} = {}
 
@@ -8701,7 +8705,7 @@ if loaded and profile_current then
 	end
 end
 
-const function handle_action_result(title: string, ok: boolean, err: string?, options: Options__DARKLUA_TYPE_dy?)
+const function handle_action_result(title: string, ok: boolean, err: string?, options: Options__DARKLUA_TYPE_dz?)
 	const notify = assert(State.Notify)
 	if not ok then
 		notify("Error", err or "Config action failed", { Type = "error" })
@@ -8732,7 +8736,7 @@ if not (options and options.SkipRefresh) then
 	end
 end
 
-const function register_action(id: string, title: string, action: () -> (boolean, string?), options: Options__DARKLUA_TYPE_dy?)
+const function register_action(id: string, title: string, action: () -> (boolean, string?), options: Options__DARKLUA_TYPE_dz?)
 	OnChange(id, function()
 		const ok, err = action()
 		handle_action_result(title, ok, err, options)
@@ -8743,7 +8747,7 @@ const function register_input_action(
 	id: string,
 	title: string,
 	action: (value: string) -> (boolean, string?),
-	options: Options__DARKLUA_TYPE_dy?
+	options: Options__DARKLUA_TYPE_dz?
 )
 	OnChange(id, function(value)
 		if type(value) == "string" then
@@ -8868,11 +8872,11 @@ DigitalBeeShop = Vector3.new(-473, 61, 111),
 }
 end __DARKLUA_BUNDLE_MODULES.ag=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ag if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ag=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const function comes_before(a: SearchNode__DARKLUA_TYPE_dz, b: SearchNode__DARKLUA_TYPE_dz): boolean
+const function comes_before(a: SearchNode__DARKLUA_TYPE_dA, b: SearchNode__DARKLUA_TYPE_dA): boolean
 	return a.Priority < b.Priority or (a.Priority == b.Priority and a.Serial < b.Serial)
 end
 
-const function move_up(open_set: { SearchNode__DARKLUA_TYPE_dz }, node: SearchNode__DARKLUA_TYPE_dz)
+const function move_up(open_set: { SearchNode__DARKLUA_TYPE_dA }, node: SearchNode__DARKLUA_TYPE_dA)
 	local index = node.Index
 
 while index > 1 do
@@ -8892,7 +8896,7 @@ open_set[index] = node
 	node.Index = index
 end
 
-const function take_next(open_set: { SearchNode__DARKLUA_TYPE_dz }): SearchNode__DARKLUA_TYPE_dz
+const function take_next(open_set: { SearchNode__DARKLUA_TYPE_dA }): SearchNode__DARKLUA_TYPE_dA
 	const first = open_set[1]
 	const last = table.remove(open_set)
 	const size = #open_set
@@ -8922,14 +8926,14 @@ return first
 end
 
 const function build_path(
-	nodes: SearchNodes__DARKLUA_TYPE_dA,
-	waypoints: Waypoints__DARKLUA_TYPE_aW,
+	nodes: SearchNodes__DARKLUA_TYPE_dB,
+	waypoints: Waypoints__DARKLUA_TYPE_aX,
 	start_serial: number,
 	goal: number,
 	destination: Vector3,
 	start_blocked: ((Vector3) -> boolean)?
-): Path__DARKLUA_TYPE_aU
-const path: Path__DARKLUA_TYPE_aU= {}
+): Path__DARKLUA_TYPE_aV
+const path: Path__DARKLUA_TYPE_aV= {}
 	local serial = goal
 	local node = nodes[serial]
 
@@ -8986,17 +8990,17 @@ return path
 end
 
 return function(
-	waypoints: Waypoints__DARKLUA_TYPE_aW,
-	connections: Connections__DARKLUA_TYPE_aV,
+	waypoints: Waypoints__DARKLUA_TYPE_aX,
+	connections: Connections__DARKLUA_TYPE_aW,
 	start_serial: number,
 	goal_serial: number,
 	start: Vector3,
 	destination: Vector3,
-	cannon_links: Connections__DARKLUA_TYPE_aV?,
-	blocked: Blocked__DARKLUA_TYPE_a2?,
+	cannon_links: Connections__DARKLUA_TYPE_aW?,
+	blocked: Blocked__DARKLUA_TYPE_a3?,
 	start_blocked: ((Vector3) -> boolean)?,
 	fieldTrip: boolean?
-): Path__DARKLUA_TYPE_aU?
+): Path__DARKLUA_TYPE_aV?
 	const blocked_edges = if blocked then blocked.Edges else nil
 	const blocked_nodes = if blocked then blocked.Nodes else nil
 
@@ -9013,7 +9017,7 @@ const goal = waypoints[goal_serial]
 		then cannon_links
 		else nil
 
-const first: SearchNode__DARKLUA_TYPE_dz = {
+const first: SearchNode__DARKLUA_TYPE_dA = {
 		Serial = start_serial,
 		Cost = 0,
 		Heuristic = 0,
@@ -9023,7 +9027,7 @@ const first: SearchNode__DARKLUA_TYPE_dz = {
 	}
 
 const open_set = { first }
-	const nodes: SearchNodes__DARKLUA_TYPE_dA = { [start_serial] = first }
+	const nodes: SearchNodes__DARKLUA_TYPE_dB = { [start_serial] = first }
 
 while #open_set > 0 do
 		const current = take_next(open_set)
@@ -9087,7 +9091,7 @@ known.Cost = cost
 			else
 				const heuristic = if discounted_links then 0 else (target - goal).Magnitude
 
-const node: SearchNode__DARKLUA_TYPE_dz = {
+const node: SearchNode__DARKLUA_TYPE_dA = {
 					Serial = neighbor,
 					Cost = cost,
 					Heuristic = heuristic,
@@ -9125,7 +9129,7 @@ const is_blocked_fns: { [string]: (() -> boolean)? } = {
 	end,
 }
 
-const function block_edge(blocked: BlockedEdges__DARKLUA_TYPE_dE, from: number, to: number)
+const function block_edge(blocked: BlockedEdges__DARKLUA_TYPE_dF, from: number, to: number)
 	local row = blocked[from]
 
 if not row then
@@ -9136,9 +9140,9 @@ if not row then
 row[to] = true
 end
 
-return function(edge_rules: EdgeRules__DARKLUA_TYPE_dC, node_rules: NodeRules__DARKLUA_TYPE_dD): Blocked__DARKLUA_TYPE_dG?
-	const blocked_edges: BlockedEdges__DARKLUA_TYPE_dE = {}
-	const blocked_nodes: BlockedNodes__DARKLUA_TYPE_dF = {}
+return function(edge_rules: EdgeRules__DARKLUA_TYPE_dD, node_rules: NodeRules__DARKLUA_TYPE_dE): Blocked__DARKLUA_TYPE_dH?
+	const blocked_edges: BlockedEdges__DARKLUA_TYPE_dF = {}
+	const blocked_nodes: BlockedNodes__DARKLUA_TYPE_dG = {}
 	const checked: { [string]: boolean? } = {}
 
 const function check_condition(condition: string): boolean
@@ -9471,7 +9475,7 @@ end __DARKLUA_BUNDLE_MODULES.ao=function()local v=__DARKLUA_BUNDLE_MODULES.cache
 const Cannon = __DARKLUA_BUNDLE_MODULES.ak()
 const UseToy = __DARKLUA_BUNDLE_MODULES.aj()
 
-const handlers: { [string]: Handler__DARKLUA_TYPE_dH? } = {
+const handlers: { [string]: Handler__DARKLUA_TYPE_dI? } = {
 	KingBeetle = __DARKLUA_BUNDLE_MODULES.al(),
 }
 
@@ -9495,7 +9499,7 @@ const toy_names: { [string]: string? } = {
 	Slingshot = "Slingshot",
 }
 
-const cannon_times: { [string]: CannonTime__DARKLUA_TYPE_dI? } = {
+const cannon_times: { [string]: CannonTime__DARKLUA_TYPE_dJ? } = {
 	["20BeeGate"] = { Delay = 0.6, Duration = 5 },
 	["Badge Guild"] = { Delay = 0.95, Duration = 4.7 },
 	["Bamboo Field"] = { Delay = 1.25, Duration = 2 },
@@ -9539,7 +9543,7 @@ return nil
 end
 end __DARKLUA_BUNDLE_MODULES.ap=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ap if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ap=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const function build(entries: { Entry__DARKLUA_TYPE_dJ }): Node__DARKLUA_TYPE_dL?
+const function build(entries: { Entry__DARKLUA_TYPE_dK }): Node__DARKLUA_TYPE_dM?
 
 const count = #entries
 	if count == 0 then return nil end
@@ -9564,15 +9568,15 @@ max_x = math.max(max_x, point.X)
 	end
 
 const x, y, z = max_x - min_x, max_y - min_y, max_z - min_z
-	const axis: Axis__DARKLUA_TYPE_dK = if x >= y and x >= z then "X" elseif y >= z then "Y" else "Z"
+	const axis: Axis__DARKLUA_TYPE_dL = if x >= y and x >= z then "X" elseif y >= z then "Y" else "Z"
 
 table.sort(entries, function(a: any, b: any)
 		return a.Position[axis] < b.Position[axis]
 	end)
 
 const middle = (count + 1) // 2
-	const left: { Entry__DARKLUA_TYPE_dJ } = {}
-	const right: { Entry__DARKLUA_TYPE_dJ } = {}
+	const left: { Entry__DARKLUA_TYPE_dK } = {}
+	const right: { Entry__DARKLUA_TYPE_dK } = {}
 
 table.move(entries, 1, middle - 1, 1, left)
 	table.move(entries, middle + 1, count, 1, right)
@@ -9586,12 +9590,12 @@ return {
 end
 
 const function visit(
-	node: Node__DARKLUA_TYPE_dL,
+	node: Node__DARKLUA_TYPE_dM,
 	point: Vector3,
 	best: number?,
 	best_sq: number,
 	params: RaycastParams?,
-	blocked_nodes: BlockedNodes__DARKLUA_TYPE_a1?
+	blocked_nodes: BlockedNodes__DARKLUA_TYPE_a2?
 ): (number?, number)
 	const entry, axis = node.Entry, node.Axis
 	local near, far = node.Left, node.Right
@@ -9629,13 +9633,13 @@ return best, best_sq
 end
 
 return function(points: { Vector3 })
-	const entries: { Entry__DARKLUA_TYPE_dJ } = {}
+	const entries: { Entry__DARKLUA_TYPE_dK } = {}
 	for id, position in points do
 		entries[#entries + 1] = { Id = id, Position = position }
 	end
 
 const root = build(entries)
-	return function(point: Vector3, limit: number?, params: RaycastParams?, blocked: BlockedNodes__DARKLUA_TYPE_a1?): number?
+	return function(point: Vector3, limit: number?, params: RaycastParams?, blocked: BlockedNodes__DARKLUA_TYPE_a2?): number?
 		if not root then
 			return nil
 		end
@@ -13113,7 +13117,7 @@ end __DARKLUA_BUNDLE_MODULES.ar=function()local v=__DARKLUA_BUNDLE_MODULES.cache
 
 const BuildNearestIndex = __DARKLUA_BUNDLE_MODULES.aq()
 
-const Waypoints: Waypoints__DARKLUA_TYPE_aW= __DARKLUA_BUNDLE_MODULES.ar()
+const Waypoints: Waypoints__DARKLUA_TYPE_aX= __DARKLUA_BUNDLE_MODULES.ar()
 local nearest_index: typeof(BuildNearestIndex(Waypoints))?
 
 const filter: { Instance } = {
@@ -13138,8 +13142,8 @@ const START_LIMIT_SQ = START_LIMIT * START_LIMIT
 const function FindNodes(
 	start: Vector3,
 	destination: Vector3?,
-	points: Waypoints__DARKLUA_TYPE_aW,
-	blocked_nodes: BlockedNodes__DARKLUA_TYPE_a1?
+	points: Waypoints__DARKLUA_TYPE_aX,
+	blocked_nodes: BlockedNodes__DARKLUA_TYPE_a2?
 ): (number?, number?)
 	if points == Waypoints then
 		const nearest = nearest_index or BuildNearestIndex(Waypoints)
@@ -13202,7 +13206,7 @@ local function flat(v: Vector3): number
 	return math.sqrt(v.X * v.X + v.Z * v.Z)
 end
 
-local function plan(position: Vector3, path: { Point__DARKLUA_TYPE_dM }, index: number, clear: (Vector3, Vector3) -> boolean): number?
+local function plan(position: Vector3, path: { Point__DARKLUA_TYPE_dN }, index: number, clear: (Vector3, Vector3) -> boolean): number?
 	local found: number?
 for last = index, #path do
 		local target = path[last]
@@ -13228,7 +13232,7 @@ local straight = true
 	return found
 end
 
-local function resume(position: Vector3, path: { Point__DARKLUA_TYPE_dM }, index: number, last: number): number
+local function resume(position: Vector3, path: { Point__DARKLUA_TYPE_dN }, index: number, last: number): number
 	local nearest, best = index, math.huge
 	for i = index, last do
 		local distance = flat(path[i].Position - position)
@@ -42751,7 +42755,7 @@ label.Size = UDim2.fromScale(1, 1)
 	label.Parent = billboard
 end
 
-const function Draw(start: Vector3, path: Path__DARKLUA_TYPE_aU): Folder?
+const function Draw(start: Vector3, path: Path__DARKLUA_TYPE_aV): Folder?
 	Clear(folder)
 	const last = path[#path]
 
@@ -42830,12 +42834,12 @@ const Glide = __DARKLUA_BUNDLE_MODULES.au()
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const WaitWhile = Services.WaitWhile
 
-const Waypoints: Waypoints__DARKLUA_TYPE_dQ = __DARKLUA_BUNDLE_MODULES.ar()
-const Connections = __DARKLUA_BUNDLE_MODULES.av() :: Connections__DARKLUA_TYPE_dP
-const EdgeRules = __DARKLUA_BUNDLE_MODULES.aw() :: EdgeRules__DARKLUA_TYPE_aZ
-const NodeRules = __DARKLUA_BUNDLE_MODULES.ax() :: NodeRules__DARKLUA_TYPE_a_
-const CannonLinks = __DARKLUA_BUNDLE_MODULES.ay() :: Connections__DARKLUA_TYPE_dP
-const JumpLinks = __DARKLUA_BUNDLE_MODULES.az() :: Connections__DARKLUA_TYPE_dP
+const Waypoints: Waypoints__DARKLUA_TYPE_dR = __DARKLUA_BUNDLE_MODULES.ar()
+const Connections = __DARKLUA_BUNDLE_MODULES.av() :: Connections__DARKLUA_TYPE_dQ
+const EdgeRules = __DARKLUA_BUNDLE_MODULES.aw() :: EdgeRules__DARKLUA_TYPE_a_
+const NodeRules = __DARKLUA_BUNDLE_MODULES.ax() :: NodeRules__DARKLUA_TYPE_a0
+const CannonLinks = __DARKLUA_BUNDLE_MODULES.ay() :: Connections__DARKLUA_TYPE_dQ
+const JumpLinks = __DARKLUA_BUNDLE_MODULES.az() :: Connections__DARKLUA_TYPE_dQ
 
 local cannon_enabled = false
 local jump_enabled = false
@@ -42847,7 +42851,7 @@ for _, links in CannonLinks do
 	end
 end
 
-const function apply_links(links: Connections__DARKLUA_TYPE_dP, enabled: boolean)
+const function apply_links(links: Connections__DARKLUA_TYPE_dQ, enabled: boolean)
 	for from, edges in links do
 		const neighbors = Connections[from]
 
@@ -42862,10 +42866,10 @@ const function GetPath(
 	destination: Vector3,
 	cannon: boolean?,
 	jump_shortcuts: boolean?,
-	custom_waypoints: Waypoints__DARKLUA_TYPE_dQ?,
-	custom_connections: Connections__DARKLUA_TYPE_dP?,
+	custom_waypoints: Waypoints__DARKLUA_TYPE_dR?,
+	custom_connections: Connections__DARKLUA_TYPE_dQ?,
 	fieldTrip: boolean?
-): Path__DARKLUA_TYPE_dO?
+): Path__DARKLUA_TYPE_dP?
 	if not custom_connections then
 		const use_cannon = cannon == true
 		if cannon_enabled ~= use_cannon then
@@ -42897,7 +42901,7 @@ const cannon_links = if cannon and not custom_connections then CannonLinks else 
 return Search(waypoints, connections, from, to, start, destination, cannon_links, blocked, start_blocked, fieldTrip)
 end
 
-local function follow(waypoint: Vector3, name: string?, waypoints: Path__DARKLUA_TYPE_dO?, fieldTrip: boolean?): (boolean, Vector3?)
+local function follow(waypoint: Vector3, name: string?, waypoints: Path__DARKLUA_TYPE_dP?, fieldTrip: boolean?): (boolean, Vector3?)
 	const character = State.Character
 	const humanoid = State.Humanoid
 	const root = State.Root
@@ -42996,7 +43000,7 @@ if draw_route then
 	return success, stalledAt
 end
 
-local function Pathfind(waypoint: Vector3, name: string?, waypoints: Path__DARKLUA_TYPE_dO?, fieldTrip: boolean?): boolean
+local function Pathfind(waypoint: Vector3, name: string?, waypoints: Path__DARKLUA_TYPE_dP?, fieldTrip: boolean?): boolean
 	local character, humanoid, root = State.Character, State.Humanoid, State.Root
 	for attempt = 1, 3 do
 		local ok, target = follow(waypoint, name, waypoints, fieldTrip)
@@ -43108,7 +43112,7 @@ params.FilterType = Enum.RaycastFilterType.Include
 local GummyLeave: () -> boolean
 local MoveToGlueDispenser: (Vector3) -> boolean
 
-const function Move(waypoint: Vector3, name: string?, waypoints: { Waypoint__DARKLUA_TYPE_aT}?, skip_cave_exit: boolean?): boolean
+const function Move(waypoint: Vector3, name: string?, waypoints: { Waypoint__DARKLUA_TYPE_aU}?, skip_cave_exit: boolean?): boolean
 	if name == "Glue Dispenser" or name == "Gummy Mask" or name == "Gummyballer" then
 		return MoveToGlueDispenser(waypoint)
 	end
@@ -43241,7 +43245,7 @@ const CLOUD_BOOSTS = {
 const function FarmParticle<K, V>(
 	target: Vector3 | BasePart,
 	range: number,
-	bucket: ({ [K]: V? } | TokenBucket__DARKLUA_TYPE_aP)?,
+	bucket: ({ [K]: V? } | TokenBucket__DARKLUA_TYPE_aQ)?,
 	id: K?,
 	remove: boolean?,
 	collect: boolean?,
@@ -43563,7 +43567,7 @@ layout.SortOrder = Enum.SortOrder.LayoutOrder
 	return layout
 end
 
-Utils.AddPadding=function(parent: Instance, values: PaddingValues__DARKLUA_TYPE_dR)
+Utils.AddPadding=function(parent: Instance, values: PaddingValues__DARKLUA_TYPE_dS)
 const padding = Instance.new"UIPadding"
 if values.Top then    padding.PaddingTop = UDim.new(0, values.Top) end
 	if values.Bottom then padding.PaddingBottom = UDim.new(0, values.Bottom) end
@@ -43668,14 +43672,14 @@ const AddCorner = Utils.AddCorner
 
 const TweenService = __DARKLUA_BUNDLE_MODULES.a()
 .TweenService
-local bar_instance: BarInstance__DARKLUA_TYPE_dS?
+local bar_instance: BarInstance__DARKLUA_TYPE_dT?
 
 const function clone_bar()
 	if bar_instance then
 		return bar_instance:Clone()
 	end
 
-const bar = Instance.new"Frame":: BarInstance__DARKLUA_TYPE_dS
+const bar = Instance.new"Frame":: BarInstance__DARKLUA_TYPE_dT
 	bar.Name = "Bar"
 	bar.Active = true
 	bar.BorderSizePixel = 0
@@ -43863,7 +43867,7 @@ return function(
 	viewport: ScreenGui,
 	initial_size: Vector2,
 	minimum_size: Vector2,
-	options: Options__DARKLUA_TYPE_dT?
+	options: Options__DARKLUA_TYPE_dU?
 )
 	local function scale()
 		local uiScale = window:FindFirstChildOfClass"UIScale"
@@ -44078,6 +44082,7 @@ return {
 			"Automatic planters: choose nectars and planters, the rest is done for you (Test)",
 			"Webhook: balance picture and completed quests",
 			"Planters: monthly Swirled and Caustic Wax",
+			"Hive combos: pictures of the bees and their places",
 			"Mobs: collects their loot, also when bees kill them in passing",
 			"Mondo Chick: tokens and Precise during the fight",
 			"Glider on straight parts of trips",
@@ -44122,7 +44127,7 @@ end
 
 local modal_instance: Frame?
 
-return function(library: UI__DARKLUA_TYPE_W)
+return function(library: UI__DARKLUA_TYPE_X)
 	if modal_instance then
 		modal_instance:Destroy()
 		modal_instance = nil
@@ -44145,7 +44150,7 @@ for _, change in release.Changes do
 end
 end __DARKLUA_BUNDLE_MODULES.aL=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aL if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aL=v end return v.c end end do local function __modImpl()
 
-local renderer: IconRenderer__DARKLUA_TYPE_dU?
+local renderer: IconRenderer__DARKLUA_TYPE_dV?
 
 const function make(name: string): GuiObject?
 	if not renderer then
@@ -44155,7 +44160,7 @@ const module = menu and menu:FindFirstChild"NPCIcons"
 if not module or not module:IsA"ModuleScript"then
 			return nil
 		end
-		renderer = require(module) :: IconRenderer__DARKLUA_TYPE_dU
+		renderer = require(module) :: IconRenderer__DARKLUA_TYPE_dV
 	end
 
 const icons = renderer
@@ -44272,7 +44277,7 @@ const TweenService = __DARKLUA_BUNDLE_MODULES.a()
 .TweenService
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 
-const HANDLERS: { [Instance]: Handler__DARKLUA_TYPE_dW? } = setmetatable({}, { __mode = "k" })
+const HANDLERS: { [Instance]: Handler__DARKLUA_TYPE_dX? } = setmetatable({}, { __mode = "k" })
 
 const function SetVisible(instance: GuiObject, visible: boolean, animate: boolean)
 	const parent = instance.Parent
@@ -44285,7 +44290,7 @@ if handler then
 	end
 end
 
-const function Bind(instance: GuiObject, condition: ShowIf__DARKLUA_TYPE_b1?, set_visible: ((boolean) -> ())?)
+const function Bind(instance: GuiObject, condition: ShowIf__DARKLUA_TYPE_b2?, set_visible: ((boolean) -> ())?)
 	if not condition then
 		return
 	end
@@ -44312,9 +44317,9 @@ if type(id) == "boolean" then
 end
 
 const function Track(box: GuiObject, refresh_folder: (Instance?) -> ())
-	const transitions: { [GuiObject]: Transition__DARKLUA_TYPE_dV? } = {}
+	const transitions: { [GuiObject]: Transition__DARKLUA_TYPE_dW? } = {}
 
-const function cancel_tween(transition: Transition__DARKLUA_TYPE_dV)
+const function cancel_tween(transition: Transition__DARKLUA_TYPE_dW)
 		const animation = transition.Animation
 		transition.Animation = nil
 
@@ -44687,10 +44692,10 @@ return function(
 	values: unknown,
 	initial_value: ConfigValue__DARKLUA_TYPE_b?,
 	on_changed: ((string, ConfigValue__DARKLUA_TYPE_b, boolean?) -> ())?,
-	options: DropdownOptions__DARKLUA_TYPE_cg?,
+	options: DropdownOptions__DARKLUA_TYPE_ch?,
 	on_height_changed: ((height: number) -> ())?
 )
-	const settings: DropdownOptions__DARKLUA_TYPE_cg= options or {}
+	const settings: DropdownOptions__DARKLUA_TYPE_ch= options or {}
 	local choices = get_values(values, settings.Start)
 
 if #choices == (settings.Start and 1 or 0) and settings.Values then
@@ -45073,7 +45078,7 @@ local function split(slot: number): (number, number)
 	return slot // 100, slot % 100
 end
 
-local function readBee(file: any, groupOf: (string) -> string?): Bee__DARKLUA_TYPE_dX
+local function readBee(file: any, groupOf: (string) -> string?): Bee__DARKLUA_TYPE_dY
 	local groups = {}
 	for name in file.Mutas or {} do
 		local group = groupOf(name)
@@ -45087,8 +45092,8 @@ local function readBee(file: any, groupOf: (string) -> string?): Bee__DARKLUA_TY
 	}
 end
 
-local function read(honeycomb: any, groupOf: (string) -> string?): Hive__DARKLUA_TYPE_dY
-	local hive: Hive__DARKLUA_TYPE_dY = {}
+local function read(honeycomb: any, groupOf: (string) -> string?): Hive__DARKLUA_TYPE_dZ
+	local hive: Hive__DARKLUA_TYPE_dZ = {}
 	for column, cells in honeycomb do
 		for row, file in cells do
 			local x, y = tonumber(tostring(column):match"%d+"), tonumber(tostring(row):match"%d+")
@@ -45099,12 +45104,12 @@ local function read(honeycomb: any, groupOf: (string) -> string?): Hive__DARKLUA
 	return hive
 end
 
-local function fits(bee: Bee__DARKLUA_TYPE_dX, slot: any, def: any): boolean
+local function fits(bee: Bee__DARKLUA_TYPE_dY, slot: any, def: any): boolean
 	return bee.type == slot[3] and (not slot.Gifted or bee.gifted)
 		and (not def.Mutation or bee.groups[def.Mutation] == true) and bee.lvl >= (def.Level or 1)
 end
 
-local function missing(def: any, hive: Hive__DARKLUA_TYPE_dY, blocked: {[number]: any}): ({any}, {[number]: boolean})
+local function missing(def: any, hive: Hive__DARKLUA_TYPE_dZ, blocked: {[number]: any}): ({any}, {[number]: boolean})
 	local slots = table.clone(def.Slots)
 
 table.sort(slots, function(a, b) return (a.Gifted and 1 or 0) > (b.Gifted and 1 or 0) end)
@@ -45148,7 +45153,7 @@ if not pick or (hive[pick].gifted and not bee.gifted) then pick = position end
 	return result, used
 end
 
-local function swapsFor(targets: {number}, chosen: {number}, hive: Hive__DARKLUA_TYPE_dY): {Swap__DARKLUA_TYPE_dZ}
+local function swapsFor(targets: {number}, chosen: {number}, hive: Hive__DARKLUA_TYPE_dZ): {Swap__DARKLUA_TYPE_d_}
 	local at, where = {}, {}
 	local swaps = {}
 	local function original(position) return at[position] or position end
@@ -45164,8 +45169,8 @@ local function swapsFor(targets: {number}, chosen: {number}, hive: Hive__DARKLUA
 	return swaps
 end
 
-local function place(def: any, hive: Hive__DARKLUA_TYPE_dY, blocked: {[number]: any}): Fit__DARKLUA_TYPE_d_?
-	local bestCount ,best: Fit__DARKLUA_TYPE_d_?= math.huge
+local function place(def: any, hive: Hive__DARKLUA_TYPE_dZ, blocked: {[number]: any}): Fit__DARKLUA_TYPE_d0?
+	local bestCount ,best: Fit__DARKLUA_TYPE_d0?= math.huge
 	local order = {}
 	for i = 1, #def.Slots do order[i] = i end
 	table.sort(order, function(a, b)
@@ -45228,7 +45233,7 @@ other = position
 	return best
 end
 
-local function marks(fit: Fit__DARKLUA_TYPE_d_, hive: Hive__DARKLUA_TYPE_dY)
+local function marks(fit: Fit__DARKLUA_TYPE_d0, hive: Hive__DARKLUA_TYPE_dZ)
 	local result, links = {}, {}
 	local function add(slot: number, step: number, line: string)
 		local mark = result[slot]
@@ -45249,13 +45254,13 @@ local function marks(fit: Fit__DARKLUA_TYPE_d_, hive: Hive__DARKLUA_TYPE_dY)
 	return result, links
 end
 
-local function apply(hive: Hive__DARKLUA_TYPE_dY, swaps: {Swap__DARKLUA_TYPE_dZ}): Hive__DARKLUA_TYPE_dY
+local function apply(hive: Hive__DARKLUA_TYPE_dZ, swaps: {Swap__DARKLUA_TYPE_d_}): Hive__DARKLUA_TYPE_dZ
 	local copy = table.clone(hive)
 	for _, swap in swaps do copy[swap.a], copy[swap.b] = copy[swap.b], copy[swap.a] end
 	return copy
 end
 
-local function complete(def: any, slots: {number}, hive: Hive__DARKLUA_TYPE_dY): boolean
+local function complete(def: any, slots: {number}, hive: Hive__DARKLUA_TYPE_dZ): boolean
 	for i, slot in def.Slots do
 		local bee = hive[slots[i] ]
 		if not bee or not fits(bee, slot, def) then return false end
@@ -45263,7 +45268,7 @@ local function complete(def: any, slots: {number}, hive: Hive__DARKLUA_TYPE_dY):
 	return true
 end
 
-local function plan(ready: {any}, hive: Hive__DARKLUA_TYPE_dY, blocked: {[number]: any}, pause: (() -> ())?, value: ((any) -> number)?)
+local function plan(ready: {any}, hive: Hive__DARKLUA_TYPE_dZ, blocked: {[number]: any}, pause: (() -> ())?, value: ((any) -> number)?)
 	local worth = value or function() return 1 end
 	local best, bestSwaps, bestValue = {}, 0, 0
 	for start = 1, math.min(#ready, 12) do
@@ -45305,9 +45310,9 @@ return {
 }
 end __DARKLUA_BUNDLE_MODULES.aR=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aR if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aR=v end return v.c end end do local function __modImpl()
 
-local function color(name: string, extraStats: {[string]: number}, extraWords: {[string]: number}): Goal__DARKLUA_TYPE_d0
+local function color(name: string, extraStats: {[string]: number}, extraWords: {[string]: number}): Goal__DARKLUA_TYPE_d1
 	local lower = name:lower()
-	local goal: Goal__DARKLUA_TYPE_d0 = {
+	local goal: Goal__DARKLUA_TYPE_d1 = {
 		stats = {
 			[lower .. " pollen"] = 1, pollen = 1, [lower .. " field capacity"] = 0.6, capacity = 0.5,
 			["bee gather pollen"] = 0.4, ["tool pollen"] = 0.4, ["bomb pollen"] = 0.4, ["lob pollen"] = 0.3,
@@ -45320,7 +45325,7 @@ local function color(name: string, extraStats: {[string]: number}, extraWords: {
 	return goal
 end
 
-local goals: {[string]: Goal__DARKLUA_TYPE_d0} = {
+local goals: {[string]: Goal__DARKLUA_TYPE_d1} = {
 	["Blue Pollen"] = color("Blue", {["blue bomb pollen"] = 0.5, ["bubble pollen"] = 0.5}, {["blue bomb"] = 6, bubble = 3}),
 	["Red Pollen"] = color("Red", {["red bomb pollen"] = 0.5, ["flame pollen"] = 0.5, ["dark flame pollen"] = 0.3},
 		{["red bomb"] = 6, inferno = 6, flame = 3}),
@@ -45358,7 +45363,7 @@ local goals: {[string]: Goal__DARKLUA_TYPE_d0} = {
 
 local names = {"Any", "Blue Pollen", "Red Pollen", "White Pollen", "Capacity", "Honey", "Attack", "Nectar", "Shooting Stars"}
 
-local function line(goal: Goal__DARKLUA_TYPE_d0, text: string): number
+local function line(goal: Goal__DARKLUA_TYPE_d1, text: string): number
 	text = text:lower():gsub("^•%s*", ""):gsub("%s+$", "")
 
 local sign, amount, stat = text:match"^([%+%-])([%d%.]+)%% (.+)$"
@@ -45668,6 +45673,145 @@ return {
 }
 end __DARKLUA_BUNDLE_MODULES.aU=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aU if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aU=v end return v.c end end do local function __modImpl()
 
+return function(parent: Instance, size: number, color: Color3): (Frame, { Frame })
+	local function frame(owner: Instance, extent: UDim2): Frame
+		local item = Instance.new"Frame"
+item.AnchorPoint = Vector2.new(0.5, 0.5)
+		item.BorderSizePixel = 0
+		item.Position = UDim2.fromScale(0.5, 0.5)
+		item.Size = extent
+		item.Parent = owner
+		return item
+	end
+	local root = frame(parent, UDim2.fromOffset(size, size))
+	root.BackgroundTransparency = 1
+	local parts = {}
+	for i = 0, 2 do
+		local item = frame(root, UDim2.fromOffset(size / math.sqrt(3), size))
+		item.BackgroundColor3 = color
+		item.Rotation = i * 60
+		parts[i + 1] = item
+	end
+	return root, parts
+end
+end __DARKLUA_BUNDLE_MODULES.aV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aV=v end return v.c end end do local function __modImpl()
+
+local Services = __DARKLUA_BUNDLE_MODULES.a()
+local Utils = __DARKLUA_BUNDLE_MODULES.aF()
+local Hexagon = __DARKLUA_BUNDLE_MODULES.aV()
+
+local GAP = 3
+local EDGE = Color3.fromRGB(120, 122, 128)
+local FACTOR = math.sqrt(3) / 2
+local types: any
+
+local function layout(cells: { Cell__DARKLUA_TYPE_d2 }, size: number): ({ { x: number, y: number } }, number, number)
+	local pitch = size + GAP
+	local left, right, low, high = math.huge, -math.huge, math.huge, -math.huge
+	local function heightOf(cell: Cell__DARKLUA_TYPE_d2): number return cell.y * 2 + (if cell.x % 2 == 0 then 1 else 0) end
+	for _, cell in cells do
+		local height = heightOf(cell)
+		left, right = math.min(left, cell.x), math.max(right, cell.x)
+		low, high = math.min(low, height), math.max(high, height)
+	end
+	if #cells == 0 then return {}, 0, 0 end
+	local wide = size / FACTOR + GAP
+	local points = {}
+	for i, cell in cells do
+		points[i] = {
+			x = wide / 2 + (cell.x - left) * pitch * FACTOR,
+			y = pitch / 2 + (high - heightOf(cell)) * pitch / 2,
+		}
+	end
+	return points, math.ceil(wide + (right - left) * pitch * FACTOR), math.ceil(pitch + (high - low) * pitch / 2)
+end
+
+local function bee(parent: Instance, size: number, cell: Cell__DARKLUA_TYPE_d2)
+	types = types or require(Services.ReplicatedStorage:FindFirstChild"BeeTypes")
+	local info = if cell.type then types:Get(cell.type) else nil
+	local color = if info then (cell.gifted and info.GiftedBodyColor or info.BodyColor) else Utils.ObjectColor
+	if cell.dim then color = color:Lerp(Utils.ModalBackgroundColor, 0.6) end
+	if cell.ring then
+		Hexagon(parent, size + 4, cell.ring)
+	elseif not cell.dim then
+
+Hexagon(parent, size + 1, EDGE)
+	end
+	Hexagon(parent, size - 1, color)
+	if not info then return end
+	local face = Instance.new"ImageLabel"
+face.AnchorPoint = Vector2.new(0.5, 0.5)
+	face.BackgroundTransparency = 1
+	face.Image = info.FaceOutline or ""
+	face.ImageColor3 = (cell.gifted and info.GiftedFaceColor) or info.FaceColor or Color3.new(1, 1, 1)
+	face.ImageTransparency = if cell.dim then 0.6 else 0
+	face.Position = UDim2.fromScale(0.5, 0.5)
+	face.Size = UDim2.fromOffset(size - 3, size - 3)
+	face.Parent = parent
+end
+
+local function draw(parent: Instance, cells: { Cell__DARKLUA_TYPE_d2 }, size: number): Frame
+	local points, width, height = layout(cells, size)
+	local box = Instance.new"Frame"
+box.Name = "HivePicture"
+	box.BackgroundTransparency = 1
+	box.Size = UDim2.fromOffset(width, height)
+
+for _, ringed in { false, true } do
+		for i, cell in cells do
+			if (cell.ring ~= nil) ~= ringed then continue end
+			local item = Instance.new"Frame"
+item.AnchorPoint = Vector2.new(0.5, 0.5)
+			item.BackgroundTransparency = 1
+			item.Position = UDim2.fromOffset(points[i].x, points[i].y)
+			item.Size = UDim2.fromOffset(size, size)
+			item.Parent = box
+			bee(item, size, cell)
+		end
+	end
+	box.Parent = parent
+	return box
+end
+
+local function comboCells(def: any, slots: { number }?, ringOf: ((number) -> Color3?)?): { Cell__DARKLUA_TYPE_d2 }
+	local cells = {}
+	for i, slot in def.Slots do
+		local place = def.Placements[1] and def.Placements[1].Slots[i]
+		local x, y = 0, 0
+		if slots then x, y = slots[i] // 100, slots[i] % 100 elseif place then x, y = place[1], place[2] else continue end
+		table.insert(cells, { x = x, y = y, type = slot[3], gifted = slot.Gifted == true, ring = if ringOf then ringOf(i) else nil })
+	end
+	return cells
+end
+
+local function open(def: any, needs: { any }): { [number]: boolean }
+	local result = {}
+	for _, item in needs do
+		for i = #def.Slots, 1, -1 do
+			if def.Slots[i][3] == item.type and not result[i] then
+				result[i] = true
+				break
+			end
+		end
+	end
+	return result
+end
+
+local function hiveCells(hive: { [number]: any }, ringOf: (number) -> Color3?): { Cell__DARKLUA_TYPE_d2 }
+	local cells = {}
+	for x = 1, 5 do
+		for y = 1, 10 do
+			local slot = x * 100 + y
+			local current, ring = hive[slot], ringOf(slot)
+			table.insert(cells, { x = x, y = y, type = current and current.type, gifted = current and current.gifted, ring = ring, dim = ring == nil })
+		end
+	end
+	return cells
+end
+
+return { Layout = layout, Draw = draw, Bee = bee, Open = open, ComboCells = comboCells, HiveCells = hiveCells }
+end __DARKLUA_BUNDLE_MODULES.aW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aW=v end return v.c end end do local function __modImpl()
+
 local Services = __DARKLUA_BUNDLE_MODULES.a()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
@@ -45675,6 +45819,7 @@ local Tasks = __DARKLUA_BUNDLE_MODULES.C()
 local Utils = __DARKLUA_BUNDLE_MODULES.aF()
 local Combos = __DARKLUA_BUNDLE_MODULES.aR()
 local Guide = __DARKLUA_BUNDLE_MODULES.aU()
+local Picture = __DARKLUA_BUNDLE_MODULES.aW()
 
 local Player = Services.LocalPlayer
 local NEAR = 70
@@ -45902,6 +46047,108 @@ row.BackgroundTransparency = 1
 	button(row, "Hide", UDim2.fromScale(0.74, 0), UDim2.new(0.26, 0, 1, 0), function() Config.Set(SWITCH, false) end)
 end
 
+local function drawPicture(parent: Instance, order: number, item, info)
+	local fit, def = item.fit, item.def
+
+local steps: {[number]: number} = {}
+	for step, swap in fit.swaps do steps[swap.b] = step end
+	local used = {}
+	for _, slot in fit.slots do used[slot] = true end
+	local function ringOf(slot: number): Color3?
+		if not used[slot] then return nil end
+		local step = steps[slot]
+		return if step then COLORS[(step - 1) % #COLORS + 1] else GREEN
+	end
+
+local tall = screen ~= nil and screen.AbsoluteSize.Y >= 800
+	local size = if tall then 22 else 15
+	local row = Instance.new"Frame"
+row.BackgroundTransparency = 1
+	row.LayoutOrder = order
+	local hive = Picture.Draw(row, Picture.HiveCells(Combos.Apply(info.hive, fit.swaps), ringOf), size)
+	local left = hive.Size.X.Offset + 12
+	row.Size = UDim2.new(1, 0, 0, math.max(hive.Size.Y.Offset, #def.Slots * 30))
+	for i, slot in def.Slots do
+		local place = fit.slots[i]
+		local step = steps[place]
+		local icon = Instance.new"Frame"
+icon.BackgroundTransparency = 1
+		icon.Position, icon.Size = UDim2.fromOffset(left, (i - 1) * 30 + 2), UDim2.fromOffset(26, 26)
+		icon.Parent = row
+		Picture.Bee(icon, 22, {x = 0, y = 0, type = slot[3], gifted = slot.Gifted == true, ring = ringOf(place)})
+		local name = Instance.new"TextLabel"
+name.BackgroundTransparency = 1
+		name.Font = Utils.FontBold
+		name.Position, name.Size = UDim2.fromOffset(left + 32, (i - 1) * 30), UDim2.new(1, -left - 32, 0, 30)
+		name.Text = (if slot.Gifted then "Gifted " else "") .. slot[3] .. (if step then `\nswap {step}` else "\nin place")
+		name.TextColor3 = ringOf(place) or GREY
+		name.TextSize = 12
+		name.TextTruncate = Enum.TextTruncate.AtEnd
+		name.TextXAlignment = Enum.TextXAlignment.Left
+		name.Parent = row
+	end
+	row.Parent = parent
+end
+
+local function drawChoices(parent: Instance, order: number, list)
+	if #list < 2 then return end
+	local bar = Instance.new"ScrollingFrame"
+bar.AutomaticCanvasSize = Enum.AutomaticSize.X
+	bar.BackgroundTransparency = 1
+	bar.BorderSizePixel = 0
+	bar.CanvasSize = UDim2.new()
+	bar.LayoutOrder = order
+	bar.ScrollBarThickness = 4
+	bar.ScrollingDirection = Enum.ScrollingDirection.X
+	bar.Size = UDim2.new(1, 0, 0, 94)
+	local layout = Utils.AddListLayout(bar, 6)
+	layout.FillDirection = Enum.FillDirection.Horizontal
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	for i, item in list do
+		if i > 40 then break end
+		local tile = Instance.new"TextButton"
+tile.AutoButtonColor = true
+		tile.BackgroundColor3 = if item.def.Name == selected then Utils.ObjectLightColor else Utils.ObjectColor
+		tile.BorderSizePixel = 0
+		tile.LayoutOrder = i
+		tile.Size = UDim2.fromOffset(78, 86)
+		tile.Text = ""
+		Utils.AddCorner(tile, 4)
+		local cells = Picture.ComboCells(item.def, item.fit.slots)
+
+local size = 24
+		local _, width, height = Picture.Layout(cells, size)
+		while size > 10 and (width > 72 or height > 64) do
+			size -= 1
+			_, width, height = Picture.Layout(cells, size)
+		end
+		local shape = Picture.Draw(tile, cells, size)
+		shape.AnchorPoint = Vector2.new(0.5, 0.5)
+		shape.Position = UDim2.new(0.5, 0, 0, 35)
+		local name = Instance.new"TextLabel"
+name.BackgroundTransparency = 1
+		name.Font = Utils.Font
+		name.Position, name.Size = UDim2.new(0, 3, 1, -17), UDim2.new(1, -6, 0, 14)
+		name.Text = item.def.PlainName
+		name.TextColor3 = if item.def.Name == selected then GOLD else Color3.new(1, 1, 1)
+		name.TextSize = 10
+		name.TextTruncate = Enum.TextTruncate.AtEnd
+		name.Parent = tile
+		tile.Activated:Connect(function()
+			selected, redraw = item.def.Name, true
+		end)
+		tile.Parent = bar
+		if item.def.Name == selected then
+
+bar.CanvasPosition = Vector2.new(math.max(0, (i - 2) * 84), 0)
+			task.defer(function()
+				if bar.Parent then bar.CanvasPosition = Vector2.new(math.max(0, (i - 2) * 84), 0) end
+			end)
+		end
+	end
+	bar.Parent = parent
+end
+
 local function ordered(result)
 	local list, used, byName = {}, {}, {}
 	for _, item in result.possible do byName[item.def.Name] = item end
@@ -45948,6 +46195,7 @@ local function drawPlan(info): boolean
 		text(frame, 1, `Hive of {info.other.Name}`, GREY, 12)
 		text(frame, 2, current.def.PlainName, GOLD, 18)
 		if type(current.def.Display) == "string" then text(frame, 3, current.def.Display, nil, 13) end
+		drawPicture(frame, 4, current, info)
 		text(frame, 5, `First swap: the two cells marked 1 ({swaps[1].beeA.type} and {swaps[1].beeB.type})`, COLORS[1], 14)
 		text(frame, 6, `Swaps for this combo: {#swaps}. Only the owner can move these bees.`, GREY, 12)
 		controls(frame, 50, {})
@@ -45957,6 +46205,7 @@ local function drawPlan(info): boolean
 	text(frame, 1, `Plan for {plan.goal}: combo {index} of {#plan.steps}`, GREY, 12)
 	text(frame, 2, current.def.PlainName, GOLD, 18)
 	if type(current.def.Display) == "string" then text(frame, 3, current.def.Display, nil, 13) end
+	drawPicture(frame, 4, current, info)
 	text(frame, 5, `Do now: use a Slot-Swapper on the two cells marked 1 ({swaps[1].beeA.type} and {swaps[1].beeB.type})`, COLORS[1], 14)
 	text(frame, 6, `Swaps for this combo: {#swaps}  ·  Combos left: {left}  ·  Slot-Swappers: {info.swappers}`,
 		if info.swappers >= #swaps then GREEN else GOLD, 13)
@@ -46001,7 +46250,11 @@ target = Player
 		text(frame, 1, "No hive combo can be built from your bees right now", GOLD, 15)
 		for i = 1, math.min(3, #result.almost) do
 			local item = result.almost[i]
-			text(frame, 1 + i, `{item.def.PlainName}: {Guide.Need(item.need)}`, GREY, 13)
+
+local open = Picture.Open(item.def, {item.need})
+			text(frame, i * 3, item.def.PlainName, nil, 14)
+			Picture.Draw(frame, Picture.ComboCells(item.def, nil, function(n) return if open[n] then GOLD else nil end), 30).LayoutOrder = i * 3 + 1
+			text(frame, i * 3 + 2, "Need: " .. Guide.Need(item.need), GOLD, 13)
 		end
 		controls(frame, 50, list)
 		return
@@ -46014,13 +46267,15 @@ target = Player
 	if type(def.Display) == "string" then text(frame, 3, def.Display, nil, 13) end
 	local gift = if new then Guide.Reward(def) else nil
 	if gift then text(frame, 4, "Reward: " .. gift, GOLD, 13) end
+	drawPicture(frame, 5, current, info)
 	if swaps[1] then
-		text(frame, 5, `Do now: use a Slot-Swapper on the two cells marked 1 ({swaps[1].beeA.type} and {swaps[1].beeB.type})`, COLORS[1], 14)
-		text(frame, 6, `Swaps left: {#swaps}  ·  Slot-Swappers: {info.swappers}`, if info.swappers >= #swaps then GREEN else GOLD, 13)
-		text(frame, 7, "Same number = swap these two. Green check = already in place.", GREY, 12)
+		text(frame, 6, `Do now: use a Slot-Swapper on the two cells marked 1 ({swaps[1].beeA.type} and {swaps[1].beeB.type})`, COLORS[1], 14)
+		text(frame, 7, `Swaps left: {#swaps}  ·  Slot-Swappers: {info.swappers}`, if info.swappers >= #swaps then GREEN else GOLD, 13)
+		text(frame, 8, "Same number = swap these two. Green check = already in place.", GREY, 12)
 	else
-		text(frame, 5, "All bees are in place. The game will turn it on in a moment.", GREEN, 14)
+		text(frame, 6, "All bees are in place. The game will turn it on in a moment.", GREEN, 14)
 	end
+	drawChoices(frame, 40, list)
 	controls(frame, 50, list)
 	drawCombo(current, info)
 end
@@ -46089,7 +46344,7 @@ local function show(name: string?, newPlan: any, owner: Player?)
 end
 
 return {Setup = setup, Show = show, Stop = stop}
-end __DARKLUA_BUNDLE_MODULES.aV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aV=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.aX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aX=v end return v.c end end do local function __modImpl()
 
 local ORDER = {Common = 1, Rare = 2, Epic = 3, Legendary = 4}
 
@@ -46142,7 +46397,7 @@ local function verdict(bee: any, target: string, rarity: string?): string?
 end
 
 return {Average = average, Candidates = candidates, AutoJelly = autoJelly, Verdict = verdict}
-end __DARKLUA_BUNDLE_MODULES.aW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aW=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.aY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aY=v end return v.c end end do local function __modImpl()
 
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 
@@ -46158,7 +46413,7 @@ return function(x: number, y: number, egg: string, amount: number): (boolean, nu
 	local column = data.Honeycomb["x" .. x]
 	return true, if type(left) == "number" then left else nil, column and column["y" .. y]
 end
-end __DARKLUA_BUNDLE_MODULES.aX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aX=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.aZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aZ=v end return v.c end end do local function __modImpl()
 
 local Services = __DARKLUA_BUNDLE_MODULES.a()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
@@ -46167,8 +46422,8 @@ local settings = __DARKLUA_BUNDLE_MODULES.h().State
 local Tasks = __DARKLUA_BUNDLE_MODULES.C()
 local Combos = __DARKLUA_BUNDLE_MODULES.aR()
 local Guide = __DARKLUA_BUNDLE_MODULES.aU()
-local Jelly = __DARKLUA_BUNDLE_MODULES.aW()
-local UseOnCell = __DARKLUA_BUNDLE_MODULES.aX()
+local Jelly = __DARKLUA_BUNDLE_MODULES.aY()
+local UseOnCell = __DARKLUA_BUNDLE_MODULES.aZ()
 
 local Player = Services.LocalPlayer
 local EGG = "RoyalJelly"
@@ -46295,7 +46550,7 @@ status.running, status.message = false, `Stopped. Used {status.used} Royal Jelly
 end
 
 return {Status = status, Average = average, Options = options, Problem = problem, Start = start, Stop = stop, RarityOf = rarityOf}
-end __DARKLUA_BUNDLE_MODULES.aY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aY=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.a_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a_=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 local CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
 local Utils = __DARKLUA_BUNDLE_MODULES.aF()
@@ -46303,14 +46558,14 @@ local Services = __DARKLUA_BUNDLE_MODULES.a()
 local settings = __DARKLUA_BUNDLE_MODULES.h().State
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 local Combos = __DARKLUA_BUNDLE_MODULES.aR()
-local Runner = __DARKLUA_BUNDLE_MODULES.aY()
+local Runner = __DARKLUA_BUNDLE_MODULES.a_()
 
 local RED = Color3.fromRGB(255, 80, 80)
 local GOLD = Color3.fromRGB(255, 214, 90)
 local GREY = Color3.fromRGB(190, 190, 190)
 local open: Frame?
 
-return function(library: UI__DARKLUA_TYPE_W, comboName: string)
+return function(library: UI__DARKLUA_TYPE_X, comboName: string)
 	if open and open.Parent then open:Destroy() end
 	local modal = CreateModal(library.Screen, library.Main, "Royal Jelly for a combo", Vector2.new(320, 260))
 	open = modal.Instance
@@ -46449,7 +46704,7 @@ task.spawn(function()
 	end)
 	return modal.Instance
 end
-end __DARKLUA_BUNDLE_MODULES.aZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.aZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.aZ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.a0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a0=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 local CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
 local CreateDropdown = __DARKLUA_BUNDLE_MODULES.aQ()
@@ -46457,9 +46712,10 @@ local Players = __DARKLUA_BUNDLE_MODULES.a()
 .Players
 local Utils = __DARKLUA_BUNDLE_MODULES.aF()
 local Guide = __DARKLUA_BUNDLE_MODULES.aU()
-local Overlay = __DARKLUA_BUNDLE_MODULES.aV()
-local Config = __DARKLUA_BUNDLE_MODULES.h()local Runner = __DARKLUA_BUNDLE_MODULES.aY()
-local OpenJelly = __DARKLUA_BUNDLE_MODULES.aZ()
+local Overlay = __DARKLUA_BUNDLE_MODULES.aX()
+local Picture = __DARKLUA_BUNDLE_MODULES.aW()
+local Config = __DARKLUA_BUNDLE_MODULES.h()local Runner = __DARKLUA_BUNDLE_MODULES.a_()
+local OpenJelly = __DARKLUA_BUNDLE_MODULES.a0()
 
 local GREEN = Color3.fromRGB(110, 255, 140)
 local GOLD = Color3.fromRGB(255, 214, 90)
@@ -46515,7 +46771,13 @@ frame.AutomaticSize = Enum.AutomaticSize.Y
 	return frame
 end
 
-return function(library: UI__DARKLUA_TYPE_W, other: boolean?)
+local function picture(parent: Instance, order: number, def: any, slots: {number}?, needs: {any}?)
+	local open = Picture.Open(def, needs or {})
+	local box = Picture.Draw(parent, Picture.ComboCells(def, slots, function(i) return if open[i] then GOLD else nil end), 34)
+	box.LayoutOrder = order
+end
+
+return function(library: UI__DARKLUA_TYPE_X, other: boolean?)
 	if modal_instance and modal_instance.Parent then
 		modal_instance:Destroy()
 		return
@@ -46605,6 +46867,7 @@ local items = {}
 			label(offer, `{better.total} swaps, you have {info.swappers}`, 3, if better.total <= info.swappers then GREEN else GOLD)
 			for i, step in better.steps do
 				label(offer, `{i}. {step.def.PlainName}` .. (if info.active[step.def.Name] then " (you have it)" else ` · {#step.swaps} swaps`), 3 + i)
+				picture(offer, 3 + i, step.def, step.slots)
 			end
 			if #better.lost > 0 then
 				label(offer, "Gives up: " .. table.concat(better.lost, ", "), 30, Color3.fromRGB(255, 120, 120))
@@ -46617,7 +46880,10 @@ local items = {}
 			local plan = card(frame, 5)
 			label(plan, `Without breaking anything: {#steps} combos at once`, 1, GOLD, 14, true)
 			label(plan, if foreign then `{total} swaps` else `{total} swaps, you have {info.swappers}`, 2, if foreign or total <= info.swappers then GREEN else GOLD)
-			for i, step in steps do label(plan, `{i}. {step.def.PlainName} · {#step.swaps} swaps`, 2 + i) end
+			for i, step in steps do
+				label(plan, `{i}. {step.def.PlainName} · {#step.swaps} swaps`, 2 + i)
+				picture(plan, 2 + i, step.def, step.slots)
+			end
 			button(plan, "Show on hive", 50, function()
 				if foreign then
 					Overlay.Show(nil, {goal = foreign.Name, steps = steps, total = total, points = #steps, lost = {}}, foreign)
@@ -46632,6 +46898,7 @@ local function add(item, order: number, build: (Frame) -> ())
 			local panel = card(frame, order)
 			local new = not foreign and not info.discovered[def.Name]
 			label(panel, (if new then "NEW  " else "") .. def.PlainName, 1, if new then GOLD else nil, 14, true)
+			picture(panel, 2, def, item.fit and item.fit.slots, item.needs or (item.need and {item.need}))
 			label(panel, Guide.Recipe(def), 2, GREY)
 			if type(def.Display) == "string" then label(panel, def.Display, 3) end
 			local gift = if new then Guide.Reward(def) else nil
@@ -46719,7 +46986,7 @@ while modal.Instance.Parent do
 	end)
 	return modal.Instance
 end
-end __DARKLUA_BUNDLE_MODULES.a_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a_=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.a1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a1=v end return v.c end end do local function __modImpl()
 
 const tokens: { { Name: string, Icon: number, Group: string, Also: { number }? } } = {
 	{ Name = "Token Link", Icon = 1629547638, Group = "Best" },
@@ -46776,16 +47043,16 @@ const tokens: { { Name: string, Icon: number, Group: string, Also: { number }? }
 }
 
 return tokens
-end __DARKLUA_BUNDLE_MODULES.a0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a0=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.a2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a2=v end return v.c end end do local function __modImpl()
 
 local Config = __DARKLUA_BUNDLE_MODULES.h()
-local Tokens = __DARKLUA_BUNDLE_MODULES.a0()
+local Tokens = __DARKLUA_BUNDLE_MODULES.a2()
 
 local FIRST, SKIP = "tokens_first", "tokens_skip"
-local levels: { [number]: Level__DARKLUA_TYPE_d1 } = {}
+local levels: { [number]: Level__DARKLUA_TYPE_d3 } = {}
 local changed = true
 
-local function level(name: string): Level__DARKLUA_TYPE_d1
+local function level(name: string): Level__DARKLUA_TYPE_d3
 	local first, skip = Config.Values[FIRST], Config.Values[SKIP]
 	if type(first) == "table" and first[name] then return "First" end
 	if type(skip) == "table" and skip[name] then return "Skip" end
@@ -46794,7 +47061,7 @@ end
 
 local function refresh() changed = true end
 
-local function of(icon: number?): Level__DARKLUA_TYPE_d1
+local function of(icon: number?): Level__DARKLUA_TYPE_d3
 	if changed then
 		changed = false
 		for _, token in Tokens do
@@ -46813,7 +47080,7 @@ local function with(id: string, name: string, value: boolean)
 	Config.Set(id, copy)
 end
 
-local function set(name: string, value: Level__DARKLUA_TYPE_d1)
+local function set(name: string, value: Level__DARKLUA_TYPE_d3)
 	with(FIRST, name, value == "First")
 	with(SKIP, name, value == "Skip")
 end
@@ -46839,16 +47106,16 @@ Known = function(icon: number?): boolean
 	end,
 	Ids = { FIRST, SKIP },
 }
-end __DARKLUA_BUNDLE_MODULES.a1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a1=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.a3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a3=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 local Config = __DARKLUA_BUNDLE_MODULES.h()
-local Priority = __DARKLUA_BUNDLE_MODULES.a1()
-local Tokens = __DARKLUA_BUNDLE_MODULES.a0()
+local Priority = __DARKLUA_BUNDLE_MODULES.a3()
+local Tokens = __DARKLUA_BUNDLE_MODULES.a2()
 local CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
 local CreateBarButton = __DARKLUA_BUNDLE_MODULES.aI()
 local Utils = __DARKLUA_BUNDLE_MODULES.aF()
 
-local LEVELS: { Level__DARKLUA_TYPE_d1} = { "First", "Normal", "Skip" }
+local LEVELS: { Level__DARKLUA_TYPE_d3} = { "First", "Normal", "Skip" }
 local COLORS = {
 	First = Color3.fromRGB(236, 178, 62), Normal = Color3.fromRGB(104, 142, 98), Skip = Color3.fromRGB(184, 74, 62),
 }
@@ -46868,7 +47135,7 @@ label.BackgroundTransparency = 1
 	return label
 end
 
-return function(library: UI__DARKLUA_TYPE_W)
+return function(library: UI__DARKLUA_TYPE_X)
 	if modal_instance then
 		modal_instance:Destroy()
 		return
@@ -46976,11 +47243,11 @@ local unsubscribes = {}
 		for _, unsubscribe in unsubscribes do unsubscribe() end
 	end)
 end
-end __DARKLUA_BUNDLE_MODULES.a2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a2=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.a4=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a4 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a4=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
-return function(title: string, message: Confirm__DARKLUA_TYPE_ca, mode: ConfirmMode__DARKLUA_TYPE_d2): (boolean?) -> boolean
+return function(title: string, message: Confirm__DARKLUA_TYPE_cb, mode: ConfirmMode__DARKLUA_TYPE_d4): (boolean?) -> boolean
 	local expires_at = 0
 
 return function(value: boolean?): boolean
@@ -47003,7 +47270,7 @@ expires_at = now + 4
 		return false
 	end
 end
-end __DARKLUA_BUNDLE_MODULES.a3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a3=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.a5=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a5 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a5=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const QuestIcon = __DARKLUA_BUNDLE_MODULES.aM()
 const SettingIcon = __DARKLUA_BUNDLE_MODULES.aN()
@@ -47015,7 +47282,7 @@ const TweenService = __DARKLUA_BUNDLE_MODULES.a()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()const StateConfig = Config.State
 
-const CreateConfirm = __DARKLUA_BUNDLE_MODULES.a3()
+const CreateConfirm = __DARKLUA_BUNDLE_MODULES.a5()
 const ShowIf = __DARKLUA_BUNDLE_MODULES.aO()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 const AddCorner = Utils.AddCorner
@@ -47111,7 +47378,7 @@ return function(
 	id: string,
 	initial_value: boolean?,
 	on_changed: ((string, boolean, boolean?) -> ())?,
-	options: SwitchOptions__DARKLUA_TYPE_cd?
+	options: SwitchOptions__DARKLUA_TYPE_ce?
 )
 	const instance = clone_switch()
 	local enabled = initial_value == true
@@ -47297,7 +47564,7 @@ ShowIf.Bind(instance, options and options.ShowIf)
 	end
 	return instance, toggle
 end
-end __DARKLUA_BUNDLE_MODULES.a4=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a4 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a4=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.a6=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a6 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a6=v end return v.c end end do local function __modImpl()
 const icons: { { read Name: string, read Icon: string } } = {
 
 { Name = "Inspire", Icon = "2000457501" },
@@ -47327,16 +47594,16 @@ const icons: { { read Name: string, read Icon: string } } = {
 }
 
 return icons
-end __DARKLUA_BUNDLE_MODULES.a5=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a5 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a5=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.a7=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a7 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a7=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
-const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a4()
+const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a6()
 
-const Tokens = __DARKLUA_BUNDLE_MODULES.a5()
+const Tokens = __DARKLUA_BUNDLE_MODULES.a7()
 local modal_instance: Frame?
 
-return function(library: UI__DARKLUA_TYPE_W)
+return function(library: UI__DARKLUA_TYPE_X)
 	if modal_instance then
 		modal_instance:Destroy()
 		modal_instance = nil
@@ -47389,7 +47656,7 @@ modal.Instance.Destroying:Once(function()
 		unsubscribe()
 	end)
 end
-end __DARKLUA_BUNDLE_MODULES.a6=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a6 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a6=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.a8=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a8 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a8=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Config = __DARKLUA_BUNDLE_MODULES.h()
@@ -47546,11 +47813,11 @@ return (folder_instance :: Frame & {
 end
 
 return function(
-	tab: Tab__DARKLUA_TYPE_O?,
+	tab: Tab__DARKLUA_TYPE_P?,
 	title: string,
 	left_parent: Instance,
 	right_parent: Instance?,
-	options: FolderOptions__DARKLUA_TYPE_b5?
+	options: FolderOptions__DARKLUA_TYPE_b6?
 )
 	const instance = clone_folder()
 	const box = instance.Box
@@ -47727,7 +47994,7 @@ if changed and on_availability_changed then
 		end
 	end)
 
-const Folder: Folder2__DARKLUA_TYPE_d3 = {
+const Folder: Folder2__DARKLUA_TYPE_d5 = {
 		Instance = instance,
 		Box = box,
 		IsHidden = IsHidden,
@@ -47743,7 +48010,7 @@ if tab then
 	end
 	return Folder
 end
-end __DARKLUA_BUNDLE_MODULES.a7=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a7 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a7=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.a9=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a9 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a9=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const EggTypes = __DARKLUA_BUNDLE_MODULES.a()
@@ -47756,8 +48023,8 @@ const StickerTypes = Remotes.StickerTypes
 const ShowIf = __DARKLUA_BUNDLE_MODULES.aO()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 const CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
-const CreateFolder = __DARKLUA_BUNDLE_MODULES.a7()
-const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a4()
+const CreateFolder = __DARKLUA_BUNDLE_MODULES.a9()
+const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a6()
 
 const map = {
 	Basic = "Memory Match",
@@ -47777,7 +48044,7 @@ const order = {
 
 local modal_instance: Frame?
 
-return function(library: UI__DARKLUA_TYPE_W)
+return function(library: UI__DARKLUA_TYPE_X)
 	if modal_instance then
 		modal_instance:Destroy()
 		modal_instance = nil
@@ -47883,13 +48150,13 @@ modal.Instance.Destroying:Once(function()
 		end
 	end)
 end
-end __DARKLUA_BUNDLE_MODULES.a8=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a8 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a8=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.ba=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ba if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ba=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const function tab(
 	title: string,
 	icon: string,
-	children: { (SchemaFolder__DARKLUA_TYPE_b6| SchemaNavBar__DARKLUA_TYPE_b4)? }
-): SchemaTab__DARKLUA_TYPE_b3
+	children: { (SchemaFolder__DARKLUA_TYPE_b7| SchemaNavBar__DARKLUA_TYPE_b5)? }
+): SchemaTab__DARKLUA_TYPE_b4
 return {
 		Kind = "tab",
 		Title = title,
@@ -47898,7 +48165,7 @@ return {
 	}
 end
 
-const function nav_bar(title: string, children: { SchemaFolder__DARKLUA_TYPE_b6? }): SchemaNavBar__DARKLUA_TYPE_b4
+const function nav_bar(title: string, children: { SchemaFolder__DARKLUA_TYPE_b7? }): SchemaNavBar__DARKLUA_TYPE_b5
 return {
 		Kind = "navbar",
 		Title = title,
@@ -47908,9 +48175,9 @@ end
 
 const function folder(
 	title: string,
-	children: { SchemaItem__DARKLUA_TYPE_b2? }?,
-	options: FolderOptions__DARKLUA_TYPE_b5?
-): SchemaFolder__DARKLUA_TYPE_b6
+	children: { SchemaItem__DARKLUA_TYPE_b3? }?,
+	options: FolderOptions__DARKLUA_TYPE_b6?
+): SchemaFolder__DARKLUA_TYPE_b7
 return {
 		Kind = "folder",
 		Title = title,
@@ -47919,14 +48186,14 @@ return {
 	}
 end
 
-const function space(height: number?): SchemaSpace__DARKLUA_TYPE_b7
+const function space(height: number?): SchemaSpace__DARKLUA_TYPE_b8
 return {
 		Kind = "space",
 		Height = height,
 	}
 end
 
-const function label(text: string, id: string?, options: LabelOptions__DARKLUA_TYPE_b8?): SchemaLabel__DARKLUA_TYPE_b9
+const function label(text: string, id: string?, options: LabelOptions__DARKLUA_TYPE_b9?): SchemaLabel__DARKLUA_TYPE_ca
 return {
 		Kind = "label",
 		Text = text,
@@ -47935,7 +48202,7 @@ return {
 	}
 end
 
-const function button(title: string, id: string?, options: ButtonOptions__DARKLUA_TYPE_cb?): SchemaButton__DARKLUA_TYPE_cc
+const function button(title: string, id: string?, options: ButtonOptions__DARKLUA_TYPE_cc?): SchemaButton__DARKLUA_TYPE_cd
 return {
 		Kind = "button",
 		Title = title,
@@ -47944,7 +48211,7 @@ return {
 	}
 end
 
-const function switch(title: string, id: string, default: boolean?, options: SwitchOptions__DARKLUA_TYPE_cd?): SchemaSwitch__DARKLUA_TYPE_ce
+const function switch(title: string, id: string, default: boolean?, options: SwitchOptions__DARKLUA_TYPE_ce?): SchemaSwitch__DARKLUA_TYPE_cf
 return {
 		Kind = "switch",
 		Title = title,
@@ -47957,10 +48224,10 @@ end
 const function dropdown(
 	title: string,
 	id: string,
-	values: DropdownValues__DARKLUA_TYPE_cf?,
+	values: DropdownValues__DARKLUA_TYPE_cg?,
 	default: (string | { [string]: boolean? })?,
-	options: DropdownOptions__DARKLUA_TYPE_cg?
-): SchemaDropdown__DARKLUA_TYPE_ch
+	options: DropdownOptions__DARKLUA_TYPE_ch?
+): SchemaDropdown__DARKLUA_TYPE_ci
 return {
 		Kind = "dropdown",
 		Title = title,
@@ -47977,8 +48244,8 @@ const function slider(
 	min: number,
 	max: number,
 	default: number?,
-	options: SliderOptions__DARKLUA_TYPE_ci?
-): SchemaSlider__DARKLUA_TYPE_cj
+	options: SliderOptions__DARKLUA_TYPE_cj?
+): SchemaSlider__DARKLUA_TYPE_ck
 return {
 		Kind = "slider",
 		Title = title,
@@ -47994,8 +48261,8 @@ const function textbox(
 	title: string,
 	id: string,
 	default: (string | number)?,
-	options: TextBoxOptions__DARKLUA_TYPE_ck?
-): SchemaTextBox__DARKLUA_TYPE_cl
+	options: TextBoxOptions__DARKLUA_TYPE_cl?
+): SchemaTextBox__DARKLUA_TYPE_cm
 return {
 		Kind = "textbox",
 		Title = title,
@@ -48009,8 +48276,8 @@ const function colorpicker(
 	title: string,
 	id: string,
 	default: string?,
-	options: ColorPickerOptions__DARKLUA_TYPE_cm?
-): SchemaColorPicker__DARKLUA_TYPE_cn
+	options: ColorPickerOptions__DARKLUA_TYPE_cn?
+): SchemaColorPicker__DARKLUA_TYPE_co
 return {
 		Kind = "colorpicker",
 		Title = title,
@@ -48033,7 +48300,7 @@ return {
 	TextBox = textbox,
 	ColorPicker = colorpicker,
 }
-end __DARKLUA_BUNDLE_MODULES.a9=function()local v=__DARKLUA_BUNDLE_MODULES.cache.a9 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.a9=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bb=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bb if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bb=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().Values
@@ -48041,7 +48308,7 @@ const StateConfig = __DARKLUA_BUNDLE_MODULES.h().Values
 const Remotes = __DARKLUA_BUNDLE_MODULES.d()
 const GetBuffInfo = Remotes.GetBuffInfo
 
-const List: { MaterialData__DARKLUA_TYPE_d5 } = {
+const List: { MaterialData__DARKLUA_TYPE_d7 } = {
 	{ Name = "Gumdrops", DefaultInterval = 2, Seconds = 2 },
 	{ Name = "Stinger", DefaultInterval = 30, Seconds = 10 },
 	{ Name = "Enzymes", DefaultInterval = 10 },
@@ -48057,11 +48324,11 @@ const List: { MaterialData__DARKLUA_TYPE_d5 } = {
 	{ Name = "Super Smoothie", DefaultInterval = 20 },
 }
 
-const function EggType(name: Material__DARKLUA_TYPE_d4): string
+const function EggType(name: Material__DARKLUA_TYPE_d6): string
 	return (string.gsub(name, " ", ""))
 end
 
-const function ConfigPrefix(name: Material__DARKLUA_TYPE_d4): string
+const function ConfigPrefix(name: Material__DARKLUA_TYPE_d6): string
 	return "materials_" .. string.lower(EggType(name))
 end
 
@@ -48086,7 +48353,7 @@ StarSaw = prefix .. "_star_saw",
 	}
 end
 
-const function has_item_buff(name: Material__DARKLUA_TYPE_d4): boolean
+const function has_item_buff(name: Material__DARKLUA_TYPE_d6): boolean
 	if name == "Cloud Vial" then
 		return GetBuffInfo"Cloud Boost"~= nil or GetBuffInfo"Cloud Boost+"~= nil
 	elseif name == "Snowflake" then
@@ -48099,9 +48366,9 @@ end
 local usedForQuest: {[string]: string} = {}
 
 const function Run(
-	_context: Context__DARKLUA_TYPE_bZ?,
-	options: Options__DARKLUA_TYPE_d6?,
-	cache: ClientStatCache__DARKLUA_TYPE_bb?,
+	_context: Context__DARKLUA_TYPE_b_?,
+	options: Options__DARKLUA_TYPE_d8?,
+	cache: ClientStatCache__DARKLUA_TYPE_bc?,
 	digital: boolean?
 ): boolean
 	const data = cache or Remotes.Cache()
@@ -48192,10 +48459,10 @@ return {
 	ConfigPrefix = ConfigPrefix,
 	Run = Run,
 }
-end __DARKLUA_BUNDLE_MODULES.ba=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ba if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ba=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bc=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bc if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bc=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
-const Materials = __DARKLUA_BUNDLE_MODULES.ba()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
+const Materials = __DARKLUA_BUNDLE_MODULES.bc()
 
 const passives = {
 	{ Suffix = "pop", Name = "Pop Star" },
@@ -48203,14 +48470,14 @@ const passives = {
 	{ Suffix = "gummy", Name = "Gummy Star" },
 }
 
-const folders: { SchemaFolder__DARKLUA_TYPE_b6} = {}
+const folders: { SchemaFolder__DARKLUA_TYPE_b7} = {}
 
 for _, material in Materials.List do
 	const name = material.Name
 	const prefix = Materials.ConfigPrefix(name)
 	const unit = if material.Seconds then "secs" else "mins"
 
-const controls: { SchemaItem__DARKLUA_TYPE_b2? } = {
+const controls: { SchemaItem__DARKLUA_TYPE_b3? } = {
 		UI.Switch(name, prefix, false),
 		UI.Slider(`Interval ({unit})`, prefix .. "_interval", material.Seconds or 1, 60, material.DefaultInterval, {
 			Scale = true,
@@ -48233,7 +48500,7 @@ table.insert(folders, UI.Folder(name, controls))
 end
 
 return UI.Tab("Materials", "", folders)
-end __DARKLUA_BUNDLE_MODULES.bb=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bb if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bb=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bd=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bd if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bd=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const GetSliderValue = Config.GetSliderValue
@@ -48404,7 +48671,7 @@ return function(
 	max: number,
 	initial_value: number,
 	on_changed: ((string, number, boolean?) -> ())?,
-	options: SliderOptions__DARKLUA_TYPE_ci?
+	options: SliderOptions__DARKLUA_TYPE_cj?
 )
 
 const hive = Utils.Hive and not (options and options.Plain)
@@ -48526,14 +48793,14 @@ ShowIf.Bind(row, options and options.ShowIf)
 	row.Parent = parent
 	return row
 end
-end __DARKLUA_BUNDLE_MODULES.bc=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bc if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bc=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.be=function()local v=__DARKLUA_BUNDLE_MODULES.cache.be if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.be=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
-const Folders = __DARKLUA_BUNDLE_MODULES.bb().Children
+const Folders = __DARKLUA_BUNDLE_MODULES.bd().Children
 
 const CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
-const CreateSlider = __DARKLUA_BUNDLE_MODULES.bc()
-const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a4()
+const CreateSlider = __DARKLUA_BUNDLE_MODULES.be()
+const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a6()
 
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 const AddListLayout = Utils.AddListLayout
@@ -48545,7 +48812,7 @@ const function set_value(id: string, value: ConfigValue__DARKLUA_TYPE_b, silent:
 	Config.Set(id, value, silent)
 end
 
-return function(library: UI__DARKLUA_TYPE_W)
+return function(library: UI__DARKLUA_TYPE_X)
 	if modal_instance then
 		modal_instance:Destroy()
 		modal_instance = nil
@@ -48627,7 +48894,7 @@ modal.Instance.Destroying:Once(function()
 		modal_instance = nil
 	end)
 end
-end __DARKLUA_BUNDLE_MODULES.bd=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bd if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bd=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bf=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bf if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bf=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const StickerTypes = __DARKLUA_BUNDLE_MODULES.d()
@@ -48647,7 +48914,7 @@ const ICON_SIZE = UDim2.fromScale(1, 1)
 const HOVER_SIZE = UDim2.fromScale(1.3, 1.3)
 local next_filter_id = 0
 
-return function(library: UI__DARKLUA_TYPE_W, mode: "stacker" | "discard"): Frame
+return function(library: UI__DARKLUA_TYPE_X, mode: "stacker" | "discard"): Frame
 	const stacker = mode == "stacker"
 	const id = if stacker then "stacker_stickers" else "discard_stickers"
 
@@ -48657,7 +48924,7 @@ const screen = library.Screen
 const box = modal.Box
 	const search = box.TextBox
 
-const names: { StickerName__DARKLUA_TYPE_bQ} = {}
+const names: { StickerName__DARKLUA_TYPE_bR} = {}
 	for name, def in StickerTypes do
 		if
 			def.CosmeticType == "Sticker"
@@ -48669,7 +48936,7 @@ const names: { StickerName__DARKLUA_TYPE_bQ} = {}
 		end
 	end
 
-table.sort(names, function(a: StickerName__DARKLUA_TYPE_bQ, b: StickerName__DARKLUA_TYPE_bQ)
+table.sort(names, function(a: StickerName__DARKLUA_TYPE_bR, b: StickerName__DARKLUA_TYPE_bR)
 		const first = StickerTypes[a].SortID or math.huge
 		const second = StickerTypes[b].SortID or math.huge
 		return if first == second then a < b else first < second
@@ -48703,12 +48970,12 @@ tooltip.BackgroundColor3 = Color3.fromRGB(1, 1, 1)
 	Utils.AddPadding(tooltip, { Left = 5, Right = 5, Top = 3, Bottom = 3 })
 	tooltip.Parent = screen
 
-const function hide_tooltip(tile: Tile__DARKLUA_TYPE_d7)
+const function hide_tooltip(tile: Tile__DARKLUA_TYPE_d9)
 		TweenService:Create(tile.Icon, Utils.Tween10, { Size = ICON_SIZE }):Play()
 		tooltip.Visible = false
 	end
 
-const function show_tooltip(tile: Tile__DARKLUA_TYPE_d7)
+const function show_tooltip(tile: Tile__DARKLUA_TYPE_d9)
 		TweenService:Create(tile.Icon, Utils.Tween16, {
 			Size = HOVER_SIZE,
 		}):Play()
@@ -48730,7 +48997,7 @@ tooltip.Text = text
 		tooltip.Visible = true
 	end
 
-const tiles: { [string]: Tile__DARKLUA_TYPE_d7? } = {}
+const tiles: { [string]: Tile__DARKLUA_TYPE_d9? } = {}
 	local filter = "All"
 
 const function update()
@@ -48795,7 +49062,7 @@ check.AnchorPoint = Vector2.new(1, 1)
 		check.Parent = button
 		check.ZIndex = 2
 
-const tile: Tile__DARKLUA_TYPE_d7 = {
+const tile: Tile__DARKLUA_TYPE_d9 = {
 			Button = button,
 			Icon = icon,
 			Check = check,
@@ -48841,9 +49108,9 @@ modal.Instance.Destroying:Once(function()
 
 return modal.Instance
 end
-end __DARKLUA_BUNDLE_MODULES.be=function()local v=__DARKLUA_BUNDLE_MODULES.cache.be if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.be=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bg=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bg if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bg=v end return v.c end end do local function __modImpl()
 
-const Conditions: { read [number]: Condition__DARKLUA_TYPE_d8 } = {
+const Conditions: { read [number]: Condition__DARKLUA_TYPE_ea } = {
 	{ title = "Bear morph", value = "morph" },
 	{ title = "Baby love", value = "love" },
 	{ title = "Scorching star aura", value = "scorching" },
@@ -48856,19 +49123,19 @@ const Conditions: { read [number]: Condition__DARKLUA_TYPE_d8 } = {
 }
 
 return Conditions
-end __DARKLUA_BUNDLE_MODULES.bf=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bf if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bf=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bh=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bh if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bh=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
-const Smiley = __DARKLUA_BUNDLE_MODULES.bf()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
+const Smiley = __DARKLUA_BUNDLE_MODULES.bh()
 
-const folders: { SchemaFolder__DARKLUA_TYPE_b6} = {}
+const folders: { SchemaFolder__DARKLUA_TYPE_b7} = {}
 const prefix = "smiley_"
 
 for _, condition in Smiley do
 	const title = condition.title
 	const value = condition.value
 
-const controls: { SchemaItem__DARKLUA_TYPE_b2? } = {
+const controls: { SchemaItem__DARKLUA_TYPE_b3? } = {
 		UI.Switch(title, prefix .. value, false),
 	}
 
@@ -48888,7 +49155,7 @@ table.insert(folders, UI.Folder(title, controls))
 end
 
 return UI.Tab("Smiley Conditions", "", folders)
-end __DARKLUA_BUNDLE_MODULES.bg=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bg if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bg=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bi=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bi if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bi=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const ShowIf = __DARKLUA_BUNDLE_MODULES.aO()
@@ -48896,7 +49163,7 @@ const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 
 local label_instance: TextLabel
 
-return function(parent: Instance, text: string, id: string?, options: LabelOptions__DARKLUA_TYPE_b8?)
+return function(parent: Instance, text: string, id: string?, options: LabelOptions__DARKLUA_TYPE_b9?)
 	if not label_instance then
 		const label = Instance.new"TextLabel"
 label_instance = label
@@ -48942,15 +49209,15 @@ ShowIf.Bind(frame, options and options.ShowIf)
 	frame.Parent = parent
 	return label
 end
-end __DARKLUA_BUNDLE_MODULES.bh=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bh if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bh=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bj=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bj if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bj=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
-const Folders = __DARKLUA_BUNDLE_MODULES.bg().Children
+const Folders = __DARKLUA_BUNDLE_MODULES.bi().Children
 
 const CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
-const CreateSlider = __DARKLUA_BUNDLE_MODULES.bc()
-const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a4()
-const CreateLabel = __DARKLUA_BUNDLE_MODULES.bh()
+const CreateSlider = __DARKLUA_BUNDLE_MODULES.be()
+const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a6()
+const CreateLabel = __DARKLUA_BUNDLE_MODULES.bj()
 
 const ShowIf = __DARKLUA_BUNDLE_MODULES.aO()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
@@ -48963,7 +49230,7 @@ const function set_value(id: string, value: ConfigValue__DARKLUA_TYPE_b, silent:
 	Config.Set(id, value, silent)
 end
 
-return function(library: UI__DARKLUA_TYPE_W)
+return function(library: UI__DARKLUA_TYPE_X)
 	if modal_instance then
 		modal_instance:Destroy()
 		modal_instance = nil
@@ -49042,7 +49309,7 @@ modal.Instance.Destroying:Once(function()
 		modal_instance = nil
 	end)
 end
-end __DARKLUA_BUNDLE_MODULES.bi=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bi if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bi=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bk=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bk if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bk=v end return v.c end end do local function __modImpl()
 return {
 	"Red",
 	"Blue",
@@ -49058,20 +49325,20 @@ return {
 	"Merigold",
 	"Periwinkle",
 }
-end __DARKLUA_BUNDLE_MODULES.bj=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bj if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bj=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bl=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bl if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bl=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 
-const Petals = __DARKLUA_BUNDLE_MODULES.bj()
+const Petals = __DARKLUA_BUNDLE_MODULES.bl()
 const Total = #Petals
 
-const folders: { SchemaFolder__DARKLUA_TYPE_b6} = {}
+const folders: { SchemaFolder__DARKLUA_TYPE_b7} = {}
 const prefix = "blooms_"
 
 for _, petal in Petals do
 	const key = string.lower(petal)
 
-const controls: { SchemaItem__DARKLUA_TYPE_b2? } = {
+const controls: { SchemaItem__DARKLUA_TYPE_b3? } = {
 		UI.Switch(petal, prefix .. key, true),
 
 UI.Slider("Priority", prefix .. key .. "_prio", 1, Total, 1, {
@@ -49085,15 +49352,15 @@ table.insert(folders, UI.Folder(petal, controls))
 end
 
 return UI.Tab("Bloom Priorities", "", folders)
-end __DARKLUA_BUNDLE_MODULES.bk=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bk if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bk=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bm=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bm if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bm=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
-const Folders = __DARKLUA_BUNDLE_MODULES.bk().Children
+const Folders = __DARKLUA_BUNDLE_MODULES.bm().Children
 
 const CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
-const CreateSlider = __DARKLUA_BUNDLE_MODULES.bc()
-const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a4()
-const CreateLabel = __DARKLUA_BUNDLE_MODULES.bh()
+const CreateSlider = __DARKLUA_BUNDLE_MODULES.be()
+const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a6()
+const CreateLabel = __DARKLUA_BUNDLE_MODULES.bj()
 
 const ShowIf = __DARKLUA_BUNDLE_MODULES.aO()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
@@ -49106,7 +49373,7 @@ const function set_value(id: string, value: ConfigValue__DARKLUA_TYPE_b, silent:
 	Config.Set(id, value, silent)
 end
 
-return function(library: UI__DARKLUA_TYPE_W)
+return function(library: UI__DARKLUA_TYPE_X)
 	if modal_instance then
 		modal_instance:Destroy()
 		modal_instance = nil
@@ -49182,20 +49449,20 @@ modal.Instance.Destroying:Once(function()
 		modal_instance = nil
 	end)
 end
-end __DARKLUA_BUNDLE_MODULES.bl=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bl if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bl=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bn=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bn if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bn=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 
-const Petals = __DARKLUA_BUNDLE_MODULES.bj()
+const Petals = __DARKLUA_BUNDLE_MODULES.bl()
 const Total = #Petals
 
-const folders: { SchemaFolder__DARKLUA_TYPE_b6} = {}
+const folders: { SchemaFolder__DARKLUA_TYPE_b7} = {}
 const prefix = "petals_"
 
 for _, petal in Petals do
 	const key = string.lower(petal)
 
-const controls: { SchemaItem__DARKLUA_TYPE_b2? } = {
+const controls: { SchemaItem__DARKLUA_TYPE_b3? } = {
 		UI.Switch(petal, prefix .. key, true),
 
 UI.Slider("Priority", prefix .. key .. "_prio", 1, Total, 1, {
@@ -49209,15 +49476,15 @@ table.insert(folders, UI.Folder(petal, controls))
 end
 
 return UI.Tab("Petal Priorities", "", folders)
-end __DARKLUA_BUNDLE_MODULES.bm=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bm if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bm=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bo=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bo if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bo=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
-const Folders = __DARKLUA_BUNDLE_MODULES.bm().Children
+const Folders = __DARKLUA_BUNDLE_MODULES.bo().Children
 
 const CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
-const CreateSlider = __DARKLUA_BUNDLE_MODULES.bc()
-const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a4()
-const CreateLabel = __DARKLUA_BUNDLE_MODULES.bh()
+const CreateSlider = __DARKLUA_BUNDLE_MODULES.be()
+const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a6()
+const CreateLabel = __DARKLUA_BUNDLE_MODULES.bj()
 
 const ShowIf = __DARKLUA_BUNDLE_MODULES.aO()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
@@ -49230,7 +49497,7 @@ const function set_value(id: string, value: ConfigValue__DARKLUA_TYPE_b, silent:
 	Config.Set(id, value, silent)
 end
 
-return function(library: UI__DARKLUA_TYPE_W)
+return function(library: UI__DARKLUA_TYPE_X)
 	if modal_instance then
 		modal_instance:Destroy()
 		modal_instance = nil
@@ -49306,9 +49573,9 @@ modal.Instance.Destroying:Once(function()
 		modal_instance = nil
 	end)
 end
-end __DARKLUA_BUNDLE_MODULES.bn=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bn if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bn=v end return v.c end end do local function __modImpl()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
-const Tokens = __DARKLUA_BUNDLE_MODULES.a0()
+end __DARKLUA_BUNDLE_MODULES.bp=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bp if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bp=v end return v.c end end do local function __modImpl()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
+const Tokens = __DARKLUA_BUNDLE_MODULES.a2()
 
 const names: { string } = {}
 for _, token in Tokens do
@@ -49321,9 +49588,9 @@ return UI.Tab("Token Priority", "", {
 		UI.Dropdown("Skip", "tokens_skip", names, nil, { Multiple = true }),
 	}),
 })
-end __DARKLUA_BUNDLE_MODULES.bo=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bo if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bo=v end return v.c end end do local function __modImpl()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
-const Tokens = __DARKLUA_BUNDLE_MODULES.a5()
+end __DARKLUA_BUNDLE_MODULES.bq=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bq if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bq=v end return v.c end end do local function __modImpl()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
+const Tokens = __DARKLUA_BUNDLE_MODULES.a7()
 
 const names: { string } = {}
 for _, token in Tokens do
@@ -49341,13 +49608,13 @@ return UI.Tab("Duped Tokens", "", {
 		}),
 	}),
 })
-end __DARKLUA_BUNDLE_MODULES.bp=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bp if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bp=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.br=function()local v=__DARKLUA_BUNDLE_MODULES.cache.br if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.br=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 const GameTypes = __DARKLUA_BUNDLE_MODULES.d()
 .MemoryMatchGameTypes
 
-const folders: { SchemaFolder__DARKLUA_TYPE_b6} = {}
+const folders: { SchemaFolder__DARKLUA_TYPE_b7} = {}
 
 for name: string, data: typeof(GameTypes.Basic) in GameTypes do
 	const folder = UI.Folder(name, {
@@ -49361,49 +49628,49 @@ table.insert(folders, folder)
 end
 
 return UI.Tab("Memory Match Items Blacklist", "", folders)
-end __DARKLUA_BUNDLE_MODULES.bq=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bq if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bq=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bs=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bs if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bs=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.bb()
 
 return UI.Tab("Stickers", "", {
 	UI.Folder("Stickers", {
 		UI.Dropdown("Stacker Stickers", "stacker_stickers", {}, nil, { Multiple = true }),
 		UI.Dropdown("Discard Stickers", "discard_stickers", {}, nil, { Multiple = true }),
 	}),
-})end __DARKLUA_BUNDLE_MODULES.br=function()local v=__DARKLUA_BUNDLE_MODULES.cache.br if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.br=v end return v.c end end do local function __modImpl()
+})end __DARKLUA_BUNDLE_MODULES.bt=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bt if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bt=v end return v.c end end do local function __modImpl()
 return {
 
 Changelogs = __DARKLUA_BUNDLE_MODULES.aL(),
 
-HiveCombos = __DARKLUA_BUNDLE_MODULES.a_(),
+HiveCombos = __DARKLUA_BUNDLE_MODULES.a1(),
 
-TokenPriority = __DARKLUA_BUNDLE_MODULES.a2(),
-	DupedTokens = __DARKLUA_BUNDLE_MODULES.a6(),
-	MemoryMatch = __DARKLUA_BUNDLE_MODULES.a8(),
-	Materials = __DARKLUA_BUNDLE_MODULES.bd(),
-	Stickers = __DARKLUA_BUNDLE_MODULES.be(),
-	Smiley = __DARKLUA_BUNDLE_MODULES.bi(),
-	Blooms = __DARKLUA_BUNDLE_MODULES.bl(),
-	Petals = __DARKLUA_BUNDLE_MODULES.bn(),
+TokenPriority = __DARKLUA_BUNDLE_MODULES.a4(),
+	DupedTokens = __DARKLUA_BUNDLE_MODULES.a8(),
+	MemoryMatch = __DARKLUA_BUNDLE_MODULES.ba(),
+	Materials = __DARKLUA_BUNDLE_MODULES.bf(),
+	Stickers = __DARKLUA_BUNDLE_MODULES.bg(),
+	Smiley = __DARKLUA_BUNDLE_MODULES.bk(),
+	Blooms = __DARKLUA_BUNDLE_MODULES.bn(),
+	Petals = __DARKLUA_BUNDLE_MODULES.bp(),
 
 Schemas = {
-__DARKLUA_BUNDLE_MODULES.bo(),
-__DARKLUA_BUNDLE_MODULES.bp(),
 __DARKLUA_BUNDLE_MODULES.bq(),
-__DARKLUA_BUNDLE_MODULES.bb(),
 __DARKLUA_BUNDLE_MODULES.br(),
-__DARKLUA_BUNDLE_MODULES.bg(),
-__DARKLUA_BUNDLE_MODULES.bk(),
+__DARKLUA_BUNDLE_MODULES.bs(),
+__DARKLUA_BUNDLE_MODULES.bd(),
+__DARKLUA_BUNDLE_MODULES.bt(),
+__DARKLUA_BUNDLE_MODULES.bi(),
 __DARKLUA_BUNDLE_MODULES.bm(),
+__DARKLUA_BUNDLE_MODULES.bo(),
 	},
 }
-end __DARKLUA_BUNDLE_MODULES.bs=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bs if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bs=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bu=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bu if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bu=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const Modals = __DARKLUA_BUNDLE_MODULES.bs()
+const Modals = __DARKLUA_BUNDLE_MODULES.bu()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const StateConfig = Config.State
 const OnChange = Config.OnChange
 
-return function(library: UI__DARKLUA_TYPE_W)
+return function(library: UI__DARKLUA_TYPE_X)
 	const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 	const Listeners = __DARKLUA_BUNDLE_MODULES.e()
 	const RunService = __DARKLUA_BUNDLE_MODULES.a()
@@ -49544,7 +49811,7 @@ OnChange("sticker_stacker_open", function()
 OnChange("sticker_discard_open", function()
 		Modals.Stickers(library, "discard")
 	end)
-__DARKLUA_BUNDLE_MODULES.aV()
+__DARKLUA_BUNDLE_MODULES.aX()
 .Setup(library.Screen)
 	OnChange("hive_combos_open", function()
 		Modals.HiveCombos(library)
@@ -49557,7 +49824,7 @@ OnChange("changelogs_open", function()
 		Modals.Changelogs(library)
 	end)
 end
-end __DARKLUA_BUNDLE_MODULES.bt=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bt if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bt=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.B()
+end __DARKLUA_BUNDLE_MODULES.bv=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bv if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bv=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.B()
 __DARKLUA_BUNDLE_MODULES.Q()
 __DARKLUA_BUNDLE_MODULES.R()
 __DARKLUA_BUNDLE_MODULES.S()
@@ -49570,8 +49837,8 @@ __DARKLUA_BUNDLE_MODULES.af()
 do __DARKLUA_BUNDLE_MODULES.aE()
 end
 
-return __DARKLUA_BUNDLE_MODULES.bt()
-end __DARKLUA_BUNDLE_MODULES.bu=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bu if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bu=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.a9()
+return __DARKLUA_BUNDLE_MODULES.bv()
+end __DARKLUA_BUNDLE_MODULES.bw=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bw if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bw=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.bb()
 
 return UI.Tab("Home", "rbxassetid://10723415903", {
 	UI.Folder("Home", {
@@ -49590,7 +49857,7 @@ UI.Folder("Credits", {
 		UI.Button("Copy Discord", "discord_copy"),
 	}, { Right = true, Enabled_D = true }),
 })
-end __DARKLUA_BUNDLE_MODULES.bv=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bv if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bv=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bx=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bx if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bx=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.bb()
 const Field = __DARKLUA_BUNDLE_MODULES.i()const IsBeesmas = __DARKLUA_BUNDLE_MODULES.d()
 .IsBeesmas
 
@@ -49901,7 +50168,7 @@ UI.Dropdown(
 		}, { Right = true, Enabled_D = true }),
 	}),
 })
-end __DARKLUA_BUNDLE_MODULES.bw=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bw if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bw=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.by=function()local v=__DARKLUA_BUNDLE_MODULES.cache.by if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.by=v end return v.c end end do local function __modImpl()
 return {
 	Bosses = {
 		{ "Commando Chick", "Commando Chick" },
@@ -49933,11 +50200,11 @@ return {
 		{ "CaveMonster2", "Cave Monster 2" },
 	},
 }
-end __DARKLUA_BUNDLE_MODULES.bx=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bx if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bx=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bz=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bz if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bz=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.bb()
 const IsBeesmas = __DARKLUA_BUNDLE_MODULES.d()
 .IsBeesmas
 
-const Spawns = __DARKLUA_BUNDLE_MODULES.bx()
+const Spawns = __DARKLUA_BUNDLE_MODULES.bz()
 const function timerLabels(group: {{string}})
 	local rows = {}
 	if group == Spawns.Bosses then
@@ -50080,8 +50347,8 @@ UI.Folder("Beesmas", {
 		}, nil, { Multiple = true, Blacklist = true }),
 	}, { Right = true, ShowIf = { Id = IsBeesmas } }),
 })
-end __DARKLUA_BUNDLE_MODULES.by=function()local v=__DARKLUA_BUNDLE_MODULES.cache.by if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.by=v end return v.c end end do local function __modImpl()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bA=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bA if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bA=v end return v.c end end do local function __modImpl()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 const Field = __DARKLUA_BUNDLE_MODULES.i()
 const IsBeesmas = __DARKLUA_BUNDLE_MODULES.d()
 .IsBeesmas
@@ -50242,8 +50509,8 @@ UI.Dropdown("Allowed Bees To RJ", "quest_rj_bee_bl", {
 		}, nil, { Multiple = true, Blacklist = true }),
 	}, { Right = true }),
 })
-end __DARKLUA_BUNDLE_MODULES.bz=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bz if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bz=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bB=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bB if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bB=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 const Field = __DARKLUA_BUNDLE_MODULES.i()
 
 const PLANTER_NAMES = {
@@ -50290,7 +50557,7 @@ end
 
 const function manual_planter(index: number)
 	local prefix = `planters_manual_planter{index}_`
-	local children: { SchemaItem__DARKLUA_TYPE_b2? } = {
+	local children: { SchemaItem__DARKLUA_TYPE_b3? } = {
 		UI.Switch("Auto Harvest", prefix .. "harvest", false),
 		UI.Switch("Auto Plant", prefix .. "plant", false),
 	}
@@ -50326,7 +50593,7 @@ end
 
 const function cycle(index: number)
 	local prefix = `planters_cycles_cycle{index}_`
-	local children: { SchemaItem__DARKLUA_TYPE_b2? } = {
+	local children: { SchemaItem__DARKLUA_TYPE_b3? } = {
 		UI.Switch("Harvest At Percentage", prefix .. "harvest_at_percentage", true),
 		UI.Slider("Harvest At", prefix .. "harvest_at", 1, 100, 100),
 		UI.Switch("Harvest After Time", prefix .. "harvest_after_time", false),
@@ -50387,7 +50654,7 @@ UI.Folder("Planter Timers", {
 UI.Folder(
 		"Nectar",
 		(function()
-			local children: { SchemaItem__DARKLUA_TYPE_b2? } = {
+			local children: { SchemaItem__DARKLUA_TYPE_b3? } = {
 				UI.Switch("Farm In Field", "planters_nectar_farm_field", false),
 				UI.Switch("Don't Harvest Smoking", "planters_nectar_ignore_smoking", false),
 				UI.Switch("Ignore Field Degradation", "planters_nectar_ignore_field_degradation", true),
@@ -50457,8 +50724,8 @@ manual_planter(1),
 	cycle(4),
 	cycle(5),
 })
-end __DARKLUA_BUNDLE_MODULES.bA=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bA if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bA=v end return v.c end end do local function __modImpl()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bC=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bC if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bC=v end return v.c end end do local function __modImpl()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 const Field = __DARKLUA_BUNDLE_MODULES.i()
 const IsBeesmas = __DARKLUA_BUNDLE_MODULES.d()
 .IsBeesmas
@@ -50743,7 +51010,7 @@ UI.Label("Honey Needed: 0?", "hive_honey_needed"),
 		UI.Button("Refresh Honey", "hive_refresh_honey"),
 	}, { Right = true }),
 })
-end __DARKLUA_BUNDLE_MODULES.bB=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bB if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bB=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bD=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bD if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bD=v end return v.c end end do local function __modImpl()const UI = __DARKLUA_BUNDLE_MODULES.bb()
 
 const icon = game:GetService"ReplicatedStorage".EggTypes:FindFirstChild"RuneShardsIcon"
 
@@ -50771,8 +51038,8 @@ UI.Folder("Rune Settings", {
 		}),
 	}, { Right = true, Enabled = true }),
 })
-end __DARKLUA_BUNDLE_MODULES.bC=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bC if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bC=v end return v.c end end do local function __modImpl()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bE=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bE if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bE=v end return v.c end end do local function __modImpl()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 const Field = __DARKLUA_BUNDLE_MODULES.i()
 
 return UI.Tab("RBC", "rbxassetid://113324128574355", {
@@ -50915,8 +51182,8 @@ UI.Folder("Amulet Settings", {
 		UI.Button("Configure Amulet (Cog)", "amulet_cog_open"),
 	}, { Right = true }),
 })
-end __DARKLUA_BUNDLE_MODULES.bD=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bD if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bD=v end return v.c end end do local function __modImpl()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bF=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bF if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bF=v end return v.c end end do local function __modImpl()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 
 return UI.Tab("Webhook", "rbxassetid://10723426722", {
 	UI.Folder("Webhook", {
@@ -50961,8 +51228,8 @@ UI.Folder("Dashboard", {
 		UI.TextBox("API Key", "dashboard_key", ""),
 	}),
 })
-end __DARKLUA_BUNDLE_MODULES.bE=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bE if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bE=v end return v.c end end do local function __modImpl()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bG=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bG if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bG=v end return v.c end end do local function __modImpl()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 const keys = {"None", "Semicolon", "Insert", "Home", "End", "RightShift", "RightControl", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F10"}
 
@@ -51056,8 +51323,8 @@ UI.Switch("Hide Duped Tokens", "hide_duped_tokens", false),
 		UI.Switch("Anti Lag", "hide_main", false),
 	}, { Right = true, Enabled_D = true }),
 })
-end __DARKLUA_BUNDLE_MODULES.bF=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bF if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bF=v end return v.c end end do local function __modImpl()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bH=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bH if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bH=v end return v.c end end do local function __modImpl()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Autoload = __DARKLUA_BUNDLE_MODULES.ac()
@@ -51117,8 +51384,8 @@ UI.Folder("Import & Export", {
 		}),
 	}, { Right = true, Enabled_D = true }),
 })
-end __DARKLUA_BUNDLE_MODULES.bG=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bG if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bG=v end return v.c end end do local function __modImpl()
-const UI = __DARKLUA_BUNDLE_MODULES.a9()
+end __DARKLUA_BUNDLE_MODULES.bI=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bI if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bI=v end return v.c end end do local function __modImpl()
+const UI = __DARKLUA_BUNDLE_MODULES.bb()
 
 const function waypoint_options(folder_name: string): { string }
 	const names = {}
@@ -51154,12 +51421,10 @@ UI.Space(),
 		UI.Dropdown("Toys", "waypoint_toys", waypoint_options"Toys", nil, { Clear = true }),
 	}, { Right = true, Enabled_D = true }),
 })
-end __DARKLUA_BUNDLE_MODULES.bH=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bH if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bH=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bJ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bJ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bJ=v end return v.c end end do local function __modImpl()
 return {
-__DARKLUA_BUNDLE_MODULES.bv(),
-__DARKLUA_BUNDLE_MODULES.bw(),
+__DARKLUA_BUNDLE_MODULES.bx(),
 __DARKLUA_BUNDLE_MODULES.by(),
-__DARKLUA_BUNDLE_MODULES.bz(),
 __DARKLUA_BUNDLE_MODULES.bA(),
 __DARKLUA_BUNDLE_MODULES.bB(),
 __DARKLUA_BUNDLE_MODULES.bC(),
@@ -51167,9 +51432,11 @@ __DARKLUA_BUNDLE_MODULES.bD(),
 __DARKLUA_BUNDLE_MODULES.bE(),
 __DARKLUA_BUNDLE_MODULES.bF(),
 __DARKLUA_BUNDLE_MODULES.bG(),
-__DARKLUA_BUNDLE_MODULES.bH() or nil,
+__DARKLUA_BUNDLE_MODULES.bH(),
+__DARKLUA_BUNDLE_MODULES.bI(),
+__DARKLUA_BUNDLE_MODULES.bJ() or nil,
 }
-end __DARKLUA_BUNDLE_MODULES.bI=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bI if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bI=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bK=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bK if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bK=v end return v.c end end do local function __modImpl()
 
 local started = os.clock()
 local session = {
@@ -51200,12 +51467,12 @@ local function reset(now: number)
 end
 
 return { Data = session, Record = record, Reset = reset, Planters = {} :: {string} }
-end __DARKLUA_BUNDLE_MODULES.bJ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bJ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bJ=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bL=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bL if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bL=v end return v.c end end do local function __modImpl()
 
 local SLOT = 30
 local COUNT = 120
 
-local kinds: { [string]: Kind__DARKLUA_TYPE_d9 } = {
+local kinds: { [string]: Kind__DARKLUA_TYPE_eb } = {
 	convert = "convert",
 	planter_loot = "planters", manual_planters = "planters",
 	mobs = "mobs", mob_loot = "mobs", caveboss = "mobs", fieldboss = "mobs", antchallenge = "mobs", crab_tokens = "mobs",
@@ -51217,12 +51484,12 @@ local kinds: { [string]: Kind__DARKLUA_TYPE_d9 } = {
 local carry = (_G :: any).rexCarry
 local slots: { [number]: { [string]: number } } = type(carry) == "table" and carry.Timeline or {}
 
-local function kindOf(main: string?, step: string?): Kind__DARKLUA_TYPE_d9
+local function kindOf(main: string?, step: string?): Kind__DARKLUA_TYPE_eb
 	local first = main and kinds[main]
 	return first or (step and kinds[step]) or "farm"
 end
 
-local function record(now: number, kind: Kind__DARKLUA_TYPE_d9)
+local function record(now: number, kind: Kind__DARKLUA_TYPE_eb)
 	local index = math.floor(now / SLOT)
 	local slot = slots[index]
 	if not slot then
@@ -51235,9 +51502,9 @@ local function record(now: number, kind: Kind__DARKLUA_TYPE_d9)
 	slot[kind] = (slot[kind] or 0) + 1
 end
 
-local function segments(now: number): { Segment__DARKLUA_TYPE_ea }
+local function segments(now: number): { Segment__DARKLUA_TYPE_ec }
 	local last = math.floor(now / SLOT)
-	local list: { Segment__DARKLUA_TYPE_ea } = {}
+	local list: { Segment__DARKLUA_TYPE_ec } = {}
 	for i = 1, COUNT do
 		local slot = slots[last - COUNT + i]
 		local best: string?
@@ -51251,16 +51518,16 @@ if slot then
 		if previous and previous.kind == best and previous.to == (i - 1) / COUNT then
 			previous.to = i / COUNT
 		else
-			table.insert(list, { from = (i - 1) / COUNT, to = i / COUNT, kind = best :: Kind__DARKLUA_TYPE_d9 })
+			table.insert(list, { from = (i - 1) / COUNT, to = i / COUNT, kind = best :: Kind__DARKLUA_TYPE_eb })
 		end
 	end
 	return list
 end
 
 return { KindOf = kindOf, Record = record, Segments = segments, Slots = slots }
-end __DARKLUA_BUNDLE_MODULES.bK=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bK if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bK=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bM=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bM if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bM=v end return v.c end end do local function __modImpl()
 return "Rex Edition v0.3.0"
-end __DARKLUA_BUNDLE_MODULES.bL=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bL if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bL=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bN=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bN if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bN=v end return v.c end end do local function __modImpl()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 
 const BUTTON = Color3.fromRGB(44, 47, 61)
@@ -51388,8 +51655,8 @@ return {
 	CloneNotification = clone_notification,
 	CreateAction = create_action,
 }
-end __DARKLUA_BUNDLE_MODULES.bM=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bM if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bM=v end return v.c end end do local function __modImpl()
-const Prefabs = __DARKLUA_BUNDLE_MODULES.bM()
+end __DARKLUA_BUNDLE_MODULES.bO=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bO if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bO=v end return v.c end end do local function __modImpl()
+const Prefabs = __DARKLUA_BUNDLE_MODULES.bO()
 const RunService = __DARKLUA_BUNDLE_MODULES.a()
 .RunService
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
@@ -51401,7 +51668,7 @@ const COLORS = {
 	error = Color3.fromRGB(234, 107, 112),
 }
 
-return function(parent: ScreenGui): Notify__DARKLUA_TYPE_ec
+return function(parent: ScreenGui): Notify__DARKLUA_TYPE_ee
 	const container = Instance.new"Frame"
 container.AnchorPoint = Vector2.new(0, 1)
 	container.BackgroundTransparency = 1
@@ -51420,7 +51687,7 @@ layout.VerticalAlignment = Enum.VerticalAlignment.Bottom
 	layout.Padding = UDim.new(0, 8)
 	layout.Parent = container
 
-const function notify(title: string, description: string, options: NotificationOptions__DARKLUA_TYPE_eb?): () -> ()
+const function notify(title: string, description: string, options: NotificationOptions__DARKLUA_TYPE_ed?): () -> ()
 		const notification = Prefabs.CloneNotification()
 		const progress = notification.Progress
 		const fill = progress.Fill
@@ -51500,7 +51767,7 @@ header.ImageButton.Activated:Once(dismiss)
 
 return notify
 end
-end __DARKLUA_BUNDLE_MODULES.bN=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bN if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bN=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bP=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bP if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bP=v end return v.c end end do local function __modImpl()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 const CreateBarButton = __DARKLUA_BUNDLE_MODULES.aI()
 
@@ -51577,7 +51844,7 @@ return {
 	CreateConsole = CreateConsole,
 	CloneLogLabel = CloneLogLabel,
 }
-end __DARKLUA_BUNDLE_MODULES.bO=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bO if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bO=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bQ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bQ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bQ=v end return v.c end end do local function __modImpl()
 
 local config = { spaces = 4, highlighting = true }
 local clonef = clonefunction
@@ -51853,13 +52120,13 @@ Assert(Type(options) == "table", "invalid argument #1 to 'UpdateConfig' (table e
 end
 
 return Serializer
-end __DARKLUA_BUNDLE_MODULES.bP=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bP if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bP=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bR=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bR if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bR=v end return v.c end end do local function __modImpl()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const RunService = __DARKLUA_BUNDLE_MODULES.a()
 .RunService
 
-const Serializer = __DARKLUA_BUNDLE_MODULES.bP()
-const Prefabs = __DARKLUA_BUNDLE_MODULES.bO()
+const Serializer = __DARKLUA_BUNDLE_MODULES.bR()
+const Prefabs = __DARKLUA_BUNDLE_MODULES.bQ()
 
 const MAX_LOG_ROWS = 30
 const INFO_COLOR = Color3.new(1, 1, 1)
@@ -52072,17 +52339,17 @@ return {
 		Status = status,
 	}
 end
-end __DARKLUA_BUNDLE_MODULES.bQ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bQ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bQ=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bS=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bS if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bS=v end return v.c end end do local function __modImpl()
 const SetupWindow = __DARKLUA_BUNDLE_MODULES.aH()
-const Prefabs = __DARKLUA_BUNDLE_MODULES.bO()
-const CreateOutput = __DARKLUA_BUNDLE_MODULES.bQ()
+const Prefabs = __DARKLUA_BUNDLE_MODULES.bQ()
+const CreateOutput = __DARKLUA_BUNDLE_MODULES.bS()
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const GuiService = Services.GuiService
 const GAP = 8
 
-return function(parent: ScreenGui, main_window: GuiObject): Console__DARKLUA_TYPE_ed
+return function(parent: ScreenGui, main_window: GuiObject): Console__DARKLUA_TYPE_ef
 	const console = Prefabs.CreateConsole()
 	const main = console.Main
 
@@ -52125,7 +52392,7 @@ const lines: { string } = {}
 		end
 	end
 
-const Console: Console__DARKLUA_TYPE_ed = {
+const Console: Console__DARKLUA_TYPE_ef = {
 		Toggle = Toggle,
 
 Log = recorded(output.Log, ""),
@@ -52138,7 +52405,7 @@ Log = recorded(output.Log, ""),
 main.Parent = parent
 	return Console
 end
-end __DARKLUA_BUNDLE_MODULES.bR=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bR if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bR=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bT=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bT if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bT=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const TweenService = __DARKLUA_BUNDLE_MODULES.a()
@@ -52154,8 +52421,8 @@ const HIVE_NAV_HEIGHT = 32
 const HIVE_TAB_HEIGHT = 24
 const HIVE_MARGIN = 16
 
-local tab_btn_instance: TabButtonInstance__DARKLUA_TYPE_ef?
-local tab_page_instance: TabPageInstance__DARKLUA_TYPE_eg?
+local tab_btn_instance: TabButtonInstance__DARKLUA_TYPE_eh?
+local tab_page_instance: TabPageInstance__DARKLUA_TYPE_ei?
 
 local nav_row_instance: Frame?
 local nav_button_instance: TextButton?
@@ -52166,7 +52433,7 @@ const function clone_tab_button()
 	end
 
 if Utils.Hive then
-		const hive = Instance.new"TextButton":: TabButtonInstance__DARKLUA_TYPE_ef
+		const hive = Instance.new"TextButton":: TabButtonInstance__DARKLUA_TYPE_eh
 		hive.AutoButtonColor = false
 		hive.BackgroundColor3 = Utils.BackgroundColor
 		hive.BackgroundTransparency = 1
@@ -52218,7 +52485,7 @@ tab_btn_instance = hive
 		return hive:Clone()
 	end
 
-const button = Instance.new"TextButton":: TabButtonInstance__DARKLUA_TYPE_ef
+const button = Instance.new"TextButton":: TabButtonInstance__DARKLUA_TYPE_eh
 	button.AutoButtonColor = false
 	button.BackgroundColor3 = Color3.new(1, 1, 1)
 	button.BackgroundTransparency = 0.96
@@ -52252,7 +52519,7 @@ const function clone_tab_page()
 		return tab_page_instance:Clone()
 	end
 
-const tab = Instance.new"ScrollingFrame":: TabPageInstance__DARKLUA_TYPE_eg
+const tab = Instance.new"ScrollingFrame":: TabPageInstance__DARKLUA_TYPE_ei
 	tab.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	tab.BackgroundTransparency = 1
 	tab.BorderSizePixel = 0
@@ -52368,7 +52635,7 @@ TweenService:Create(target, Utils.Tween16, {
 	}):Play()
 end
 
-return function(ui: UI__DARKLUA_TYPE_W, title: string, icon: string?, use_right: boolean?, use_nav_bar: boolean?)
+return function(ui: UI__DARKLUA_TYPE_X, title: string, icon: string?, use_right: boolean?, use_nav_bar: boolean?)
 	const button = clone_tab_button()
 	button.TextLabel.Text = title
 	button.ImageLabel.Image = icon or ""
@@ -52402,9 +52669,9 @@ line.BackgroundColor3 = Utils.EdgeColor
 	end
 
 const folders: { Folder2__DARKLUA_TYPE_J? } = {}
-	const folder_groups: { [Folder2__DARKLUA_TYPE_J]: NavGroup__DARKLUA_TYPE_ee? } = {}
-	const nav_groups: { NavGroup__DARKLUA_TYPE_ee } = {}
-	local selected_group: NavGroup__DARKLUA_TYPE_ee?
+	const folder_groups: { [Folder2__DARKLUA_TYPE_J]: NavGroup__DARKLUA_TYPE_eg? } = {}
+	const nav_groups: { NavGroup__DARKLUA_TYPE_eg } = {}
+	local selected_group: NavGroup__DARKLUA_TYPE_eg?
 
 const left_page = clone_tab_page()
 	left_page.Position = UDim2.fromOffset(Utils.PageLeft, page_top)
@@ -52460,7 +52727,7 @@ for _, folder in folders do
 		end
 	end
 
-const function select_group(group: NavGroup__DARKLUA_TYPE_ee?)
+const function select_group(group: NavGroup__DARKLUA_TYPE_eg?)
 
 if selected_group == group then return end
 		selected_group = group
@@ -52502,7 +52769,7 @@ const function AddNavGroup(group_title: string, group_folders: { Folder2__DARKLU
 		button.Text = group_title
 		button.Parent = row
 
-const group: NavGroup__DARKLUA_TYPE_ee = { Button = button, Folders = group_folders }
+const group: NavGroup__DARKLUA_TYPE_eg = { Button = button, Folders = group_folders }
 		table.insert(nav_groups, group)
 		if Utils.Hive then
 			Utils.BindAccent((button :: any).Line, "BackgroundColor3")
@@ -52616,7 +52883,7 @@ if label then
 		end
 	end
 
-const Tab: Tab__DARKLUA_TYPE_eh = {
+const Tab: Tab__DARKLUA_TYPE_ej = {
 		Folders = folders,
 		Button = button,
 		Left = left_page,
@@ -52635,7 +52902,7 @@ SetLayout(State.Desktop)
 	table.insert(tabs, Tab)
 	return Tab
 end
-end __DARKLUA_BUNDLE_MODULES.bS=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bS if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bS=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bU=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bU if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bU=v end return v.c end end do local function __modImpl()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 const AddCorner = Utils.AddCorner
 const AddPadding = Utils.AddPadding
@@ -52766,7 +53033,7 @@ return {
 	CreateContents = CreateContents,
 	CloneResult = CloneResult,
 }
-end __DARKLUA_BUNDLE_MODULES.bT=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bT if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bT=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.bV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bV=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().Values
@@ -52775,11 +53042,11 @@ const UserInputService = __DARKLUA_BUNDLE_MODULES.a()
 .UserInputService
 const Listeners = __DARKLUA_BUNDLE_MODULES.e()
 
-const CreateTab = __DARKLUA_BUNDLE_MODULES.bS()
-const CreateFolder = __DARKLUA_BUNDLE_MODULES.a7()
+const CreateTab = __DARKLUA_BUNDLE_MODULES.bU()
+const CreateFolder = __DARKLUA_BUNDLE_MODULES.a9()
 
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
-const Prefabs = __DARKLUA_BUNDLE_MODULES.bT()
+const Prefabs = __DARKLUA_BUNDLE_MODULES.bV()
 
 const MAX_RESULTS = 50
 
@@ -52788,7 +53055,7 @@ const function is_open(): boolean
 	return sel ~= nil and sel.Name == "Search"
 end
 
-return function(ui: UI__DARKLUA_TYPE_W): Search__DARKLUA_TYPE_ek
+return function(ui: UI__DARKLUA_TYPE_X): Search__DARKLUA_TYPE_em
 	const search_tab = CreateTab(ui, "Search")
 	search_tab.Button:Destroy()
 
@@ -52801,10 +53068,10 @@ const results_box = search_folder.Box
 	const text_box = contents.TextBox
 
 const result_buttons: { typeof(Prefabs.CloneResult()) } = {}
-	const button_items: { SearchItem__DARKLUA_TYPE_ej? } = {}
-	local items: { SearchItem__DARKLUA_TYPE_ej } = {}
+	const button_items: { SearchItem__DARKLUA_TYPE_el? } = {}
+	local items: { SearchItem__DARKLUA_TYPE_el } = {}
 
-local previous_tab: Tab__DARKLUA_TYPE_O?
+local previous_tab: Tab__DARKLUA_TYPE_P?
 	local search_query, selected_slot = "", 0
 	local shown = 0
 
@@ -53001,7 +53268,7 @@ text_box.Text = ""
 		end
 	end
 
-const function SetItems(new_items: { SearchItem__DARKLUA_TYPE_ej })
+const function SetItems(new_items: { SearchItem__DARKLUA_TYPE_el })
 		items = new_items
 		refresh()
 	end
@@ -53015,7 +53282,7 @@ Toggle = Toggle,
 		SetItems = SetItems,
 	}
 end
-end __DARKLUA_BUNDLE_MODULES.bU=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bU if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bU=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bW=v end return v.c end end do local function __modImpl()
 const TweenService = __DARKLUA_BUNDLE_MODULES.a()
 .TweenService
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
@@ -53040,7 +53307,7 @@ tween.Completed:Once(function() stroke:Destroy() end)
 		tween:Play()
 	end)
 end
-end __DARKLUA_BUNDLE_MODULES.bV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bV=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bX=v end return v.c end end do local function __modImpl()
 local space_instance: Frame
 
 return function(parent: Instance, height: number?)
@@ -53060,11 +53327,11 @@ const space = space_instance:Clone()
 space.Parent = parent
 	return space
 end
-end __DARKLUA_BUNDLE_MODULES.bW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bW=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bY=v end return v.c end end do local function __modImpl()
 local Textures = __DARKLUA_BUNDLE_MODULES.aP()
 local Utils = __DARKLUA_BUNDLE_MODULES.aF()
 
-local slots: { [string]: Draw__DARKLUA_TYPE_el } = {}
+local slots: { [string]: Draw__DARKLUA_TYPE_en } = {}
 
 local function icon(parent: GuiObject, x: number, y: number, size: number)
 	local image = Instance.new"ImageLabel"
@@ -53129,7 +53396,7 @@ track.BorderSizePixel = 0
 end
 
 return { Create = create, Slots = slots }
-end __DARKLUA_BUNDLE_MODULES.bX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bX=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.bZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bZ=v end return v.c end end do local function __modImpl()
 
 local CHANGE_AFTER = 7200
 local DEFAULT_COOLDOWN = 43200
@@ -53164,8 +53431,8 @@ local function parse(shape: string): { { number } }
 	return list
 end
 
-local function read(records: any, now: number): { Rune__DARKLUA_TYPE_em }
-	local list: { Rune__DARKLUA_TYPE_em } = {}
+local function read(records: any, now: number): { Rune__DARKLUA_TYPE_eo }
+	local list: { Rune__DARKLUA_TYPE_eo } = {}
 	for _, record in records do
 		local entry = record.Entry
 		if type(entry) ~= "table" or type(entry.Shape) ~= "string" then continue end
@@ -53197,34 +53464,11 @@ end
 return {
 	Steps = steps, ShapeOf = shapeOf, Parse = parse, Read = read, Match = match, ChangeAfter = CHANGE_AFTER,
 }
-end __DARKLUA_BUNDLE_MODULES.bY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bY=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.b_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b_=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(parent: Instance, size: number, color: Color3): (Frame, { Frame })
-	local function frame(owner: Instance, extent: UDim2): Frame
-		local item = Instance.new"Frame"
-item.AnchorPoint = Vector2.new(0.5, 0.5)
-		item.BorderSizePixel = 0
-		item.Position = UDim2.fromScale(0.5, 0.5)
-		item.Size = extent
-		item.Parent = owner
-		return item
-	end
-	local root = frame(parent, UDim2.fromOffset(size, size))
-	root.BackgroundTransparency = 1
-	local parts = {}
-	for i = 0, 2 do
-		local item = frame(root, UDim2.fromOffset(size / math.sqrt(3), size))
-		item.BackgroundColor3 = color
-		item.Rotation = i * 60
-		parts[i + 1] = item
-	end
-	return root, parts
-end
-end __DARKLUA_BUNDLE_MODULES.bZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.bZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.bZ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
-
-local Runes = __DARKLUA_BUNDLE_MODULES.bY()
+local Runes = __DARKLUA_BUNDLE_MODULES.b_()
 local Textures = __DARKLUA_BUNDLE_MODULES.aP()
-local Hexagon = __DARKLUA_BUNDLE_MODULES.bZ()
+local Hexagon = __DARKLUA_BUNDLE_MODULES.aV()
 local Utils = __DARKLUA_BUNDLE_MODULES.aF()
 
 local rgb = Color3.fromRGB
@@ -53288,9 +53532,9 @@ local _, fill =Hexagon(cell, size - 2, Utils.DimColor)
 	return parts
 end
 
-local cards: { Card__DARKLUA_TYPE_eo } = {}
+local cards: { Card__DARKLUA_TYPE_eq } = {}
 
-local function newCard(index: number): Card__DARKLUA_TYPE_eo
+local function newCard(index: number): Card__DARKLUA_TYPE_eq
 	local frame = panel(cardsBox :: Frame, (index - 1) * (CARD_HEIGHT + GAP), CARD_HEIGHT)
 	local icon = Instance.new"ImageLabel"
 icon.BackgroundTransparency = 1
@@ -53333,7 +53577,7 @@ local function clock(seconds: number): string
 end
 
 local empty: TextLabel?
-local function drawCards(views: { View__DARKLUA_TYPE_en }, message: string)
+local function drawCards(views: { View__DARKLUA_TYPE_ep }, message: string)
 	local box = cardsBox
 	if not box then return end
 	for i, view in views do
@@ -53399,7 +53643,7 @@ back.BackgroundColor3 = rgb(16, 17, 14)
 	item.detail.Text = detail
 end
 
-local function drawMarks(views: { View__DARKLUA_TYPE_en }?)
+local function drawMarks(views: { View__DARKLUA_TYPE_ep }?)
 	local used: { [string]: boolean } = {}
 	for _, view in views or {} do
 		local rune = view.rune
@@ -53440,7 +53684,7 @@ box.BackgroundTransparency = 1
 end
 
 return { Create = create, Cards = drawCards, Marks = drawMarks }
-end __DARKLUA_BUNDLE_MODULES.b_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b_=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.b0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b0=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 
@@ -53524,7 +53768,7 @@ return function(
 	id: string,
 	initial_value: unknown,
 	on_changed: ((string, string | number, boolean?) -> ())?,
-	options: TextBoxOptions__DARKLUA_TYPE_ck?
+	options: TextBoxOptions__DARKLUA_TYPE_cl?
 )
 	const instance = clone_textbox()
 	const textbox = instance.TextBox
@@ -53600,7 +53844,7 @@ ShowIf.Bind(frame, options and options.ShowIf)
 	frame.Parent = parent
 	return frame
 end
-end __DARKLUA_BUNDLE_MODULES.b0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b0=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.b1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b1=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 
@@ -53608,7 +53852,7 @@ const Services = __DARKLUA_BUNDLE_MODULES.a()
 const TextService = Services.TextService
 const TweenService = Services.TweenService
 
-const CreateConfirm = __DARKLUA_BUNDLE_MODULES.a3()
+const CreateConfirm = __DARKLUA_BUNDLE_MODULES.a5()
 const ShowIf = __DARKLUA_BUNDLE_MODULES.aO()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 const AddCorner = Utils.AddCorner
@@ -53616,7 +53860,7 @@ const AddCorner = Utils.AddCorner
 const CLICK_EFFECT = "rbxassetid://266543268"
 local button_instance: TextButton
 
-return function(parent: Instance, title: string, id: string?, options: ButtonOptions__DARKLUA_TYPE_cb?)
+return function(parent: Instance, title: string, id: string?, options: ButtonOptions__DARKLUA_TYPE_cc?)
 	if not button_instance then
 		const button = Instance.new"TextButton"
 button_instance = button
@@ -53682,7 +53926,7 @@ ShowIf.Bind(instance, options and options.ShowIf)
 	instance.Parent = parent
 	return instance
 end
-end __DARKLUA_BUNDLE_MODULES.b1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b1=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.b2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b2=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 
@@ -53690,11 +53934,11 @@ const Services = __DARKLUA_BUNDLE_MODULES.a()
 const GuiService = Services.GuiService
 
 const CreateBarButton = __DARKLUA_BUNDLE_MODULES.aI()
-const CreateButton = __DARKLUA_BUNDLE_MODULES.b1()
+const CreateButton = __DARKLUA_BUNDLE_MODULES.b2()
 const CreateModal = __DARKLUA_BUNDLE_MODULES.aJ()
-const CreateSlider = __DARKLUA_BUNDLE_MODULES.bc()
-const CreateSpace = __DARKLUA_BUNDLE_MODULES.bW()
-const CreateTextBox = __DARKLUA_BUNDLE_MODULES.b0()
+const CreateSlider = __DARKLUA_BUNDLE_MODULES.be()
+const CreateSpace = __DARKLUA_BUNDLE_MODULES.bY()
+const CreateTextBox = __DARKLUA_BUNDLE_MODULES.b1()
 
 const ShowIf = __DARKLUA_BUNDLE_MODULES.aO()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
@@ -53741,13 +53985,13 @@ return (colorpicker_instance :: Frame & {
 end
 
 return function(
-	ui: UI__DARKLUA_TYPE_W,
+	ui: UI__DARKLUA_TYPE_X,
 	parent: Instance,
 	title: string,
 	id: string,
 	initial_value: string,
 	on_changed: ((string, string, boolean?) -> ())?,
-	options: ColorPickerOptions__DARKLUA_TYPE_cm?
+	options: ColorPickerOptions__DARKLUA_TYPE_cn?
 )
 	const ok, parsed_color = pcall(Color3.fromHex, initial_value)
 	const initial_color = if ok then parsed_color else Utils.MainColor()
@@ -53917,24 +54161,24 @@ if update_from_hsv then
 
 return instance
 end
-end __DARKLUA_BUNDLE_MODULES.b2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b2=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.b3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b3=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
 
-const Highlight = __DARKLUA_BUNDLE_MODULES.bV()
-const CreateTab = __DARKLUA_BUNDLE_MODULES.bS()
-const CreateFolder = __DARKLUA_BUNDLE_MODULES.a7()
-const CreateSpace = __DARKLUA_BUNDLE_MODULES.bW()
-const CreateLabel = __DARKLUA_BUNDLE_MODULES.bh()
-const PlanterCard = __DARKLUA_BUNDLE_MODULES.bX()
-const RuneView = __DARKLUA_BUNDLE_MODULES.b_()
-const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a4()
+const Highlight = __DARKLUA_BUNDLE_MODULES.bX()
+const CreateTab = __DARKLUA_BUNDLE_MODULES.bU()
+const CreateFolder = __DARKLUA_BUNDLE_MODULES.a9()
+const CreateSpace = __DARKLUA_BUNDLE_MODULES.bY()
+const CreateLabel = __DARKLUA_BUNDLE_MODULES.bj()
+const PlanterCard = __DARKLUA_BUNDLE_MODULES.bZ()
+const RuneView = __DARKLUA_BUNDLE_MODULES.b0()
+const CreateSwitch = __DARKLUA_BUNDLE_MODULES.a6()
 const CreateDropdown = __DARKLUA_BUNDLE_MODULES.aQ()
-const CreateSlider = __DARKLUA_BUNDLE_MODULES.bc()
-const CreateTextBox = __DARKLUA_BUNDLE_MODULES.b0()
-const CreateButton = __DARKLUA_BUNDLE_MODULES.b1()
-const CreateColorPicker = __DARKLUA_BUNDLE_MODULES.b2()
+const CreateSlider = __DARKLUA_BUNDLE_MODULES.be()
+const CreateTextBox = __DARKLUA_BUNDLE_MODULES.b1()
+const CreateButton = __DARKLUA_BUNDLE_MODULES.b2()
+const CreateColorPicker = __DARKLUA_BUNDLE_MODULES.b3()
 
 const function set_value(id: string, value: ConfigValue__DARKLUA_TYPE_b, silent: boolean?)
 	Config.Set(id, value, silent)
@@ -53943,13 +54187,13 @@ end
 const function create_search_item(
 	title: string,
 	path: string,
-	kind: SearchKind__DARKLUA_TYPE_S,
+	kind: SearchKind__DARKLUA_TYPE_T,
 	id: string?,
 	target: GuiObject,
-	tab: Tab__DARKLUA_TYPE_O,
+	tab: Tab__DARKLUA_TYPE_P,
 	folder: Folder2__DARKLUA_TYPE_J,
 	toggle: (() -> ())?
-): SearchItem__DARKLUA_TYPE_T
+): SearchItem__DARKLUA_TYPE_U
 const function is_available(): boolean
 		return target.Visible and not folder.IsHidden()
 	end
@@ -53988,8 +54232,8 @@ return {
 	}
 end
 
-const function track_enabled(tab: Tab__DARKLUA_TYPE_O, folders: { { Data: SchemaFolder__DARKLUA_TYPE_b6, Group: SchemaNavBar__DARKLUA_TYPE_b4? } })
-	const switches: { SchemaSwitch__DARKLUA_TYPE_ce} = {}
+const function track_enabled(tab: Tab__DARKLUA_TYPE_P, folders: { { Data: SchemaFolder__DARKLUA_TYPE_b7, Group: SchemaNavBar__DARKLUA_TYPE_b5? } })
+	const switches: { SchemaSwitch__DARKLUA_TYPE_cf} = {}
 	const ids: { [string]: boolean } = {}
 
 for _, entry in folders do
@@ -54036,15 +54280,15 @@ local pending = false
 	update()
 end
 
-return function(ui: UI__DARKLUA_TYPE_W, schema: Schema__DARKLUA_TYPE_b0): { SearchItem__DARKLUA_TYPE_T}
+return function(ui: UI__DARKLUA_TYPE_X, schema: Schema__DARKLUA_TYPE_b1): { SearchItem__DARKLUA_TYPE_U}
 	const search_items = {}
 
 for _, tab_data in schema do
 		local has_nav = false
 		local use_right = false
 
-const folders: { { Data: SchemaFolder__DARKLUA_TYPE_b6, Group: SchemaNavBar__DARKLUA_TYPE_b4? } } = {}
-		const groups: { [SchemaNavBar__DARKLUA_TYPE_b4]: { Folder2__DARKLUA_TYPE_J} } = {}
+const folders: { { Data: SchemaFolder__DARKLUA_TYPE_b7, Group: SchemaNavBar__DARKLUA_TYPE_b5? } } = {}
+		const groups: { [SchemaNavBar__DARKLUA_TYPE_b5]: { Folder2__DARKLUA_TYPE_J} } = {}
 
 for _, child in tab_data.Children do
 			if child.Kind == "navbar" then
@@ -54100,7 +54344,7 @@ const path = if group and group.Title ~= folder_data.Title
 
 for _, item in folder_data.Children do
 				local target: GuiObject
-				local kind: SearchKind__DARKLUA_TYPE_S
+				local kind: SearchKind__DARKLUA_TYPE_T
 local toggle: (() -> ())?
 
 if item.Kind == "label" then
@@ -54209,11 +54453,11 @@ if Utils.Hive then
 
 return search_items
 end
-end __DARKLUA_BUNDLE_MODULES.b3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b3=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.b4=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b4 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b4=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const Utils = __DARKLUA_BUNDLE_MODULES.aF()
-const CreateTab = __DARKLUA_BUNDLE_MODULES.bS()
+const CreateTab = __DARKLUA_BUNDLE_MODULES.bU()
 
 local function button(parent: GuiObject, text: string, x: number, width: number)
 	local b = Instance.new"TextButton"
@@ -54231,7 +54475,7 @@ b.BackgroundColor3 = Utils.ObjectColor
 	return b
 end
 
-return function(ui: UI__DARKLUA_TYPE_W, items: { SearchItem__DARKLUA_TYPE_T})
+return function(ui: UI__DARKLUA_TYPE_X, items: { SearchItem__DARKLUA_TYPE_U})
 	local tab = CreateTab(ui, "Favorites")
 	tab.Button.LayoutOrder = -1
 if not Utils.Hive then tab.Button.TextLabel.TextSize = 11 end
@@ -54359,7 +54603,7 @@ input.Size = UDim2.new(1, -90, 1, 0)
 	page:GetPropertyChangedSignal"Visible":Connect(refresh)
 	page.Destroying:Once(Config.Subscribe("favorites", refresh))
 end
-end __DARKLUA_BUNDLE_MODULES.b4=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b4 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b4=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.b5=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b5 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b5=v end return v.c end end do local function __modImpl()
 const suffixes = { "k", "M", "B", "T", "Qd", "Qn", "Sx", "Sp", "O", "N" }
 
 const function FormatNum(num: number): string
@@ -54398,12 +54642,12 @@ return {
 	FormatNum = FormatNum,
 	FormatTime = FormatTime,
 }
-end __DARKLUA_BUNDLE_MODULES.b5=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b5 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b5=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.b6=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b6 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b6=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-local CreateTab = __DARKLUA_BUNDLE_MODULES.bS()
+local CreateTab = __DARKLUA_BUNDLE_MODULES.bU()
 local Utils = __DARKLUA_BUNDLE_MODULES.aF()
-local Format = __DARKLUA_BUNDLE_MODULES.b5()
-local data = __DARKLUA_BUNDLE_MODULES.bJ().Data
+local Format = __DARKLUA_BUNDLE_MODULES.b6()
+local data = __DARKLUA_BUNDLE_MODULES.bL().Data
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local gold = Color3.fromRGB(255, 201, 88)
 local mint = Color3.fromRGB(111, 230, 190)
@@ -54435,7 +54679,7 @@ l.BackgroundTransparency = 1
 	return l
 end
 
-local function create(ui: UI__DARKLUA_TYPE_W)
+local function create(ui: UI__DARKLUA_TYPE_X)
 	local tab = CreateTab(ui, "Dashboard")
 	for i, height in {5, 11, 8} do
 		local tick = Instance.new"Frame"
@@ -54505,7 +54749,7 @@ reset.Size = UDim2.fromOffset(60, 24)
 	Utils.AddCorner(reset, 5)
 	Utils.Edge(reset)
 	reset.Parent = footer
-	local CreateConfirm = __DARKLUA_BUNDLE_MODULES.a3()
+	local CreateConfirm = __DARKLUA_BUNDLE_MODULES.a5()
 	local confirm = CreateConfirm("Reset stats", "Press again to reset session totals and chart.", nil)
 	reset.Activated:Connect(function()
 		if confirm() then Config.RunAction"reset_stats"end
@@ -54539,7 +54783,7 @@ return {
 		if render then render(now) end
 	end,
 }
-end __DARKLUA_BUNDLE_MODULES.b6=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b6 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b6=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.b7=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b7 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b7=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local Settings = Config.State
 local Services = __DARKLUA_BUNDLE_MODULES.a()
@@ -54680,18 +54924,18 @@ wallpaper.Image = if asset then "rbxassetid://" .. asset else ""
 end
 
 return {Prepare=prepare, Setup=setup}
-end __DARKLUA_BUNDLE_MODULES.b7=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b7 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b7=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.b8=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b8 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b8=v end return v.c end end do local function __modImpl()
 
 local Services = __DARKLUA_BUNDLE_MODULES.a()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local Tasks = __DARKLUA_BUNDLE_MODULES.C()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
-local Session = __DARKLUA_BUNDLE_MODULES.bJ()
-local Timeline = __DARKLUA_BUNDLE_MODULES.bK()
-local Format = __DARKLUA_BUNDLE_MODULES.b5()
+local Session = __DARKLUA_BUNDLE_MODULES.bL()
+local Timeline = __DARKLUA_BUNDLE_MODULES.bM()
+local Format = __DARKLUA_BUNDLE_MODULES.b6()
 local Utils = __DARKLUA_BUNDLE_MODULES.aF()
-local hexagon = __DARKLUA_BUNDLE_MODULES.bZ()
+local hexagon = __DARKLUA_BUNDLE_MODULES.aV()
 
 local rgb = Color3.fromRGB
 local MAP_HEIGHT = 230
@@ -54858,7 +55102,7 @@ local counts: { [string]: TextLabel } = {}
 		counts[item[1] :: string] = amount
 	end
 
-local cells: { [string]: Cell__DARKLUA_TYPE_ep } = {}
+local cells: { [string]: Cell__DARKLUA_TYPE_er } = {}
 	for x = 1, 5 do
 		for y = 1, 10 do
 			local root = Instance.new"ImageButton"
@@ -54881,7 +55125,7 @@ face.AnchorPoint = Vector2.new(0.5, 0.5)
 			face.Size = UDim2.fromOffset(HEX - 3, HEX - 3)
 			face.Visible = false
 			face.Parent = root
-			local cell: Cell__DARKLUA_TYPE_ep = { root = root, ring = ring, fill = fill, face = face }
+			local cell: Cell__DARKLUA_TYPE_er = { root = root, ring = ring, fill = fill, face = face }
 			cells[`x{x}y{y}`] = cell
 			root.MouseEnter:Connect(function()
 				if cell.text then title.Text, title.TextColor3 = cell.text, Utils.TextColor end
@@ -54970,7 +55214,7 @@ local function create(screen: ScreenGui, main: Frame, sidebar: Frame, buttons: S
 end
 
 return { Create = create }
-end __DARKLUA_BUNDLE_MODULES.b8=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b8 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b8=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.b9=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b9 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b9=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -54989,18 +55233,18 @@ const AddPadding = Utils.AddPadding
 const AddListLayout = Utils.AddListLayout
 
 const CreateBarButton = __DARKLUA_BUNDLE_MODULES.aI()
-const CreateNotification = __DARKLUA_BUNDLE_MODULES.bN()
-const CreateConsole = __DARKLUA_BUNDLE_MODULES.bR()
-const CreateSearch = __DARKLUA_BUNDLE_MODULES.bU()
+const CreateNotification = __DARKLUA_BUNDLE_MODULES.bP()
+const CreateConsole = __DARKLUA_BUNDLE_MODULES.bT()
+const CreateSearch = __DARKLUA_BUNDLE_MODULES.bW()
 
 const SetupWindow = __DARKLUA_BUNDLE_MODULES.aH()
-const RenderSchema = __DARKLUA_BUNDLE_MODULES.b3()
-const Favorites = __DARKLUA_BUNDLE_MODULES.b4()
-const Dashboard = __DARKLUA_BUNDLE_MODULES.b6()
-const Appearance = __DARKLUA_BUNDLE_MODULES.b7()
+const RenderSchema = __DARKLUA_BUNDLE_MODULES.b4()
+const Favorites = __DARKLUA_BUNDLE_MODULES.b5()
+const Dashboard = __DARKLUA_BUNDLE_MODULES.b7()
+const Appearance = __DARKLUA_BUNDLE_MODULES.b8()
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 
-return function(title_text: string): UI__DARKLUA_TYPE_W
+return function(title_text: string): UI__DARKLUA_TYPE_X
 Utils.Apply(Config.State.gui_style)
 
 if _G.rexEdition then
@@ -55024,9 +55268,9 @@ const desktop = screen.AbsoluteSize.X >= 850 and screen.AbsoluteSize.Y >= 500
 	State.Desktop = desktop
 
 const initial_size = if desktop then Utils.WindowSize else Vector2.new(450, 280)
-	const tabs: { Tab__DARKLUA_TYPE_O? } = {}
+	const tabs: { Tab__DARKLUA_TYPE_P? } = {}
 
-const main = Instance.new"Frame":: UIMainFrame__DARKLUA_TYPE_eq
+const main = Instance.new"Frame":: UIMainFrame__DARKLUA_TYPE_es
 	main.Active = true
 	main.BackgroundColor3 = Utils.BackgroundColor
 	main.BorderSizePixel = 0
@@ -55122,10 +55366,10 @@ Appearance.Setup(screen, main, tabs_frame, window, initial_size, wallpaper, scal
 
 State.Notify = CreateNotification(screen)
 	if Utils.Hive then
-		footer = __DARKLUA_BUNDLE_MODULES.b8().Create(screen, main, tabs_frame, tab_buttons)
+		footer = __DARKLUA_BUNDLE_MODULES.b9().Create(screen, main, tabs_frame, tab_buttons)
 		SetTitle(nil, nil)
 	end
-	local search: Search__DARKLUA_TYPE_U?
+	local search: Search__DARKLUA_TYPE_V?
 
 const console = CreateConsole(screen, main)
 	const console_btn = CreateBarButton(title_bar, "Console", UDim2.new(1, if Utils.Hive then -288 else -90, 0.1, 0))
@@ -55180,9 +55424,9 @@ screen.Destroying:Connect(function()
 		State.Active = false
 		GiftBoxes(false)
 		Listeners.DisconnectAll()
-__DARKLUA_BUNDLE_MODULES.aV()
+__DARKLUA_BUNDLE_MODULES.aX()
 .Stop()
-__DARKLUA_BUNDLE_MODULES.aY()
+__DARKLUA_BUNDLE_MODULES.a_()
 .Stop()
 		Tasks.CancelAll()
 do __DARKLUA_BUNDLE_MODULES.aA()
@@ -55209,7 +55453,7 @@ if _G.rexEdition == screen then
 		end
 	end)
 
-const Load: index<UI__DARKLUA_TYPE_er, "Load"> = function(self, schema)
+const Load: index<UI__DARKLUA_TYPE_et, "Load"> = function(self, schema)
 		search = CreateSearch(self)
 		const search_btn = CreateBarButton(title_bar, "Search", UDim2.new(1, if Utils.Hive then -218 else -155, 0.1, 0))
 		if Utils.Hive then
@@ -55245,7 +55489,7 @@ SetTitle = SetTitle,
 		Load = Load,
 	}
 end
-end __DARKLUA_BUNDLE_MODULES.b9=function()local v=__DARKLUA_BUNDLE_MODULES.cache.b9 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b9=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ca=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ca if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ca=v end return v.c end end do local function __modImpl()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 
@@ -55258,7 +55502,7 @@ const Button = __DARKLUA_BUNDLE_MODULES.d()
 const Move = __DARKLUA_BUNDLE_MODULES.aD().Move
 
 const function claimhive(i: number): boolean
-	const hive = workspace.Honeycombs:FindFirstChild(`Hive{i}`) :: Hive__DARKLUA_TYPE_es
+	const hive = workspace.Honeycombs:FindFirstChild(`Hive{i}`) :: Hive__DARKLUA_TYPE_eu
 
 if hive and not hive.Owner.Value then
 		for _ = 1, 4 do
@@ -55329,7 +55573,7 @@ WaitWhile(function()
 		return Player.SpawnPos.Value.Position.Y < 0
 	end, 4)
 end
-end __DARKLUA_BUNDLE_MODULES.ca=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ca if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ca=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cb=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cb if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cb=v end return v.c end end do local function __modImpl()
 
 local RANGE = 45
 local WINDOW = 4
@@ -55338,8 +55582,8 @@ local BUDGET = 20
 
 local OWN = { "King Beetle", "Tunnel Bear", "Coconut Crab", "Stump Snail", "Mondo Chick", "Commando", "Snowbear", "Stick", "Ant", "Cave Monster" }
 
-local drops: { Drop__DARKLUA_TYPE_et } = {}
-local gone: { Dead__DARKLUA_TYPE_eu } = {}
+local drops: { Drop__DARKLUA_TYPE_ev } = {}
+local gone: { Dead__DARKLUA_TYPE_ew } = {}
 
 local function ordinary(kind: string): boolean
 	for _, name in OWN do
@@ -55356,7 +55600,7 @@ local function removed(name: string, pos: Vector3, now: number)
 end
 
 local function killed(kind: string, alive: { { name: string, pos: Vector3, dead: boolean } }, me: Vector3,
-	find: (Vector3) -> string?, now: number): Drop__DARKLUA_TYPE_et?
+	find: (Vector3) -> string?, now: number): Drop__DARKLUA_TYPE_ev?
 	if not ordinary(kind) then return nil end
 	local score ,best= math.huge
 	local function consider(name: string, pos: Vector3, dead: boolean)
@@ -55369,12 +55613,12 @@ local function killed(kind: string, alive: { { name: string, pos: Vector3, dead:
 		if now - mob.at <= 3 then consider(mob.name, mob.pos, true) end
 	end
 	local pos = best or me
-	local drop: Drop__DARKLUA_TYPE_et = { kind = kind, pos = pos, zone = find(pos), at = now }
+	local drop: Drop__DARKLUA_TYPE_ev = { kind = kind, pos = pos, zone = find(pos), at = now }
 	table.insert(drops, drop)
 	return drop
 end
 
-local function belongs(drop: Drop__DARKLUA_TYPE_et, pos: Vector3, at: number): boolean
+local function belongs(drop: Drop__DARKLUA_TYPE_ev, pos: Vector3, at: number): boolean
 	if at < drop.at - 1 or at > drop.at + WINDOW or math.abs(pos.Y - drop.pos.Y) > 15 then return false end
 	local dx, dz = pos.X - drop.pos.X, pos.Z - drop.pos.Z
 	return dx * dx + dz * dz <= RANGE * RANGE
@@ -55387,7 +55631,7 @@ local function dropped(pos: Vector3, now: number): boolean
 	return false
 end
 
-local function left(drop: Drop__DARKLUA_TYPE_et, tokens: { [number]: Token__DARKLUA_TYPE_ev }, me: Vector3, speed: number, now: number): number
+local function left(drop: Drop__DARKLUA_TYPE_ev, tokens: { [number]: Token__DARKLUA_TYPE_ex }, me: Vector3, speed: number, now: number): number
 	local count = 0
 	for id, token in tokens do
 		if not token.Loot or not token.At then continue end
@@ -55399,7 +55643,7 @@ local function left(drop: Drop__DARKLUA_TYPE_et, tokens: { [number]: Token__DARK
 	return count
 end
 
-local function nearest(tokens: { [number]: Token__DARKLUA_TYPE_ev }, me: Vector3, speed: number, now: number): Drop__DARKLUA_TYPE_et?
+local function nearest(tokens: { [number]: Token__DARKLUA_TYPE_ex }, me: Vector3, speed: number, now: number): Drop__DARKLUA_TYPE_ev?
 	local distance ,best= math.huge
 	for i = #drops, 1, -1 do
 		local drop = drops[i]
@@ -55419,7 +55663,7 @@ return {
 	Range = RANGE, Duration = DURATION, Dropped = dropped, Drops = drops, Removed = removed, Killed = killed, Left = left, Next = nearest,
 	Clear = function() table.clear(drops) table.clear(gone) end,
 }
-end __DARKLUA_BUNDLE_MODULES.cb=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cb if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cb=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cc=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cc if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cc=v end return v.c end end do local function __modImpl()
 
 local handlers: {[string]: (any) -> ()} = {}
 
@@ -55431,7 +55675,7 @@ return {
 if fn then pcall(fn, value) end
 	end,
 }
-end __DARKLUA_BUNDLE_MODULES.cc=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cc if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cc=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.cd=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cd if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cd=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
@@ -55447,24 +55691,24 @@ const Player = __DARKLUA_BUNDLE_MODULES.a()
 const Listeners = __DARKLUA_BUNDLE_MODULES.e()
 const FindField = __DARKLUA_BUNDLE_MODULES.i().Find
 
-const MobLoot = __DARKLUA_BUNDLE_MODULES.cb()
+const MobLoot = __DARKLUA_BUNDLE_MODULES.cc()
 const Mobs = Items.Mob
-const tracked_bosses: { [Instance]: BossKey__DARKLUA_TYPE_ew? } = {}
+const tracked_bosses: { [Instance]: BossKey__DARKLUA_TYPE_ey? } = {}
 
-const boss_keys: { read [string]: BossKey__DARKLUA_TYPE_ew? } = {
+const boss_keys: { read [string]: BossKey__DARKLUA_TYPE_ey? } = {
 	["Coconut Crab (Lvl 12)"] = "CocoCrab",
 	["King Beetle (Lvl 7)"] = "KingBeetle",
 	["Stump Snail (Lvl 6)"] = "StumpSnail",
 	["Tunnel Bear (Lvl 9)"] = "TunnelBear",
 }
-const partial_buckets: { read [string]: MonsterBucket__DARKLUA_TYPE_ai? } = {
+const partial_buckets: { read [string]: MonsterBucket__DARKLUA_TYPE_aj? } = {
 	Stick = Items.StickBug,
 	Snowbear = Items.Snowbear,
 	["Windy Bee"] = Items.WindyMob,
 	["Commando Chick"] = Items.Commando,
 }
 
-const function find_bucket(name: string): MonsterBucket__DARKLUA_TYPE_ai?
+const function find_bucket(name: string): MonsterBucket__DARKLUA_TYPE_aj?
 	for search, bucket in partial_buckets do
 		if string.find(name, search, 1, true) then
 			return bucket
@@ -55474,7 +55718,7 @@ const function find_bucket(name: string): MonsterBucket__DARKLUA_TYPE_ai?
 return nil
 end
 
-const function set_boss(key: BossKey__DARKLUA_TYPE_ew, model: Model?)
+const function set_boss(key: BossKey__DARKLUA_TYPE_ey, model: Model?)
 	Items[key] = model
 
 if key == "StumpSnail" then
@@ -55525,7 +55769,7 @@ const bucket = find_bucket(name)
 	if bucket then
 		bucket[instance] = true
 		if bucket == Items.WindyMob then
-__DARKLUA_BUNDLE_MODULES.cc().Emit("windy", string.match(name, "%d+") or "?")
+__DARKLUA_BUNDLE_MODULES.cd().Emit("windy", string.match(name, "%d+") or "?")
 			EnabledTasks.avoidwindy = true
 			if StateConfig.windy then Manager.CancelTask1"fieldboss"end
 		end
@@ -55640,7 +55884,7 @@ for _, instance in monsters:GetChildren() do
 end
 
 return true
-end __DARKLUA_BUNDLE_MODULES.cd=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cd if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cd=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ce=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ce if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ce=v end return v.c end end do local function __modImpl()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Listeners = __DARKLUA_BUNDLE_MODULES.e()
@@ -55720,7 +55964,7 @@ const particles = workspace.Particles
 Listeners.Add("particles1", particles.ChildAdded:Connect(added))
 Listeners.Add("particles2", particles.ChildRemoved:Connect(removed))
 return true
-end __DARKLUA_BUNDLE_MODULES.ce=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ce if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ce=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cf=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cf if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cf=v end return v.c end end do local function __modImpl()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Events = __DARKLUA_BUNDLE_MODULES.d()
 .Events
@@ -55758,10 +56002,10 @@ if func then
 	Hooks[func] = true
 end
 return true
-end __DARKLUA_BUNDLE_MODULES.cf=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cf if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cf=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.cg=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cg if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cg=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const Session = __DARKLUA_BUNDLE_MODULES.bJ().Data
-const Announce = __DARKLUA_BUNDLE_MODULES.cc().Emit
+const Session = __DARKLUA_BUNDLE_MODULES.bL().Data
+const Announce = __DARKLUA_BUNDLE_MODULES.cd().Emit
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 
 const StateHooks = __DARKLUA_BUNDLE_MODULES.v()
@@ -55771,7 +56015,7 @@ const KillTimes = StateHooks.Items.KillTime
 const Events = __DARKLUA_BUNDLE_MODULES.d()
 .Events
 const State = __DARKLUA_BUNDLE_MODULES.f()
-const MobLoot = __DARKLUA_BUNDLE_MODULES.cb()
+const MobLoot = __DARKLUA_BUNDLE_MODULES.cc()
 const FindField = __DARKLUA_BUNDLE_MODULES.i().Find
 const BOSSES = {
 	"King Beetle",
@@ -55786,7 +56030,7 @@ const BOSSES = {
 }
 
 const func = getconnections(Events.ServerMonsterEvent.OnClientEvent)[1].Function
-local original: (MonsterEventData__DARKLUA_TYPE_ah,...unknown) -> ...unknown
+local original: (MonsterEventData__DARKLUA_TYPE_ai,...unknown) -> ...unknown
 
 const function remember_drops(kind: string)
 	const items = StateHooks.Items
@@ -55806,7 +56050,7 @@ if body and body:IsA"BasePart"then
 	MobLoot.Killed(kind, alive, State.Root.Position, FindField, os.clock())
 end
 
-const function on_event(data: MonsterEventData__DARKLUA_TYPE_ah, ...: unknown): ...unknown
+const function on_event(data: MonsterEventData__DARKLUA_TYPE_ai, ...: unknown): ...unknown
 	const action = data.Action
 
 if action == "Kill" then
@@ -55848,7 +56092,7 @@ if func then
 end
 
 return true
-end __DARKLUA_BUNDLE_MODULES.cg=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cg if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cg=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ch=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ch if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ch=v end return v.c end end do local function __modImpl()
 const Context = __DARKLUA_BUNDLE_MODULES.f()
 .Context
 const Hooks = __DARKLUA_BUNDLE_MODULES.v().List
@@ -55867,7 +56111,7 @@ if func then
 	Hooks[func] = true
 end
 return true
-end __DARKLUA_BUNDLE_MODULES.ch=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ch if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ch=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ci=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ci if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ci=v end return v.c end end do local function __modImpl()
 
 local RARITIES = {Common = 1, Rare = 2, Epic = 3, Legendary = 4, Mythic = 5}
 local NAMES = {"Common", "Rare", "Epic", "Legendary", "Mythic"}
@@ -55891,7 +56135,7 @@ if minutes then return tonumber(minutes) * 60 + tonumber(seconds) end
 	return tonumber(plain:match"^%s*(%d+)%s*s%s*$"or (count > 0 and plain:match"^%s*(%d+)%s*$"or nil))
 end
 
-local function wantedByQuest(puff: Puff__DARKLUA_TYPE_ex, quests: {any}): boolean
+local function wantedByQuest(puff: Puff__DARKLUA_TYPE_ez, quests: {any}): boolean
 	for _, q in quests do
 		if q.Field and q.Field ~= puff.zone then continue end
 		if q.Rarity and puff.rarity < (RARITIES[q.Rarity] or 1) then continue end
@@ -55901,7 +56145,7 @@ local function wantedByQuest(puff: Puff__DARKLUA_TYPE_ex, quests: {any}): boolea
 	return false
 end
 
-local function allowed(puff: Puff__DARKLUA_TYPE_ex, cfg: any, farming: boolean): boolean
+local function allowed(puff: Puff__DARKLUA_TYPE_ez, cfg: any, farming: boolean): boolean
 	if cfg.puffs_fields_bl[puff.zone] then return false end
 	if puff.left and puff.left < cfg.puffs_min_time then return false end
 	if puff.level and puff.level > cfg.puffs_max_lvl then return false end
@@ -55910,8 +56154,8 @@ local function allowed(puff: Puff__DARKLUA_TYPE_ex, cfg: any, farming: boolean):
 		and (not puff.level or puff.level >= cfg.puffs_min_lvl)
 end
 
-local function choose(list: {Puff__DARKLUA_TYPE_ex}, cfg: any, farming: boolean, from: Vector3, here: string?): Puff__DARKLUA_TYPE_ex?
-	local best: Puff__DARKLUA_TYPE_ex?, score
+local function choose(list: {Puff__DARKLUA_TYPE_ez}, cfg: any, farming: boolean, from: Vector3, here: string?): Puff__DARKLUA_TYPE_ez?
+	local best: Puff__DARKLUA_TYPE_ez?, score
 for _, puff in list do
 		if not allowed(puff, cfg, farming) then continue end
 		local level = puff.level or 0
@@ -55945,7 +56189,7 @@ return {
 	Rarity = rarity, Names = NAMES, Level = parseLevel, Time = parseTime,
 	Quest = wantedByQuest, Choose = choose, Flight = flight,
 }
-end __DARKLUA_BUNDLE_MODULES.ci=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ci if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ci=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.cj=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cj if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cj=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
@@ -55976,10 +56220,10 @@ const ComboCoconuts = Items.ComboCoconut
 const Coconuts = Items.Coconut
 
 const Lobs = __DARKLUA_BUNDLE_MODULES.w()
-const Session = __DARKLUA_BUNDLE_MODULES.bJ().Data
+const Session = __DARKLUA_BUNDLE_MODULES.bL().Data
 const lob_module = game:GetService"ReplicatedStorage":FindFirstChild"LobPath"
 const LobPath: any = if lob_module then require(lob_module) else nil
-const SporeFlight = __DARKLUA_BUNDLE_MODULES.ci().Flight
+const SporeFlight = __DARKLUA_BUNDLE_MODULES.cj().Flight
 
 const Precise = Items.Precise
 const PreciseGroup = Items.PreciseGroup
@@ -56040,7 +56284,7 @@ end
 
 const function on_event(name: string, t: unknown): ...unknown
 	if name == "FallingStar" or name == "BeesmasLightsFallingStar" then
-		const data = t :: ShowerEventData__DARKLUA_TYPE_am
+		const data = t :: ShowerEventData__DARKLUA_TYPE_an
 		if data.Target == Player and StateConfig.showers then
 			const now = clock()
 			Showers[data.Pos] = {
@@ -56056,10 +56300,10 @@ if is_hidden"Showers"then
 			return
 		end
 	elseif name == "PluckedPetal" then
-		const data = t :: PetalEventData__DARKLUA_TYPE_ao
+		const data = t :: PetalEventData__DARKLUA_TYPE_ap
 
 if (StateConfig.petals or StateConfig.blooms or StateConfig.quest_petals) and FieldNames[data.ZoneName] then
-			local bucket = Fields[data.ZoneName] :: FieldBucket__DARKLUA_TYPE_aR
+			local bucket = Fields[data.ZoneName] :: FieldBucket__DARKLUA_TYPE_aS
 bucket.Petal[data.GoalPos] = {
 				End = clock() + data.Duration,
 				Color = data.Color,
@@ -56073,7 +56317,7 @@ if is_hidden"Petals"then
 			return
 		end
 	elseif name == "Bubble" then
-		const data = t :: BubbleEventData__DARKLUA_TYPE_ap
+		const data = t :: BubbleEventData__DARKLUA_TYPE_aq
 const action = data.Action
 
 if action == "Pop" then
@@ -56095,7 +56339,7 @@ if is_hidden"Bubbles"then
 			return
 		end
 	elseif name == "CogSawProjectile" then
-		const data = t :: CogSawEventData__DARKLUA_TYPE_ar
+		const data = t :: CogSawEventData__DARKLUA_TYPE_as
 
 const cog_saw = {
 			Start = data.Pos1,
@@ -56110,7 +56354,7 @@ if State.Status == "farm" and t1 and t1.Name == "rbc" then
 			Context.Cancelled2 = true
 		end
 	elseif name == "FallingCoconut" then
-		const data = t :: CoconutEventData__DARKLUA_TYPE_at
+		const data = t :: CoconutEventData__DARKLUA_TYPE_au
 const radius = data.Radius
 
 if data.Target == Player or data.Combo then
@@ -56153,13 +56397,13 @@ if radius ~= 20 and is_hidden(data.Combo and "Combo Coconuts" or "Coconuts") the
 			return
 		end
 	elseif name == "PrecisionPopUp" then
-		const data = t :: TargetEventData__DARKLUA_TYPE_aw
+		const data = t :: TargetEventData__DARKLUA_TYPE_ax
 
 if data.Player ~= Player or is_hidden"Precise Targets"then
 			return
 		end
 	elseif name == "LocalTargetPracticeBeam" then
-		const data = t :: TargetEventData__DARKLUA_TYPE_aw
+		const data = t :: TargetEventData__DARKLUA_TYPE_ax
 const action = data.Action
 
 if action == "Make" then
@@ -56209,7 +56453,7 @@ if is_hidden"Precise Targets"then
 			return
 		end
 	elseif name == "LocalFlames" then
-		const data = t :: FlameEventData__DARKLUA_TYPE_ay
+		const data = t :: FlameEventData__DARKLUA_TYPE_az
 
 if data.PID == Player.UserId and (StateConfig.flames or StateConfig.scorching or StateConfig.face_fires) then
 			const id = data.P
@@ -56303,9 +56547,9 @@ if func then
 	Hooks[func] = true
 end
 return true
-end __DARKLUA_BUNDLE_MODULES.cj=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cj if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cj=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.ck=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ck if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ck=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const Session = __DARKLUA_BUNDLE_MODULES.bJ().Data
+const Session = __DARKLUA_BUNDLE_MODULES.bL().Data
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 
 const FindField = __DARKLUA_BUNDLE_MODULES.i().Find
@@ -56320,16 +56564,16 @@ const TokensIdMap = Items.TokensIdMap
 const clock = os.clock
 const strmatch = string.match
 
-const Priority = __DARKLUA_BUNDLE_MODULES.a1()
+const Priority = __DARKLUA_BUNDLE_MODULES.a3()
 const LevelOf = Priority.Of
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
-const MobLoot = __DARKLUA_BUNDLE_MODULES.cb()
+const MobLoot = __DARKLUA_BUNDLE_MODULES.cc()
 const PRECISE_ICON = 8173559749
 
 const INTERRUPTIBLE: { read [string]: boolean? } = { setfield = true, manual_planters = true, mobs = true, claim_quests = true }
 
-const skipped: TokenBucket__DARKLUA_TYPE_aP= {}
+const skipped: TokenBucket__DARKLUA_TYPE_aQ= {}
 
 const icon_id_cache: {
 	[string]: number | false,
@@ -56353,7 +56597,7 @@ local original: (...unknown) -> ...unknown
 
 const function on_event(name: string, t: unknown): ...unknown
 	if name == "Spawn" then
-		const data = t :: TokenSpawnData__DARKLUA_TYPE_aL		const dur, pos, id, icon = data.Dur, data.Pos, data.ID, data.Icon
+		const data = t :: TokenSpawnData__DARKLUA_TYPE_aM		const dur, pos, id, icon = data.Dur, data.Pos, data.ID, data.Icon
 		const rainbow = data.Rainbow
 
 if not dur or not pos or not id or not icon then
@@ -56364,8 +56608,8 @@ const field = FindField(pos) or "None"
 		const field_bucket = Fields[field]
 
 if field_bucket then
-			local bucket1: TokenBucket__DARKLUA_TYPE_aP
-local bucket2: TokenBucket__DARKLUA_TYPE_aP?
+			local bucket1: TokenBucket__DARKLUA_TYPE_aQ
+local bucket2: TokenBucket__DARKLUA_TYPE_aQ?
 
 local asset_id = icon_id_cache[icon]
 			if asset_id == nil then
@@ -56441,7 +56685,7 @@ if not StateConfig.hide_tokens or StateConfig.hide_honey_tokens and icon ~= "rbx
 			return original(name, data)
 		end
 	elseif name == "Collect" then
-		const data = t :: TokenCollectData__DARKLUA_TYPE_aM
+		const data = t :: TokenCollectData__DARKLUA_TYPE_aN
 const id = data.ID
 		const token = TokensIdMap[id]
 
@@ -56473,7 +56717,7 @@ if func then
 	Hooks[func] = true
 end
 return true
-end __DARKLUA_BUNDLE_MODULES.ck=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ck if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ck=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cl=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cl if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cl=v end return v.c end end do local function __modImpl()
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Listeners = __DARKLUA_BUNDLE_MODULES.e()
 const Tasks = __DARKLUA_BUNDLE_MODULES.C()
@@ -56604,13 +56848,13 @@ if remaining <= 0 then
 wait(clamp(nextwake, 0.05, 1))
 	end
 end)
-__DARKLUA_BUNDLE_MODULES.cd()
 __DARKLUA_BUNDLE_MODULES.ce()
 __DARKLUA_BUNDLE_MODULES.cf()
 __DARKLUA_BUNDLE_MODULES.cg()
 __DARKLUA_BUNDLE_MODULES.ch()
-__DARKLUA_BUNDLE_MODULES.cj()
+__DARKLUA_BUNDLE_MODULES.ci()
 __DARKLUA_BUNDLE_MODULES.ck()
+__DARKLUA_BUNDLE_MODULES.cl()
 
 const CloudsToggle = __DARKLUA_BUNDLE_MODULES.I()
 CloudsToggle()
@@ -56627,7 +56871,7 @@ DupedToggle()
 const Websocket = __DARKLUA_BUNDLE_MODULES.Z()
 Websocket()
 return true
-end __DARKLUA_BUNDLE_MODULES.cl=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cl if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cl=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cm=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cm if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cm=v end return v.c end end do local function __modImpl()
 const Player = __DARKLUA_BUNDLE_MODULES.a()
 .LocalPlayer
 const Tasks = __DARKLUA_BUNDLE_MODULES.C()
@@ -56635,7 +56879,7 @@ const Tasks = __DARKLUA_BUNDLE_MODULES.C()
 const Config = __DARKLUA_BUNDLE_MODULES.h()const GetUpdateEvent = Config.GetUpdateEvent
 const OnChange = Config.OnChange
 
-const format = __DARKLUA_BUNDLE_MODULES.b5()
+const format = __DARKLUA_BUNDLE_MODULES.b6()
 const FormatNum = format.FormatNum
 const FormatTime = format.FormatTime
 
@@ -56662,13 +56906,13 @@ local tail = 0
 local last_hour_honey = 0
 local last_honey = honey.Value
 
-const Session = __DARKLUA_BUNDLE_MODULES.bJ()
+const Session = __DARKLUA_BUNDLE_MODULES.bL()
 const data = Session.Data
 const Listeners = __DARKLUA_BUNDLE_MODULES.e()
 const RunService = __DARKLUA_BUNDLE_MODULES.a()
 .RunService
-const Dashboard = __DARKLUA_BUNDLE_MODULES.b6()
-const Timeline = __DARKLUA_BUNDLE_MODULES.bK()const State = __DARKLUA_BUNDLE_MODULES.f()
+const Dashboard = __DARKLUA_BUNDLE_MODULES.b7()
+const Timeline = __DARKLUA_BUNDLE_MODULES.bM()const State = __DARKLUA_BUNDLE_MODULES.f()
 local frames = 0
 local lastFrameTime = os.clock()
 Listeners.Add("dashboard_fps", RunService.RenderStepped:Connect(function()
@@ -56750,7 +56994,7 @@ head = 1
 end)
 
 return true
-end __DARKLUA_BUNDLE_MODULES.cm=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cm if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cm=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.cn=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cn if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cn=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Tasks = __DARKLUA_BUNDLE_MODULES.C()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
@@ -56796,23 +57040,23 @@ Config.OnChange("autofarm", autofarm)
 autofarm(StateConfig.autofarm)
 
 return true
-end __DARKLUA_BUNDLE_MODULES.cn=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cn if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cn=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.co=function()local v=__DARKLUA_BUNDLE_MODULES.cache.co if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.co=v end return v.c end end do local function __modImpl()
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const Remotes = __DARKLUA_BUNDLE_MODULES.d()
 const Tasks = __DARKLUA_BUNDLE_MODULES.C()
 const Config = __DARKLUA_BUNDLE_MODULES.h()
-const Spawns = __DARKLUA_BUNDLE_MODULES.bx()
-const FormatTime = __DARKLUA_BUNDLE_MODULES.b5()
+const Spawns = __DARKLUA_BUNDLE_MODULES.bz()
+const FormatTime = __DARKLUA_BUNDLE_MODULES.b6()
 .FormatTime
 const FindField = __DARKLUA_BUNDLE_MODULES.i().Find
 const kills = __DARKLUA_BUNDLE_MODULES.v().Items.KillTime
 const storage = Services.ReplicatedStorage
-const cards = __DARKLUA_BUNDLE_MODULES.bX()
+const cards = __DARKLUA_BUNDLE_MODULES.bZ()
 .Slots
 const State = __DARKLUA_BUNDLE_MODULES.f()
 local notified: { [number]: boolean } = {}
 local cooling: { [string]: boolean } = {}
-local summaries: {string} = __DARKLUA_BUNDLE_MODULES.bJ().Planters
+local summaries: {string} = __DARKLUA_BUNDLE_MODULES.bL().Planters
 Config.OnChange("planters_rewards_print_timers", function()
 	local console = assert(State.Console)
 	console.Log"Planter timers"	for i = 1, 3 do
@@ -56851,7 +57095,7 @@ local function updateSpawns(now: number)
 						if Config.State.boss_notify and State.Notify then
 							State.Notify("Boss ready", entry[2], {Type = "success", Duration = 7})
 						end
-__DARKLUA_BUNDLE_MODULES.cc().Emit("ready", entry[2])
+__DARKLUA_BUNDLE_MODULES.cd().Emit("ready", entry[2])
 					end
 					cooling[key] = last > 0 and left > 0
 				end
@@ -56862,9 +57106,9 @@ __DARKLUA_BUNDLE_MODULES.cc().Emit("ready", entry[2])
 	if refresh then refreshAt = now + 30 end
 end
 
-local samples: { [number]: Sample__DARKLUA_TYPE_ez } = {}
+local samples: { [number]: Sample__DARKLUA_TYPE_eB } = {}
 
-local function estimate(pot: Pot__DARKLUA_TYPE_ey, field: string?, now: number): string
+local function estimate(pot: Pot__DARKLUA_TYPE_eA, field: string?, now: number): string
 	local progress = math.clamp(pot.GrowthPercent, 0, 1)
 	if progress >= 1 then return "100%  ·  Ready" end
 	local sample = samples[pot.ActorID]
@@ -56901,7 +57145,7 @@ end
 
 local function updatePots(now: number)
 	local all = debug.getupvalue(Remotes.LocalPlanters, 1)
-	local mine: { Pot__DARKLUA_TYPE_ey } = {}
+	local mine: { Pot__DARKLUA_TYPE_eA } = {}
 	local active = {}
 	for _, pot in all do
 		if pot.IsMine and pot.Active ~= false and (not pot.Owner or pot.Owner == Services.LocalPlayer) then
@@ -56961,7 +57205,7 @@ Tasks.Add("display_timers", function()
 end)
 
 return true
-end __DARKLUA_BUNDLE_MODULES.co=function()local v=__DARKLUA_BUNDLE_MODULES.cache.co if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.co=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cp=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cp if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cp=v end return v.c end end do local function __modImpl()
 
 local function snapshot(counts: {[any]: number?}): {[any]: number}
 	local copy = {}
@@ -57056,7 +57300,7 @@ local function embed(title: string, color: number, description: string?, fields:
 end
 
 return {Snapshot = snapshot, Gains = gains, Beequips = beequips, Finished = finished, QuestTotal = questTotal, Multipart = multipart, Cut = cut, Embed = embed}
-end __DARKLUA_BUNDLE_MODULES.cp=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cp if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cp=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cq=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cq if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cq=v end return v.c end end do local function __modImpl()
 
 local crcTable = table.create(256, 0)
 for n = 0, 255 do
@@ -57116,9 +57360,9 @@ local palette = {}
 end
 
 return encode
-end __DARKLUA_BUNDLE_MODULES.cq=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cq if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cq=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cr=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cr if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cr=v end return v.c end end do local function __modImpl()
 
-local encode = __DARKLUA_BUNDLE_MODULES.cq()
+local encode = __DARKLUA_BUNDLE_MODULES.cr()
 
 local WIDTH, HEIGHT, PAD = 800, 380, 32
 local COLORS = { 0x17181C, 0x212329, 0x33363F, 0x8C919E, 0xF2F3F5, 0xFFC83D, 0x57D98A, 0xA87B12 }
@@ -57184,7 +57428,7 @@ local function commas(value: number): string
 	return table.concat(parts, ",")
 end
 
-local function draw(info: Info__DARKLUA_TYPE_eA): string
+local function draw(info: Info__DARKLUA_TYPE_eC): string
 	local pixels = buffer.create(WIDTH * HEIGHT)
 	local function box(x: number, y: number, w: number, h: number, color: number)
 		for row = y, y + h - 1 do buffer.fill(pixels, row * WIDTH + x, color, w) end
@@ -57243,7 +57487,7 @@ if h > 0 then box(math.floor(PAD + i * step), bottom - h, math.floor(step) - 2, 
 end
 
 return { Draw = draw, Commas = commas }
-end __DARKLUA_BUNDLE_MODULES.cr=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cr if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cr=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cs=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cs if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cs=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local State = __DARKLUA_BUNDLE_MODULES.f()
@@ -57251,12 +57495,12 @@ local Tasks = __DARKLUA_BUNDLE_MODULES.C()
 local Listeners = __DARKLUA_BUNDLE_MODULES.e()
 local Services = __DARKLUA_BUNDLE_MODULES.a()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
-local Session = __DARKLUA_BUNDLE_MODULES.bJ()
-local Report = __DARKLUA_BUNDLE_MODULES.cp()
-local Events = __DARKLUA_BUNDLE_MODULES.cc()
-local Format = __DARKLUA_BUNDLE_MODULES.b5()
-local Version = __DARKLUA_BUNDLE_MODULES.bL()
-local Card = __DARKLUA_BUNDLE_MODULES.cr()
+local Session = __DARKLUA_BUNDLE_MODULES.bL()
+local Report = __DARKLUA_BUNDLE_MODULES.cq()
+local Events = __DARKLUA_BUNDLE_MODULES.cd()
+local Format = __DARKLUA_BUNDLE_MODULES.b6()
+local Version = __DARKLUA_BUNDLE_MODULES.bN()
+local Card = __DARKLUA_BUNDLE_MODULES.cs()
 local storage = Services.ReplicatedStorage
 local post = request or http_request
 
@@ -57554,7 +57798,7 @@ schedule()
 watch()
 watchDisconnect()
 return true
-end __DARKLUA_BUNDLE_MODULES.cs=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cs if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cs=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.ct=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ct if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ct=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Player = __DARKLUA_BUNDLE_MODULES.a()
 .LocalPlayer
@@ -57748,11 +57992,11 @@ hide_textures(StateConfig.hide_textures)
 Config.OnChange("hide_decorations", hide_decorations)
 hide_decorations(StateConfig.hide_decorations)
 return nil
-end __DARKLUA_BUNDLE_MODULES.ct=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ct if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ct=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cu=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cu if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cu=v end return v.c end end do local function __modImpl()
 const UpdateConfigLabels = __DARKLUA_BUNDLE_MODULES.af()
 UpdateConfigLabels()
 return true
-end __DARKLUA_BUNDLE_MODULES.cu=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cu if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cu=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cv=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cv if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cv=v end return v.c end end do local function __modImpl()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
@@ -57797,7 +58041,7 @@ end
 Config.OnChange("auto_rejoin",refresh)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cv=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cv if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cv=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.cw=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cw if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cw=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 
@@ -57820,7 +58064,7 @@ const RunService = Services.RunService
 const TASK_ERROR_INTERVAL = 1
 const last_task_error: { [string]: number? } = {}
 
-const function should_skip(skip_conditions: { TaskSkipCondition__DARKLUA_TYPE_bX? }): boolean
+const function should_skip(skip_conditions: { TaskSkipCondition__DARKLUA_TYPE_bY? }): boolean
 	for _, v in skip_conditions do
 		if Context[v] then
 			return true
@@ -57894,7 +58138,7 @@ if
 	return true
 end
 
-const function Farm(task_context: Context__DARKLUA_TYPE_bZ?): boolean
+const function Farm(task_context: Context__DARKLUA_TYPE_b_?): boolean
 	table.clear(Context)
 
 if task_context then
@@ -57949,11 +58193,11 @@ return {
 	Farm = Farm,
 	Start = Start,
 }
-end __DARKLUA_BUNDLE_MODULES.cw=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cw if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cw=v end return v.c end end do local function __modImpl()local Config = __DARKLUA_BUNDLE_MODULES.h()
+end __DARKLUA_BUNDLE_MODULES.cx=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cx if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cx=v end return v.c end end do local function __modImpl()local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Tasks = __DARKLUA_BUNDLE_MODULES.C()
-local Farm = __DARKLUA_BUNDLE_MODULES.cw()
+local Farm = __DARKLUA_BUNDLE_MODULES.cx()
 local player = __DARKLUA_BUNDLE_MODULES.a()
 .LocalPlayer
 
@@ -57999,7 +58243,7 @@ for _, key in {"autofarm","reset_when_stuck","stuck_timeout_minutes"} do
 end
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cx=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cx if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cx=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cy=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cy if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cy=v end return v.c end end do local function __modImpl()
 
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
@@ -58063,10 +58307,10 @@ end
 Config.OnChange("hive_combo_rewards", refresh)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cy=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cy if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cy=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cz=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cz if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cz=v end return v.c end end do local function __modImpl()
 
 local Services = __DARKLUA_BUNDLE_MODULES.a()
-local Runes = __DARKLUA_BUNDLE_MODULES.bY()
+local Runes = __DARKLUA_BUNDLE_MODULES.b_()
 
 local module = Services.ReplicatedStorage:FindFirstChild"LocalRunes"
 
@@ -58098,7 +58342,7 @@ end
 return {
 	Available = module ~= nil,
 	Folders = FOLDERS,
-	List = function(): { Rune__DARKLUA_TYPE_em}
+	List = function(): { Rune__DARKLUA_TYPE_eo}
 		local source = find()
 		return if source then Runes.Read(source, workspace:GetServerTimeNow()) else {}
 	end,
@@ -58109,18 +58353,18 @@ local name = FOLDERS[field]
 		return if happenings and name then happenings:FindFirstChild(name) else nil
 	end,
 }
-end __DARKLUA_BUNDLE_MODULES.cz=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cz if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cz=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cA=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cA if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cA=v end return v.c end end do local function __modImpl()
 local Tasks = __DARKLUA_BUNDLE_MODULES.C()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Guide = __DARKLUA_BUNDLE_MODULES.aU()
-local Runes = __DARKLUA_BUNDLE_MODULES.bY()
-local Source = __DARKLUA_BUNDLE_MODULES.cz()
-local View = __DARKLUA_BUNDLE_MODULES.b_()
+local Runes = __DARKLUA_BUNDLE_MODULES.b_()
+local Source = __DARKLUA_BUNDLE_MODULES.cA()
+local View = __DARKLUA_BUNDLE_MODULES.b0()
 
 local available = Source.Available and Guide.Available
 
-local function describe(rune: Rune__DARKLUA_TYPE_em, combo: any)
+local function describe(rune: Rune__DARKLUA_TYPE_eo, combo: any)
 	local ready = rune.left <= 0
 	if rune.active then
 		return { rune = rune, matched = combo ~= nil, tone = "good", status = "The anomaly is running", hint = `Go to the {rune.field}.` }
@@ -58185,7 +58429,7 @@ Tasks.Add("runes", function()
 	end
 end)
 return true
-end __DARKLUA_BUNDLE_MODULES.cA=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cA if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cA=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cB=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cB if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cB=v end return v.c end end do local function __modImpl()
 
 local MAX_DEPTH, MAX_ITEMS = 4, 40
 
@@ -58232,15 +58476,15 @@ local function changes(old: { [string]: string }, new: { [string]: string }): { 
 end
 
 return { Text = text, Changes = changes }
-end __DARKLUA_BUNDLE_MODULES.cB=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cB if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cB=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cC=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cC if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cC=v end return v.c end end do local function __modImpl()
 
 local Tasks = __DARKLUA_BUNDLE_MODULES.C()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local Listeners = __DARKLUA_BUNDLE_MODULES.e()
 local Services = __DARKLUA_BUNDLE_MODULES.a()
 local State = __DARKLUA_BUNDLE_MODULES.f()
-local Source = __DARKLUA_BUNDLE_MODULES.cz()
-local Recorder = __DARKLUA_BUNDLE_MODULES.cB()
+local Source = __DARKLUA_BUNDLE_MODULES.cA()
+local Recorder = __DARKLUA_BUNDLE_MODULES.cC()
 
 local settings = Config.State
 local MAX_LINES = 6000
@@ -58342,7 +58586,7 @@ if enabled() then
 	end
 end)
 return true
-end __DARKLUA_BUNDLE_MODULES.cC=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cC if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cC=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cD=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cD if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cD=v end return v.c end end do local function __modImpl()
 
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Listeners = __DARKLUA_BUNDLE_MODULES.e()
@@ -58365,13 +58609,13 @@ return function(direction: Vector3)
 	State.Steer = { Direction = direction, Expires = os.clock() + HOLD }
 	State.Humanoid:Move(direction, false)
 end
-end __DARKLUA_BUNDLE_MODULES.cD=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cD if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cD=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.cE=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cE if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cE=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 local function flat(p: Vector3): Vector3
 	return Vector3.new(p.X, 0, p.Z)
 end
 
-local function clear(start: Vector3, delta: Vector3, zones: { Danger__DARKLUA_TYPE_eB }, escaping: boolean): boolean
+local function clear(start: Vector3, delta: Vector3, zones: { Danger__DARKLUA_TYPE_eD }, escaping: boolean): boolean
 	local length2 = delta:Dot(delta)
 	for _, zone in zones do
 		local rel = zone.center - start
@@ -58387,7 +58631,7 @@ if dot > 0.0001 then return false end
 	return true
 end
 
-local function margin(p: Vector3, zones: { Danger__DARKLUA_TYPE_eB }): number
+local function margin(p: Vector3, zones: { Danger__DARKLUA_TYPE_eD }): number
 	local nearest = math.huge
 	for _, zone in zones do
 		nearest = math.min(nearest, (zone.center - p).Magnitude - zone.radius)
@@ -58407,12 +58651,12 @@ end
 
 return function(
 	position: Vector3, speed: number, center: Vector3, size: Vector3,
-	crab: Vector3, velocity: Vector3, items: ItemsState__DARKLUA_TYPE_ac, now: number, dodgeOnly: boolean?
+	crab: Vector3, velocity: Vector3, items: ItemsState__DARKLUA_TYPE_ad, now: number, dodgeOnly: boolean?
 ): Vector3?
 	local start = flat(position)
 	local body = flat(crab)
 	local motion = flat(velocity)
-	local zones: { Danger__DARKLUA_TYPE_eB } = { { center = body, radius = 32 } }
+	local zones: { Danger__DARKLUA_TYPE_eD } = { { center = body, radius = 32 } }
 	if motion.Magnitude > 1 then
 		table.insert(zones, { center = body + motion.Unit * math.min(15, motion.Magnitude * 0.45), radius = 32 })
 	end
@@ -58474,7 +58718,7 @@ for id, data in field.BuffToken do
 	end
 	return best
 end
-end __DARKLUA_BUNDLE_MODULES.cE=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cE if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cE=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cF=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cF if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cF=v end return v.c end end do local function __modImpl()
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
@@ -58482,10 +58726,10 @@ const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Remotes = __DARKLUA_BUNDLE_MODULES.d()
 const Field = __DARKLUA_BUNDLE_MODULES.i()
 const Move = __DARKLUA_BUNDLE_MODULES.aD().Move
-const Steer = __DARKLUA_BUNDLE_MODULES.cD()
-const Materials = __DARKLUA_BUNDLE_MODULES.ba()
+const Steer = __DARKLUA_BUNDLE_MODULES.cE()
+const Materials = __DARKLUA_BUNDLE_MODULES.bc()
 .Run
-const choose = __DARKLUA_BUNDLE_MODULES.cE()
+const choose = __DARKLUA_BUNDLE_MODULES.cF()
 const settings = Config.State
 
 const ZONE = "Coconut Field"
@@ -58602,7 +58846,7 @@ end
 Config.OnChange("crab", refresh)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cF=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cF if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cF=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cG=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cG if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cG=v end return v.c end end do local function __modImpl()
 
 local function direction(pos, frame, size, threats, preferred, step)
 	local start = frame:PointToObjectSpace(pos)
@@ -58642,7 +58886,7 @@ local function threat(body, radius, height)
 end
 
 return {Direction=direction, Threat=threat}
-end __DARKLUA_BUNDLE_MODULES.cG=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cG if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cG=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cH=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cH if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cH=v end return v.c end end do local function __modImpl()
 local Config=__DARKLUA_BUNDLE_MODULES.h()
 local settings=Config.State
 local State=__DARKLUA_BUNDLE_MODULES.f()
@@ -58650,10 +58894,10 @@ local Manager=__DARKLUA_BUNDLE_MODULES.g()
 local Remotes=__DARKLUA_BUNDLE_MODULES.d()
 local Quests=__DARKLUA_BUNDLE_MODULES.x()
 local Move=__DARKLUA_BUNDLE_MODULES.aD().Move
-local Steer=__DARKLUA_BUNDLE_MODULES.cD()
+local Steer=__DARKLUA_BUNDLE_MODULES.cE()
 local useToy=__DARKLUA_BUNDLE_MODULES.aj()
 local Items=__DARKLUA_BUNDLE_MODULES.v().Items
-local Arena=__DARKLUA_BUNDLE_MODULES.cG()
+local Arena=__DARKLUA_BUNDLE_MODULES.cH()
 local nextTry, nextStep ,started= 0,0
 
 local function requested()
@@ -58731,7 +58975,7 @@ end
 for _, key in {"ant","quest_enabled","quest_ants","autofarm"} do Config.Subscribe(key,refresh) end
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cH=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cH if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cH=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cI=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cI if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cI=v end return v.c end end do local function __modImpl()
 
 local STEP = 0.2
 local STEPS = 10
@@ -58739,7 +58983,7 @@ local LUNGE_SPEED = 30
 local LUNGE_TIME = 0.9
 local TURNS = { 0, -1.1, 1.1 }
 
-local function direction(position: Vector3, speed: number, frame: CFrame, size: Vector3, boss: Boss__DARKLUA_TYPE_eC, keep: number, last: Vector3?): Vector3
+local function direction(position: Vector3, speed: number, frame: CFrame, size: Vector3, boss: Boss__DARKLUA_TYPE_eE, keep: number, last: Vector3?): Vector3
 	local start = frame:PointToObjectSpace(position)
 	local enemy = frame:PointToObjectSpace(boss.Position)
 	local velocity = frame:VectorToObjectSpace(boss.Velocity)
@@ -58788,7 +59032,7 @@ if distance > keep + 8 then score -= (distance - keep - 8) * 0.4 * weight end
 end
 
 return { Direction = direction }
-end __DARKLUA_BUNDLE_MODULES.cI=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cI if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cI=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cJ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cJ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cJ=v end return v.c end end do local function __modImpl()
 local Config=__DARKLUA_BUNDLE_MODULES.h()
 local settings=Config.State
 local State=__DARKLUA_BUNDLE_MODULES.f()
@@ -58797,9 +59041,9 @@ local Remotes=__DARKLUA_BUNDLE_MODULES.d()
 local Items=__DARKLUA_BUNDLE_MODULES.v().Items
 local Move=__DARKLUA_BUNDLE_MODULES.aD().Move
 local Walk=__DARKLUA_BUNDLE_MODULES.D()
-local Arena=__DARKLUA_BUNDLE_MODULES.cG()
-local Kite=__DARKLUA_BUNDLE_MODULES.cI()
-local Steer=__DARKLUA_BUNDLE_MODULES.cD()
+local Arena=__DARKLUA_BUNDLE_MODULES.cH()
+local Kite=__DARKLUA_BUNDLE_MODULES.cJ()
+local Steer=__DARKLUA_BUNDLE_MODULES.cE()
 local useToy=__DARKLUA_BUNDLE_MODULES.aj()
 local points=__DARKLUA_BUNDLE_MODULES.ar()
 local bosses={
@@ -58972,7 +59216,7 @@ end
 for _, key in {"king_beetle","tunnel_bear","autofarm"} do Config.Subscribe(key,refresh) end
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cJ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cJ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cJ=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cK=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cK if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cK=v end return v.c end end do local function __modImpl()
 
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
 local settings = __DARKLUA_BUNDLE_MODULES.h().State
@@ -59018,7 +59262,7 @@ if alive and lastField and clock - lastSeen < 8 then return lastField end
 end
 
 return {Find = find, Body = body, KillsToday = killsToday}
-end __DARKLUA_BUNDLE_MODULES.cK=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cK if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cK=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cL=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cL if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cL=v end return v.c end end do local function __modImpl()
 local Config=__DARKLUA_BUNDLE_MODULES.h()
 local settings=Config.State
 local State=__DARKLUA_BUNDLE_MODULES.f()
@@ -59026,7 +59270,7 @@ local Manager=__DARKLUA_BUNDLE_MODULES.g()
 local Field=__DARKLUA_BUNDLE_MODULES.i()
 local Items=__DARKLUA_BUNDLE_MODULES.v().Items
 local Move=__DARKLUA_BUNDLE_MODULES.aD().Move
-local Windy=__DARKLUA_BUNDLE_MODULES.cK()
+local Windy=__DARKLUA_BUNDLE_MODULES.cL()
 local mountain="Mountain Top Field"
 local lootUntil, nextSpike,last=0,0
 local spikeTarget, spikeDeadline
@@ -59111,7 +59355,7 @@ end
 for _, key in {"vicious","mondo","windy","autofarm"} do Config.Subscribe(key,refresh) end
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cL=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cL if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cL=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.cM=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cM if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cM=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 
@@ -59140,7 +59384,7 @@ const SetField = Field.Set
 const Movement = __DARKLUA_BUNDLE_MODULES.aD()
 const Pathfind = __DARKLUA_BUNDLE_MODULES.aB().Pathfind
 
-const Farm = __DARKLUA_BUNDLE_MODULES.cw()
+const Farm = __DARKLUA_BUNDLE_MODULES.cx()
 .Farm
 const Config = __DARKLUA_BUNDLE_MODULES.h()
 const LOOT_TIME = 45
@@ -59150,7 +59394,7 @@ const CONVERT_BEFORE, CONVERT_IN_FIELD = 75, 97
 
 local plant_amount_left = 0
 local current_sprout: Instance?
-local current_data: Sprout__DARKLUA_TYPE_aJ?
+local current_data: Sprout__DARKLUA_TYPE_aK?
 
 const function update_amount_label()
 	const update = Config.GetUpdateEvent"sprouts_left"
@@ -59198,7 +59442,7 @@ const now = os.clock()
 	return false
 end
 
-const function farm_sprout(instance: Instance, data: Sprout__DARKLUA_TYPE_aJ, planted_by_me: boolean?): boolean
+const function farm_sprout(instance: Instance, data: Sprout__DARKLUA_TYPE_aK, planted_by_me: boolean?): boolean
 	SetField(data.Field, true)
 
 while instance.Parent and RunService.Heartbeat:Wait() and not Context.Cancelled do
@@ -59217,7 +59461,7 @@ local start = os.clock()
 	local last_loot = start
 	local planted: number?
 
-const options: Context__DARKLUA_TYPE_bZ= {
+const options: Context__DARKLUA_TYPE_b_= {
 		Loot = true,
 		LootOnly = true,
 		IgnorePrio = true,
@@ -59446,19 +59690,19 @@ const console = assert(State.Console)
 return farm_sprout(sprout, data)
 end)
 return nil
-end __DARKLUA_BUNDLE_MODULES.cM=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cM if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cM=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cN=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cN if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cN=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local State = __DARKLUA_BUNDLE_MODULES.f()
-local Steer = __DARKLUA_BUNDLE_MODULES.cD()
+local Steer = __DARKLUA_BUNDLE_MODULES.cE()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
 local Field = __DARKLUA_BUNDLE_MODULES.i()
 local Quests = __DARKLUA_BUNDLE_MODULES.x()
-local Puffs = __DARKLUA_BUNDLE_MODULES.ci()
-local Session = __DARKLUA_BUNDLE_MODULES.bJ().Data
-local Announce = __DARKLUA_BUNDLE_MODULES.cc().Emit
+local Puffs = __DARKLUA_BUNDLE_MODULES.cj()
+local Session = __DARKLUA_BUNDLE_MODULES.bL().Data
+local Announce = __DARKLUA_BUNDLE_MODULES.cd().Emit
 
 local FARM_RANGE = 13
 local LOOT_RANGE = 35
@@ -59635,7 +59879,7 @@ for _, id in {"puffs_enabled", "quest_enabled", "quest_puffs", "puffs_fields_bl"
 end
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cN=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cN if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cN=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cO=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cO if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cO=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -59665,7 +59909,7 @@ end)
 
 Manager.EnabledTasks.interrupt = StateConfig.scorching or StateConfig.pop_star or StateConfig.gummy_star or nil
 return nil
-end __DARKLUA_BUNDLE_MODULES.cO=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cO if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cO=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cP=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cP if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cP=v end return v.c end end do local function __modImpl()
 
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
@@ -59673,7 +59917,7 @@ local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Field = __DARKLUA_BUNDLE_MODULES.i()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
-local MobLoot = __DARKLUA_BUNDLE_MODULES.cb()
+local MobLoot = __DARKLUA_BUNDLE_MODULES.cc()
 
 local NEAR = 60
 
@@ -59709,7 +59953,7 @@ end
 Config.Subscribe("mob_loot", refresh)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cP=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cP if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cP=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cQ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cQ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cQ=v end return v.c end end do local function __modImpl()
 
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
@@ -59722,8 +59966,8 @@ local Movement = __DARKLUA_BUNDLE_MODULES.aD()
 local Pathfind = __DARKLUA_BUNDLE_MODULES.aB().Pathfind
 local Walk = __DARKLUA_BUNDLE_MODULES.D()
 local Guide = __DARKLUA_BUNDLE_MODULES.aU()
-local Runes = __DARKLUA_BUNDLE_MODULES.bY()
-local Source = __DARKLUA_BUNDLE_MODULES.cz()
+local Runes = __DARKLUA_BUNDLE_MODULES.b_()
+local Source = __DARKLUA_BUNDLE_MODULES.cA()
 
 local READY = "Activate the Rune"
 local REACH, HEIGHT = 12, 13
@@ -59733,7 +59977,7 @@ local wake = 0
 local retry: { [number]: { at: number, count: number } } = {}
 local run: { field: string, name: string, started: number, seen: number? }?
 
-local function spotFor(rune: Rune__DARKLUA_TYPE_em, zone: BasePart): Vector3?
+local function spotFor(rune: Rune__DARKLUA_TYPE_eo, zone: BasePart): Vector3?
 	local position = rune.position
 	if not position then return nil end
 	local x, z = zone.Size.X / 2 - 4, zone.Size.Z / 2 - 4
@@ -59746,7 +59990,7 @@ local function spotFor(rune: Rune__DARKLUA_TYPE_em, zone: BasePart): Vector3?
 	return if flat <= REACH and math.abs(spot.Y - position.Y) <= HEIGHT then spot else nil
 end
 
-local function choose(now: number): (Rune__DARKLUA_TYPE_em?, string?)
+local function choose(now: number): (Rune__DARKLUA_TYPE_eo?, string?)
 	local info: any
 for _, rune in Source.List() do
 		local wait = retry[rune.id]
@@ -59759,7 +60003,7 @@ for _, rune in Source.List() do
 	return nil, nil
 end
 
-local function failed(rune: Rune__DARKLUA_TYPE_em, reason: string)
+local function failed(rune: Rune__DARKLUA_TYPE_eo, reason: string)
 	local count = (retry[rune.id] and retry[rune.id].count or 0) + 1
 
 retry[rune.id] = { at = os.clock() + (if count >= 3 then 1800 else 90), count = if count >= 3 then 0 else count }
@@ -59852,7 +60096,7 @@ end
 Config.OnChange("runes_auto", refresh)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cQ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cQ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cQ=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cR=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cR if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cR=v end return v.c end end do local function __modImpl()
 
 local function kind(name: string)
 	return if name == "The Planter Of Plenty" then "Plenty" else (name:gsub(" Planter$", ""))
@@ -59941,8 +60185,8 @@ local function matchCycles(values: any, current: {[number]: number}, pots: {any}
 end
 
 return {Wanted=wanted, CyclePrefix=cyclePrefix, NextCycle=nextCycle, MatchCycles=matchCycles, Kind=kind, Fields=fields, Due=due, Choose=choose, Smoking=smoking, Harvest=nil}
-end __DARKLUA_BUNDLE_MODULES.cR=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cR if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cR=v end return v.c end end do local function __modImpl()
-local Planters = __DARKLUA_BUNDLE_MODULES.cR()
+end __DARKLUA_BUNDLE_MODULES.cS=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cS if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cS=v end return v.c end end do local function __modImpl()
+local Planters = __DARKLUA_BUNDLE_MODULES.cS()
 local settings = __DARKLUA_BUNDLE_MODULES.h().State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local State = __DARKLUA_BUNDLE_MODULES.f()
@@ -59995,7 +60239,7 @@ Manager.Add("planter_loot",function(context)
 end)
 Manager.EnabledTasks.planter_loot = true
 return true
-end __DARKLUA_BUNDLE_MODULES.cS=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cS if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cS=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cT=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cT if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cT=v end return v.c end end do local function __modImpl()
 
 local Services = __DARKLUA_BUNDLE_MODULES.a()
 local State = __DARKLUA_BUNDLE_MODULES.f()
@@ -60020,13 +60264,13 @@ input:SendKeyEvent(true,Enum.KeyCode.E,false,game)
 	until os.clock() >= deadline
 	return false
 end
-end __DARKLUA_BUNDLE_MODULES.cT=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cT if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cT=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cU=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cU if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cU=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Services = __DARKLUA_BUNDLE_MODULES.a()
-local interact = __DARKLUA_BUNDLE_MODULES.cT()
+local interact = __DARKLUA_BUNDLE_MODULES.cU()
 local Movement = __DARKLUA_BUNDLE_MODULES.aD()
 local GetPath = __DARKLUA_BUNDLE_MODULES.aB().GetPath
 local menu = __DARKLUA_BUNDLE_MODULES.z()
@@ -60166,7 +60410,7 @@ Config.OnChange("quest_claim",refresh)
 Config.Subscribe("quest_enabled",refresh)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cU=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cU if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cU=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cV=v end return v.c end end do local function __modImpl()
 local presets = {
 	Blue = {"Comforting","Motivating","Satisfying","Refreshing","Invigorating"},
 	Red = {"Invigorating","Refreshing","Satisfying","Motivating","Comforting"},
@@ -60221,33 +60465,33 @@ local function choose(cfg, goals, fields, stock, history, now)
 end
 
 return {Targets=targets, Allowed=allowed, Choose=choose}
-end __DARKLUA_BUNDLE_MODULES.cV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cV=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cW=v end return v.c end end do local function __modImpl()
 
 local LOW = 0.75
 local WORTH = 0.3
 local FULL = 24
 local RECOVERY = 86400
 
-local function speedOf(info: Info__DARKLUA_TYPE_eD, place: Place__DARKLUA_TYPE_eE): number
+local function speedOf(info: Info__DARKLUA_TYPE_eF, place: Place__DARKLUA_TYPE_eG): number
 	local growth = info.GrowthMultipliers or {}
 	return (growth.Zones and growth.Zones[place.zone]) or (growth.Colors and growth.Colors[place.color]) or 1
 end
 
-local function boost(info: Info__DARKLUA_TYPE_eD, nectar: string): number
+local function boost(info: Info__DARKLUA_TYPE_eF, nectar: string): number
 	return info.NectarMultipliers and info.NectarMultipliers[nectar] or 1
 end
 
-local function worth(info: Info__DARKLUA_TYPE_eD, nectar: string): number
+local function worth(info: Info__DARKLUA_TYPE_eF, nectar: string): number
 	return math.min(FULL, info.MaxGrowth / 3600 * boost(info, nectar))
 end
 
-local function allowed(chosen: { [string]: boolean }, info: Info__DARKLUA_TYPE_eD): boolean
+local function allowed(chosen: { [string]: boolean }, info: Info__DARKLUA_TYPE_eF): boolean
 
 if next(chosen) == nil then return info.Reusable == true end
 	return chosen[info.DisplayName] == true
 end
 
-local function forecast(wanted: { [string]: boolean }, hours: { [string]: number }, placed: { Placed__DARKLUA_TYPE_eF }): { [string]: number }
+local function forecast(wanted: { [string]: boolean }, hours: { [string]: number }, placed: { Placed__DARKLUA_TYPE_eH }): { [string]: number }
 	local result = {}
 	for nectar in wanted do result[nectar] = hours[nectar] or 0 end
 	for _, pot in placed do
@@ -60258,8 +60502,8 @@ local function forecast(wanted: { [string]: boolean }, hours: { [string]: number
 	return result
 end
 
-local function choose(wanted: { [string]: boolean }, hours: { [string]: number }, placed: { Placed__DARKLUA_TYPE_eF }, stock: { Info__DARKLUA_TYPE_eD },
-	places: { Place__DARKLUA_TYPE_eE }, chosen: { [string]: boolean }, used: { [string]: { at: number, degree: number } }, now: number): Choice__DARKLUA_TYPE_eG?
+local function choose(wanted: { [string]: boolean }, hours: { [string]: number }, placed: { Placed__DARKLUA_TYPE_eH }, stock: { Info__DARKLUA_TYPE_eF },
+	places: { Place__DARKLUA_TYPE_eG }, chosen: { [string]: boolean }, used: { [string]: { at: number, degree: number } }, now: number): Choice__DARKLUA_TYPE_eI?
 	local later = forecast(wanted, hours, placed)
 
 local order = {}
@@ -60268,12 +60512,12 @@ local order = {}
 		return if later[a] == later[b] then a < b else later[a] < later[b]
 	end)
 
-local function value(info: Info__DARKLUA_TYPE_eD, place: Place__DARKLUA_TYPE_eE): number
+local function value(info: Info__DARKLUA_TYPE_eF, place: Place__DARKLUA_TYPE_eG): number
 		local record = used[place.zone]
 		local worn = if record then record.degree * math.clamp(1 - (now - record.at) / RECOVERY, 0, 1) else 0
 		return boost(info, place.nectar) * speedOf(info, place) * (1 - worn)
 	end
-	local score ,best: Choice__DARKLUA_TYPE_eG?=(-math.huge
+	local score ,best: Choice__DARKLUA_TYPE_eI?=(-math.huge
 )	for _, nectar in order do
 		for _, info in stock do
 			if not allowed(chosen, info) then continue end
@@ -60303,12 +60547,12 @@ local function due(progress: number, nectar: string?, wanted: { [string]: boolea
 end
 
 return { Choose = choose, Due = due, Allowed = allowed, Forecast = forecast }
-end __DARKLUA_BUNDLE_MODULES.cW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cW=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cX=v end return v.c end end do local function __modImpl()
 
 local DAY = 86400
 local RETRY = 3 * DAY
 
-local list: { Reward__DARKLUA_TYPE_eH } = {}
+local list: { Reward__DARKLUA_TYPE_eJ } = {}
 local function add(group: string, item: string, name: string, rows: { { any } })
 	for _, row in rows do
 		table.insert(list, { Planter = row[1], Field = row[2], Days = row[3], Item = item, Name = name, Group = group })
@@ -60328,29 +60572,29 @@ add("swirled", "SwirledWax", "Swirled Wax", {
 add("other", "LoadedDice", "Loaded Dice", { { "Tacky", "Mountain Top Field", 30 } })
 add("other", "SuperSmoothie", "Super Smoothie", { { "Plenty", "Bamboo Field", 30 } })
 
-local function keyOf(reward: Reward__DARKLUA_TYPE_eH): string
+local function keyOf(reward: Reward__DARKLUA_TYPE_eJ): string
 	return reward.Planter .. "|" .. reward.Field
 end
 
-local function find(kind: string, field: string?): Reward__DARKLUA_TYPE_eH?
+local function find(kind: string, field: string?): Reward__DARKLUA_TYPE_eJ?
 	for _, reward in list do
 		if reward.Planter == kind and reward.Field == field then return reward end
 	end
 	return nil
 end
 
-local function wanted(cfg: any, reward: Reward__DARKLUA_TYPE_eH, display: string): boolean
+local function wanted(cfg: any, reward: Reward__DARKLUA_TYPE_eJ, display: string): boolean
 	if not cfg.planters_rewards_enabled or not cfg["planters_rewards_" .. reward.Group] then return false end
 	local chosen = cfg["planters_rewards_" .. reward.Group .. "_p"]
 	return type(chosen) ~= "table" or next(chosen) == nil or chosen[display] == true
 end
 
-local function ready(log: Log__DARKLUA_TYPE_eI, reward: Reward__DARKLUA_TYPE_eH, now: number): boolean
+local function ready(log: Log__DARKLUA_TYPE_eK, reward: Reward__DARKLUA_TYPE_eJ, now: number): boolean
 	local entry = log[keyOf(reward)]
 	return entry == nil or now >= entry.next
 end
 
-local function choose(cfg: any, log: Log__DARKLUA_TYPE_eI, stock: { any }, free: { [string]: boolean }, now: number): (Reward__DARKLUA_TYPE_eH?, any)
+local function choose(cfg: any, log: Log__DARKLUA_TYPE_eK, stock: { any }, free: { [string]: boolean }, now: number): (Reward__DARKLUA_TYPE_eJ?, any)
 	local time ,best,bestInfo= math.huge
 	for _, info in stock do
 		for _, reward in list do
@@ -60362,15 +60606,15 @@ local function choose(cfg: any, log: Log__DARKLUA_TYPE_eI, stock: { any }, free:
 	return best, bestInfo
 end
 
-local function harvested(log: Log__DARKLUA_TYPE_eI, reward: Reward__DARKLUA_TYPE_eH, now: number)
+local function harvested(log: Log__DARKLUA_TYPE_eK, reward: Reward__DARKLUA_TYPE_eJ, now: number)
 	log[keyOf(reward)] = { next = now + reward.Days * DAY }
 end
 
-local function checked(log: Log__DARKLUA_TYPE_eI, reward: Reward__DARKLUA_TYPE_eH, gained: number, now: number)
+local function checked(log: Log__DARKLUA_TYPE_eK, reward: Reward__DARKLUA_TYPE_eJ, gained: number, now: number)
 	log[keyOf(reward)] = { next = now + (if gained > 0 then reward.Days * DAY else RETRY), got = gained > 0 }
 end
 
-local function received(data: any, reward: Reward__DARKLUA_TYPE_eH, display: string): number
+local function received(data: any, reward: Reward__DARKLUA_TYPE_eJ, display: string): number
 	local sources = data.Totals and data.Totals.EggsBySource
 	local item = sources and sources[reward.Item]
 	return item and item[display] or 0
@@ -60380,7 +60624,7 @@ return {
 	List = list, Key = keyOf, Find = find, Wanted = wanted, Ready = ready, Choose = choose,
 	Harvested = harvested, Checked = checked, Received = received,
 }
-end __DARKLUA_BUNDLE_MODULES.cX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cX=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cY=v end return v.c end end do local function __modImpl()
 
 local Services = __DARKLUA_BUNDLE_MODULES.a()
 
@@ -60404,7 +60648,7 @@ return {
 		end))
 	end,
 }
-end __DARKLUA_BUNDLE_MODULES.cY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cY=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.cZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cZ=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local values = Config.Values :: any
@@ -60415,13 +60659,13 @@ local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 local Field = __DARKLUA_BUNDLE_MODULES.i()
 local Move = __DARKLUA_BUNDLE_MODULES.aD().Move
 local GetPath = __DARKLUA_BUNDLE_MODULES.aB().GetPath
-local Planters = __DARKLUA_BUNDLE_MODULES.cR()
-local Nectar = __DARKLUA_BUNDLE_MODULES.cV()
-local Auto = __DARKLUA_BUNDLE_MODULES.cW()
-local Rewards = __DARKLUA_BUNDLE_MODULES.cX()
-local RewardLog = __DARKLUA_BUNDLE_MODULES.cY()
+local Planters = __DARKLUA_BUNDLE_MODULES.cS()
+local Nectar = __DARKLUA_BUNDLE_MODULES.cW()
+local Auto = __DARKLUA_BUNDLE_MODULES.cX()
+local Rewards = __DARKLUA_BUNDLE_MODULES.cY()
+local RewardLog = __DARKLUA_BUNDLE_MODULES.cZ()
 local recent = {}
-local interact = __DARKLUA_BUNDLE_MODULES.cT()
+local interact = __DARKLUA_BUNDLE_MODULES.cU()
 local function inStock(kind: string, name: string)
 	local cache = Remotes.Cache()
 	local last = cache.PlayerActiveTimes[name]
@@ -60835,7 +61079,7 @@ if eggs[reward.Planter.."Planter"] == nil then continue end
 end)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.cZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.cZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.cZ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.c_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c_=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Sprouts = __DARKLUA_BUNDLE_MODULES.v().Items.Sprout
 
@@ -60846,7 +61090,7 @@ const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Remotes = __DARKLUA_BUNDLE_MODULES.d()
 const Movement = __DARKLUA_BUNDLE_MODULES.aD()
 const Field = __DARKLUA_BUNDLE_MODULES.i()
-const Farm = __DARKLUA_BUNDLE_MODULES.cw()
+const Farm = __DARKLUA_BUNDLE_MODULES.cx()
 .Farm
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
@@ -60892,7 +61136,7 @@ const toy_loot: { [string]: boolean? } = {
 	["Onett's Lid Art"] = true,
 }
 
-const function checks(name: string, data: ClientStatCache__DARKLUA_TYPE_bb): boolean
+const function checks(name: string, data: ClientStatCache__DARKLUA_TYPE_bc): boolean
 	const bee_req = bee_reqs[name]
 	if bee_req and State.Bees < bee_req then
 		return false
@@ -60923,7 +61167,7 @@ local gate_name: string?
 return true
 end
 
-const function get_printer_egg(data: ClientStatCache__DARKLUA_TYPE_bb): string?
+const function get_printer_egg(data: ClientStatCache__DARKLUA_TYPE_bc): string?
 	for egg in StateConfig.printer_eggs do
 		const key = egg:gsub(" Egg", ""):gsub(" ", "")
 		const amount = data.Eggs[key] or 0
@@ -60935,7 +61179,7 @@ if amount > 0 then
 	return nil
 end
 
-const function GetCooldown(name: string, toy: Instance, data: ClientStatCache__DARKLUA_TYPE_bb): number
+const function GetCooldown(name: string, toy: Instance, data: ClientStatCache__DARKLUA_TYPE_bc): number
 	if not checks(name, data) or name == "Glue Dispenser" and (data.Eggs.Gumdrops or 0) <= 0 then
 		return 30
 	end
@@ -61009,7 +61253,7 @@ if field then
 		Field.Set(field)
 	end
 
-const options: Context__DARKLUA_TYPE_bZ= {
+const options: Context__DARKLUA_TYPE_b_= {
 		Loot = true,
 		Loot2 = name ~= "Snow Machine",
 		IgnoreMask = true,
@@ -61079,7 +61323,7 @@ if scene then
 	end
 end
 
-const function DoToy(name: string, toy: Toy__DARKLUA_TYPE_eJ, waypoints: Path__DARKLUA_TYPE_aU?): boolean
+const function DoToy(name: string, toy: Toy__DARKLUA_TYPE_eL, waypoints: Path__DARKLUA_TYPE_aV?): boolean
 	const console = assert(State.Console)
 	console.Status(true, "Doing", name)
 
@@ -61176,7 +61420,7 @@ return {
 	DoToy = DoToy,
 	GetCooldown = GetCooldown,
 }
-end __DARKLUA_BUNDLE_MODULES.c_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c_=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.c0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c0=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
@@ -61189,7 +61433,7 @@ const GetPath = __DARKLUA_BUNDLE_MODULES.aB().GetPath
 const Shops = __DARKLUA_BUNDLE_MODULES.ag()
 
 const Remotes = __DARKLUA_BUNDLE_MODULES.d()
-const Toys = __DARKLUA_BUNDLE_MODULES.c_()
+const Toys = __DARKLUA_BUNDLE_MODULES.c0()
 const Quests = __DARKLUA_BUNDLE_MODULES.x()
 
 local next_wake, next_wealth_wake = 0, 0
@@ -61251,7 +61495,7 @@ local function questTargets()
 	return targets
 end
 
-const function get_ready(data: ClientStatCache__DARKLUA_TYPE_bb, wealth_only: boolean?): ({ [string]: Toy__DARKLUA_TYPE_G}, number, boolean)
+const function get_ready(data: ClientStatCache__DARKLUA_TYPE_bc, wealth_only: boolean?): ({ [string]: Toy__DARKLUA_TYPE_G}, number, boolean)
 	const ready = {}
 	local requested = {}
 	local targets = if wealth_only then {} else questTargets()
@@ -61292,9 +61536,9 @@ if next(requested) then return requested, cooldown, true end
 	return ready, cooldown, false
 end
 
-const function get_next(ready: { [string]: Toy__DARKLUA_TYPE_G}): Route__DARKLUA_TYPE_eK?
+const function get_next(ready: { [string]: Toy__DARKLUA_TYPE_G}): Route__DARKLUA_TYPE_eM?
 	const start_pos = State.Root.Position
-	local best: Route__DARKLUA_TYPE_eK?
+	local best: Route__DARKLUA_TYPE_eM?
 	local best_cost = math.huge
 
 for name, toy in ready do
@@ -61315,7 +61559,7 @@ if platform and platform:IsA"BasePart"then
 const target = if glue_claimer and gummy_platform then assert(gummy_platform).Position else toy.Position
 		const distance = (start_pos - target).Magnitude
 
-local path: Path__DARKLUA_TYPE_aU?
+local path: Path__DARKLUA_TYPE_aV?
 		local cost = distance
 
 if distance > 9 and not (glue and target == toy.Position) then
@@ -61344,7 +61588,7 @@ if name == "Night Memory Match" then
 		end
 
 if cost < best_cost then
-			const route: Route__DARKLUA_TYPE_eK = {
+			const route: Route__DARKLUA_TYPE_eM = {
 				Name = name,
 				Waypoints = if glue then nil else path,
 			}
@@ -61377,7 +61621,7 @@ while next(ready) and not context.Cancelled do
 			return false
 		end
 
-const route: Route__DARKLUA_TYPE_eK? = if in_cave and ready["Glue Dispenser"]
+const route: Route__DARKLUA_TYPE_eM? = if in_cave and ready["Glue Dispenser"]
 			then { Name = "Glue Dispenser" }
 			else get_next(ready)
 
@@ -61438,7 +61682,7 @@ for _, key in toy_configs do
 end
 
 return nil
-end __DARKLUA_BUNDLE_MODULES.c0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c0=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.c1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c1=v end return v.c end end do local function __modImpl()
 return {
 	Ladybug = {
 		{"Mushroom Field", "MushroomBush"}, {"Clover Field", "Ladybug Bush"},
@@ -61453,7 +61697,7 @@ return {
 	Scorpion = {{"Rose Field", "RoseBush", "RoseBush2"}},
 	Werewolf = {{"Cactus Field", "WerewolfCave"}},
 }
-end __DARKLUA_BUNDLE_MODULES.c1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c1=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.c2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c2=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local State = __DARKLUA_BUNDLE_MODULES.f()
@@ -61461,7 +61705,7 @@ local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local Field = __DARKLUA_BUNDLE_MODULES.i()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
-local spawns = __DARKLUA_BUNDLE_MODULES.c1()
+local spawns = __DARKLUA_BUNDLE_MODULES.c2()
 local switches = {
 	Ladybug="ladybug", ["Rhino Beetle"]="beetle", Spider="spider",
 	Mantis="mantis", Scorpion="scorpion", Werewolf="werewolf",
@@ -61539,11 +61783,11 @@ for _, key in switches do Config.Subscribe(key,refresh) end
 Config.Subscribe("autofarm",refresh)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.c2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c2=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.c3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c3=v end return v.c end end do local function __modImpl()
 
 local DURATION = 900
 
-local function active(fields: {[string]: any}, allowed: (string) -> boolean, info: (string) -> (number?, number?), now: number): {Boost__DARKLUA_TYPE_eL}
+local function active(fields: {[string]: any}, allowed: (string) -> boolean, info: (string) -> (number?, number?), now: number): {Boost__DARKLUA_TYPE_eN}
 	local list = {}
 	for zone in fields do
 		local start, stacks = info(zone .. " Boost")
@@ -61555,8 +61799,8 @@ local function active(fields: {[string]: any}, allowed: (string) -> boolean, inf
 	return list
 end
 
-local function best(list: {Boost__DARKLUA_TYPE_eL}, minimum: number, current: string?): Boost__DARKLUA_TYPE_eL?
-	local result: Boost__DARKLUA_TYPE_eL?
+local function best(list: {Boost__DARKLUA_TYPE_eN}, minimum: number, current: string?): Boost__DARKLUA_TYPE_eN?
+	local result: Boost__DARKLUA_TYPE_eN?
 for _, boost in list do
 		if boost.stacks < minimum then continue end
 		if not result or boost.stacks > result.stacks then
@@ -61586,7 +61830,7 @@ local function nextDice(selected: any, eggs: any, times: any, now: number)
 end
 
 return {Active = active, Best = best, NextDice = nextDice, Duration = DURATION}
-end __DARKLUA_BUNDLE_MODULES.c3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c3=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.c4=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c4 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c4=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
@@ -61595,8 +61839,8 @@ local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
 local Field = __DARKLUA_BUNDLE_MODULES.i()
 local GetPath = __DARKLUA_BUNDLE_MODULES.aB().GetPath
-local Toys = __DARKLUA_BUNDLE_MODULES.c_()
-local Boosters = __DARKLUA_BUNDLE_MODULES.c3()
+local Toys = __DARKLUA_BUNDLE_MODULES.c0()
+local Boosters = __DARKLUA_BUNDLE_MODULES.c4()
 
 local machines = {
 	{Name = "Field Booster"},
@@ -61715,13 +61959,13 @@ for _, id in {"boosters_enabled", "boosters_allowed", "boosters_fields_bl", "boo
 end
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.c4=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c4 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c4=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.c5=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c5 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c5=v end return v.c end end do local function __modImpl()
 
 local TREAT_PRICE = 10000
 local TREAT_BOND = 10
 local CHUNK = 10000
 
-local function each(honeycomb: any, fn: (Bee__DARKLUA_TYPE_eM) -> (), reqs: {number})
+local function each(honeycomb: any, fn: (Bee__DARKLUA_TYPE_eO) -> (), reqs: {number})
 	for column, cells in honeycomb do
 		for row, file in cells do
 			local x, y = tonumber(column:match"%d+"), tonumber(row:match"%d+")
@@ -61734,8 +61978,8 @@ end
 	end
 end
 
-local function nextBee(honeycomb: any, target: number, reqs: {number}): Bee__DARKLUA_TYPE_eM?
-	local best: Bee__DARKLUA_TYPE_eM?
+local function nextBee(honeycomb: any, target: number, reqs: {number}): Bee__DARKLUA_TYPE_eO?
+	local best: Bee__DARKLUA_TYPE_eO?
 each(honeycomb, function(bee)
 		if bee.lvl >= target then return end
 		if not best or bee.lvl < best.lvl
@@ -61771,7 +62015,7 @@ if not (spare > 0 and limitLeft > 0 and missing > 0) then return 0 end
 end
 
 return {Next = nextBee, TotalTreats = totalTreats, FeedAmount = feedAmount, BuyAmount = buyAmount, Price = TREAT_PRICE}
-end __DARKLUA_BUNDLE_MODULES.c5=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c5 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c5=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.c6=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c6 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c6=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
@@ -61780,9 +62024,9 @@ local Services = __DARKLUA_BUNDLE_MODULES.a()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 local Shops = __DARKLUA_BUNDLE_MODULES.ag()
 local Move = __DARKLUA_BUNDLE_MODULES.aD().Move
-local Hive = __DARKLUA_BUNDLE_MODULES.c5()
-local UseOnCell = __DARKLUA_BUNDLE_MODULES.aX()
-local FormatNum = __DARKLUA_BUNDLE_MODULES.b5()
+local Hive = __DARKLUA_BUNDLE_MODULES.c6()
+local UseOnCell = __DARKLUA_BUNDLE_MODULES.aZ()
+local FormatNum = __DARKLUA_BUNDLE_MODULES.b6()
 .FormatNum
 
 local storage = Services.ReplicatedStorage
@@ -61923,11 +62167,11 @@ for _, id in {"hive_lvl_up", "hive_buy_treats", "hive_target_lvl", "hive_keep_fo
 end
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.c6=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c6 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c6=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.c7=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c7 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c7=v end return v.c end end do local function __modImpl()
 
-local function choose(quests: {any}, eggs: any, cfg: any, resolve: (string) -> string?): Gift__DARKLUA_TYPE_eN?
+local function choose(quests: {any}, eggs: any, cfg: any, resolve: (string) -> string?): Gift__DARKLUA_TYPE_eP?
 	if cfg.quest_enabled and cfg.quest_windshrine then
-		local partial: Gift__DARKLUA_TYPE_eN?
+		local partial: Gift__DARKLUA_TYPE_eP?
 for _, quest in quests do
 			if quest.Type ~= "Donate" or not quest.Item or not quest.Need or quest.Need <= 0 then continue end
 			local stock = math.floor(eggs[quest.Item] or 0)
@@ -61950,7 +62194,7 @@ for _, quest in quests do
 end
 
 return {Choose = choose}
-end __DARKLUA_BUNDLE_MODULES.c7=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c7 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c7=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.c8=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c8 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c8=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
@@ -61958,7 +62202,7 @@ local State = __DARKLUA_BUNDLE_MODULES.f()
 local Services = __DARKLUA_BUNDLE_MODULES.a()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 local Quests = __DARKLUA_BUNDLE_MODULES.x()
-local Shrine = __DARKLUA_BUNDLE_MODULES.c7()
+local Shrine = __DARKLUA_BUNDLE_MODULES.c8()
 local Move = __DARKLUA_BUNDLE_MODULES.aD().Move
 
 local storage = Services.ReplicatedStorage
@@ -62065,7 +62309,7 @@ Config.OnChange("windshrine_check_favour", function()
 end)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.c8=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c8 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c8=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.c9=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c9 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c9=v end return v.c end end do local function __modImpl()
 
 local ITEM_TIME = 300
 
@@ -62084,7 +62328,7 @@ local function remaining(order: any, data: any, recipe: any, now: number): numbe
 end
 
 return {Affordable = affordable, Remaining = remaining}
-end __DARKLUA_BUNDLE_MODULES.c9=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c9 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c9=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.da=function()local v=__DARKLUA_BUNDLE_MODULES.cache.da if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.da=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
@@ -62092,7 +62336,7 @@ local State = __DARKLUA_BUNDLE_MODULES.f()
 local Services = __DARKLUA_BUNDLE_MODULES.a()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 local Quests = __DARKLUA_BUNDLE_MODULES.x()
-local Blender = __DARKLUA_BUNDLE_MODULES.c9()
+local Blender = __DARKLUA_BUNDLE_MODULES.da()
 local Move = __DARKLUA_BUNDLE_MODULES.aD().Move
 
 local storage = Services.ReplicatedStorage
@@ -62187,7 +62431,7 @@ end
 for _, id in {"quest_enabled", "quest_craft", "quest_craft_recipe"} do Config.Subscribe(id, refresh) end
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.da=function()local v=__DARKLUA_BUNDLE_MODULES.cache.da if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.da=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.db=function()local v=__DARKLUA_BUNDLE_MODULES.cache.db if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.db=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
@@ -62241,7 +62485,7 @@ end
 for _, id in {"quest_enabled", "quest_share_beans"} do Config.Subscribe(id, refresh) end
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.db=function()local v=__DARKLUA_BUNDLE_MODULES.cache.db if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.db=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dc=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dc if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dc=v end return v.c end end do local function __modImpl()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const Field = __DARKLUA_BUNDLE_MODULES.i()
@@ -62296,7 +62540,7 @@ Config.OnChange("follow", function()
 end)
 
 return nil
-end __DARKLUA_BUNDLE_MODULES.dc=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dc if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dc=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dd=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dd if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dd=v end return v.c end end do local function __modImpl()
 local REACH = 50
 local MARGIN = 6
 
@@ -62328,15 +62572,15 @@ local near = false
 end
 
 return {Reach = REACH, Clickable = clickable, Spots = spots}
-end __DARKLUA_BUNDLE_MODULES.dd=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dd if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dd=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.de=function()local v=__DARKLUA_BUNDLE_MODULES.cache.de if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.de=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
-local Session = __DARKLUA_BUNDLE_MODULES.bJ().Data
-local Events = __DARKLUA_BUNDLE_MODULES.cc()
-local Hidden = __DARKLUA_BUNDLE_MODULES.dd()
+local Session = __DARKLUA_BUNDLE_MODULES.bL().Data
+local Events = __DARKLUA_BUNDLE_MODULES.cd()
+local Hidden = __DARKLUA_BUNDLE_MODULES.de()
 local Pathfinding = __DARKLUA_BUNDLE_MODULES.aB()
 local Move = __DARKLUA_BUNDLE_MODULES.aD().Move
 local Services = __DARKLUA_BUNDLE_MODULES.a()
@@ -62435,7 +62679,7 @@ Config.OnChange("stickers_find", refresh)
 Config.OnChange("stickers_travel", refresh)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.de=function()local v=__DARKLUA_BUNDLE_MODULES.cache.de if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.de=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.df=function()local v=__DARKLUA_BUNDLE_MODULES.cache.df if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.df=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Field = __DARKLUA_BUNDLE_MODULES.i()
@@ -62443,7 +62687,7 @@ local Quests = __DARKLUA_BUNDLE_MODULES.x()
 local Remotes = __DARKLUA_BUNDLE_MODULES.d()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 
-local spawns = __DARKLUA_BUNDLE_MODULES.c1()
+local spawns = __DARKLUA_BUNDLE_MODULES.c2()
 
 local paused = {}
 local function colorField(color, base)
@@ -62614,7 +62858,7 @@ end
 return {Select = selectRoute}
 
 
-end __DARKLUA_BUNDLE_MODULES.df=function()local v=__DARKLUA_BUNDLE_MODULES.cache.df if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.df=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dg=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dg if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dg=v end return v.c end end do local function __modImpl()
 
 local settings = __DARKLUA_BUNDLE_MODULES.h().State
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
@@ -62657,13 +62901,13 @@ local function sidestep(pos: Vector3, body: Vector3, velocity: Vector3, center: 
 end
 
 return {Zone = ZONE, Phase = phase, Sidestep = sidestep}
-end __DARKLUA_BUNDLE_MODULES.dg=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dg if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dg=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dh=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dh if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dh=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Field = __DARKLUA_BUNDLE_MODULES.i()
 const State = __DARKLUA_BUNDLE_MODULES.f()
-const Route = __DARKLUA_BUNDLE_MODULES.df()
-const Snail = __DARKLUA_BUNDLE_MODULES.dg()
+const Route = __DARKLUA_BUNDLE_MODULES.dg()
+const Snail = __DARKLUA_BUNDLE_MODULES.dh()
 
 Manager.Add("setfield", function(context)
 	const phase = Snail.Phase(os.clock(), workspace:GetServerTimeNow())
@@ -62704,7 +62948,7 @@ end)
 
 Manager.EnabledTasks.setfield = true
 return true
-end __DARKLUA_BUNDLE_MODULES.dh=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dh if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dh=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.di=function()local v=__DARKLUA_BUNDLE_MODULES.cache.di if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.di=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 local _=__DARKLUA_BUNDLE_MODULES.h()
 .State
 
@@ -62782,7 +63026,7 @@ if i == 4 then
 		end
 	end
 
-const data: EquipData__DARKLUA_TYPE_bg= {
+const data: EquipData__DARKLUA_TYPE_bh= {
 		Type = item,
 		Category = if mask then "Accessory" else "Collector",
 	}
@@ -62803,7 +63047,7 @@ return {
 	Equip = Equip,
 
 }
-end __DARKLUA_BUNDLE_MODULES.di=function()local v=__DARKLUA_BUNDLE_MODULES.cache.di if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.di=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dj=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dj if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dj=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
@@ -62812,10 +63056,10 @@ const Remotes = __DARKLUA_BUNDLE_MODULES.d()
 const Cache = Remotes.Cache
 
 const Shops = __DARKLUA_BUNDLE_MODULES.ag()
-const Materials = __DARKLUA_BUNDLE_MODULES.ba()
+const Materials = __DARKLUA_BUNDLE_MODULES.bc()
 .Run
 const FindField = __DARKLUA_BUNDLE_MODULES.i().Find
-const Equip = __DARKLUA_BUNDLE_MODULES.di().Equip
+const Equip = __DARKLUA_BUNDLE_MODULES.dj().Equip
 const Move = __DARKLUA_BUNDLE_MODULES.aD().Move
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
@@ -62851,7 +63095,7 @@ const function reset()
 	task.wait(1)
 end
 
-const function whirligig(times: CacheNumberMap__DARKLUA_TYPE_a7): boolean
+const function whirligig(times: CacheNumberMap__DARKLUA_TYPE_a8): boolean
 	const spawn_pos = Player.SpawnPos.Value.Position
 	const root = State.Root
 
@@ -62895,8 +63139,8 @@ const bg = if tile then tile.Obj:FindFirstChild"BG"else nil
 end
 
 const function try_field_converter(
-	cache: ClientStatCache__DARKLUA_TYPE_bb,
-	times: CacheNumberMap__DARKLUA_TYPE_a7,
+	cache: ClientStatCache__DARKLUA_TYPE_bc,
+	times: CacheNumberMap__DARKLUA_TYPE_a8,
 	bag_percentage: number,
 	now: number,
 	root: BasePart
@@ -62939,7 +63183,7 @@ times.Coconut= now
 return false
 end
 
-const function prepare_balloon(instant: boolean?, character: Model, times: CacheNumberMap__DARKLUA_TYPE_a7?): "balloon" | "restart"
+const function prepare_balloon(instant: boolean?, character: Model, times: CacheNumberMap__DARKLUA_TYPE_a8?): "balloon" | "restart"
 	if
 		instant
 		and StateConfig.convert_honey_mask
@@ -63126,9 +63370,9 @@ end, true, { "ComboField", "IgnoreField", "IgnoreConvert" })
 
 Manager.EnabledTasks.convert = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.dj=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dj if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dj=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dk=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dk if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dk=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
-const Equip = __DARKLUA_BUNDLE_MODULES.di().Equip
+const Equip = __DARKLUA_BUNDLE_MODULES.dj().Equip
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Config = __DARKLUA_BUNDLE_MODULES.h()
@@ -63180,7 +63424,7 @@ refresh()
 Config.OnChange("convert_honey_mask", refresh)
 Config.Subscribe("quest_enabled", refresh)
 return nil
-end __DARKLUA_BUNDLE_MODULES.dk=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dk if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dk=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dl=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dl if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dl=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -63220,9 +63464,9 @@ end, true, { "IgnoreField" })
 
 Manager.EnabledTasks.movetofield = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.dl=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dl if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dl=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dm=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dm if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dm=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-return function(context: Context__DARKLUA_TYPE_bZ): AvoidMap__DARKLUA_TYPE_bW
+return function(context: Context__DARKLUA_TYPE_b_): AvoidMap__DARKLUA_TYPE_bX
 const avoid = context.Avoid or {}
 	context.Avoid = avoid
 
@@ -63235,16 +63479,16 @@ context.IgnoreMask = true
 
 return avoid
 end
-end __DARKLUA_BUNDLE_MODULES.dm=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dm if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dm=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dn=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dn if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dn=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 
-const Materials = __DARKLUA_BUNDLE_MODULES.ba()
+const Materials = __DARKLUA_BUNDLE_MODULES.bc()
 .Run
-const AvoidContext = __DARKLUA_BUNDLE_MODULES.dm()
+const AvoidContext = __DARKLUA_BUNDLE_MODULES.dn()
 
 const FAR, CLOSE = 40, 26
 
@@ -63294,7 +63538,7 @@ context.Range = nil
 	return true
 end, true, { "IgnoreField" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dn=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dn if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dn=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dp=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dp if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dp=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
@@ -63302,11 +63546,11 @@ const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Player = __DARKLUA_BUNDLE_MODULES.a()
 .LocalPlayer
 
-const Materials = __DARKLUA_BUNDLE_MODULES.ba()
+const Materials = __DARKLUA_BUNDLE_MODULES.bc()
 .Run
-const AvoidContext = __DARKLUA_BUNDLE_MODULES.dm()
-const Snail = __DARKLUA_BUNDLE_MODULES.dg()
-const Steer = __DARKLUA_BUNDLE_MODULES.cD()
+const AvoidContext = __DARKLUA_BUNDLE_MODULES.dn()
+const Snail = __DARKLUA_BUNDLE_MODULES.dh()
+const Steer = __DARKLUA_BUNDLE_MODULES.cE()
 const Listeners = __DARKLUA_BUNDLE_MODULES.e()
 const RunService = __DARKLUA_BUNDLE_MODULES.a()
 .RunService
@@ -63410,11 +63654,11 @@ const t2 = State.Task2
 	end
 end))
 return nil
-end __DARKLUA_BUNDLE_MODULES.dp=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dp if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dp=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.dq=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dq if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dq=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
-const AvoidContext = __DARKLUA_BUNDLE_MODULES.dm()
+const AvoidContext = __DARKLUA_BUNDLE_MODULES.dn()
 
 Manager.Add("avoidvicious", function(context)
 	const vicious = Items.Vicious
@@ -63448,16 +63692,16 @@ if thorn and thorn:IsA"BasePart"and (thorn.Position-vicious.Root.Position).Magni
 return true
 end, true, { "IgnoreField" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dq=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dq if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dq=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dr=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dr if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dr=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
-const AvoidContext = __DARKLUA_BUNDLE_MODULES.dm()
+const AvoidContext = __DARKLUA_BUNDLE_MODULES.dn()
 const Aphids = __DARKLUA_BUNDLE_MODULES.v().Items.Aphid
 
 local current_aphid: Instance?
-local current_data: AphidData__DARKLUA_TYPE_ak?
+local current_data: AphidData__DARKLUA_TYPE_al?
 
 Manager.Add("avoidaphid", function(context)
 	if current_aphid and current_data and (not current_aphid.Parent or current_data.Field ~= State.FieldName) then
@@ -63491,16 +63735,16 @@ context.Origin = data.Root.Position
 return true
 end, true, { "IgnoreField" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dr=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dr if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dr=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ds=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ds if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ds=v end return v.c end end do local function __modImpl()
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local mobs = __DARKLUA_BUNDLE_MODULES.v().Items.Mob
 local player = __DARKLUA_BUNDLE_MODULES.a()
 .LocalPlayer
-local groups = __DARKLUA_BUNDLE_MODULES.c1()
-local avoidContext = __DARKLUA_BUNDLE_MODULES.dm()
-local Steer = __DARKLUA_BUNDLE_MODULES.cD()
+local groups = __DARKLUA_BUNDLE_MODULES.c2()
+local avoidContext = __DARKLUA_BUNDLE_MODULES.dn()
+local Steer = __DARKLUA_BUNDLE_MODULES.cE()
 
 local function ordinary(name)
 	for kind in groups do if name:find(kind,1,true) then return true end end
@@ -63551,12 +63795,12 @@ if not body or not body:IsA"BasePart"or not target or not target:IsA"ObjectValue
 end,true,{"IgnoreField","IgnoreAvoidMobs"})
 Manager.EnabledTasks.avoidmobs = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.ds=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ds if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ds=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dt=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dt if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dt=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Context = __DARKLUA_BUNDLE_MODULES.f()
 .Context
 
-return function(items: AvoidMap__DARKLUA_TYPE_bW, start_position: Vector3, end_position: Vector3): boolean
+return function(items: AvoidMap__DARKLUA_TYPE_bX, start_position: Vector3, end_position: Vector3): boolean
 	const start_x, start_y, start_z = start_position.X, start_position.Y, start_position.Z
 	const dx = end_position.X - start_x
 	const dy = end_position.Y - start_y
@@ -63600,13 +63844,13 @@ if dx_path * dx_path + dy_path * dy_path + dz_path * dz_path < radius_sq then
 
 return false
 end
-end __DARKLUA_BUNDLE_MODULES.dt=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dt if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dt=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.du=function()local v=__DARKLUA_BUNDLE_MODULES.cache.du if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.du=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const RunService = __DARKLUA_BUNDLE_MODULES.a()
 .RunService
 
 return function<V>(
-	context: Context__DARKLUA_TYPE_bZ,
+	context: Context__DARKLUA_TYPE_b_,
 	bucket: { read [Vector3]: V? },
 	target: Vector3,
 	range_sq: number,
@@ -63660,18 +63904,18 @@ while not context.Cancelled and not context.Cancelled2 and bucket[target] do
 
 return true
 end
-end __DARKLUA_BUNDLE_MODULES.du=function()local v=__DARKLUA_BUNDLE_MODULES.cache.du if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.du=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.dv=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dv if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dv=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.ComboCoconut
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
-const Farm = __DARKLUA_BUNDLE_MODULES.du()
+const Farm = __DARKLUA_BUNDLE_MODULES.dv()
 
 Manager.Add("combo", function(context, background: boolean?)
 	if not next(Bucket) then
@@ -63728,7 +63972,7 @@ if not nearest then
 return Farm(context, Bucket, nearest, 64, background)
 end, true, { "Loot", "NoWait" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dv=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dv if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dv=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dw=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dw if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dw=v end return v.c end end do local function __modImpl()
 
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local settings = __DARKLUA_BUNDLE_MODULES.h().State
@@ -63736,7 +63980,7 @@ local Services = __DARKLUA_BUNDLE_MODULES.a()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
 local Lobs = __DARKLUA_BUNDLE_MODULES.w()
 local Quests = __DARKLUA_BUNDLE_MODULES.x()
-local Hit = __DARKLUA_BUNDLE_MODULES.dt()
+local Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 local module = Services.ReplicatedStorage:FindFirstChild"LobPath"
 local Path = if module then require(module) else nil
@@ -63797,11 +64041,11 @@ target = if important then choose(context, important) else nil
 	end
 	return true
 end
-end __DARKLUA_BUNDLE_MODULES.dw=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dw if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dw=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dx=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dx if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dx=v end return v.c end end do local function __modImpl()
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
-local Catch = __DARKLUA_BUNDLE_MODULES.dw()
+local Catch = __DARKLUA_BUNDLE_MODULES.dx()
 
 Manager.Add("lobs", function(context)
 	if not next(Items.Lob) then
@@ -63815,7 +64059,7 @@ Config.OnChange("lobs", function(enabled)
 	if not enabled then table.clear(Items.Lob) end
 end)
 return true
-end __DARKLUA_BUNDLE_MODULES.dx=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dx if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dx=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dy=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dy if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dy=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
@@ -63906,9 +64150,9 @@ State.SprinklersField = field
 	return true
 end, true, { "ComboField", "Loot", "IgnoreSprinklers" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dy=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dy if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dy=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dz=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dz if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dz=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
-const Materials = __DARKLUA_BUNDLE_MODULES.ba()
+const Materials = __DARKLUA_BUNDLE_MODULES.bc()
 .Run
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
@@ -63934,7 +64178,7 @@ refresh()
 Config.OnChange("materials", refresh)
 Config.Subscribe("quest_enabled", refresh)
 return nil
-end __DARKLUA_BUNDLE_MODULES.dz=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dz if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dz=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dA=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dA if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dA=v end return v.c end end do local function __modImpl()
 return function(pos: Vector3, origin: Vector3?, range: number?)
 	if origin and range then
 		const ox = pos.X - origin.X
@@ -63948,25 +64192,25 @@ if dist > range * range then
 
 return true
 end
-end __DARKLUA_BUNDLE_MODULES.dA=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dA if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dA=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dB=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dB if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dB=v end return v.c end end do local function __modImpl()
 
 local TOUCH = 4.25
 local PASS = 2
 local SPARE = 0.1
 
-local function travel(fromX: number, fromZ: number, target: Target__DARKLUA_TYPE_eO, speed: number): number
+local function travel(fromX: number, fromZ: number, target: Target__DARKLUA_TYPE_eQ, speed: number): number
 	local dx, dz = target.x - fromX, target.z - fromZ
 	return math.max(0, math.sqrt(dx * dx + dz * dz) - PASS) / math.max(1, speed)
 end
 
-local function reachable(x: number, z: number, target: Target__DARKLUA_TYPE_eO, speed: number): boolean
+local function reachable(x: number, z: number, target: Target__DARKLUA_TYPE_eQ, speed: number): boolean
 	return travel(x, z, target, speed) + SPARE < target.left
 end
 
-local function first(x: number, z: number, targets: { Target__DARKLUA_TYPE_eO }, speed: number): (Target__DARKLUA_TYPE_eO?, number)
-	local bestCount, bestTime ,best: Target__DARKLUA_TYPE_eO?= 0, math.huge
-	local used: { [Target__DARKLUA_TYPE_eO]: boolean } = {}
-	local function search(px: number, pz: number, time: number, count: number, start: Target__DARKLUA_TYPE_eO?)
+local function first(x: number, z: number, targets: { Target__DARKLUA_TYPE_eQ }, speed: number): (Target__DARKLUA_TYPE_eQ?, number)
+	local bestCount, bestTime ,best: Target__DARKLUA_TYPE_eQ?= 0, math.huge
+	local used: { [Target__DARKLUA_TYPE_eQ]: boolean } = {}
+	local function search(px: number, pz: number, time: number, count: number, start: Target__DARKLUA_TYPE_eQ?)
 		if count > bestCount or (count == bestCount and count > 0 and time < bestTime) then
 			best, bestCount, bestTime = start, count, time
 		end
@@ -63986,15 +64230,15 @@ if count >= 4 then return end
 end
 
 return { First = first, Reachable = reachable, Pass = PASS, Touch = TOUCH }
-end __DARKLUA_BUNDLE_MODULES.dB=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dB if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dB=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dC=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dC if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dC=v end return v.c end end do local function __modImpl()
 
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
-local Route = __DARKLUA_BUNDLE_MODULES.dB()
-local Hit = __DARKLUA_BUNDLE_MODULES.dt()
+local Route = __DARKLUA_BUNDLE_MODULES.dC()
+local Hit = __DARKLUA_BUNDLE_MODULES.du()
 local Skirt = __DARKLUA_BUNDLE_MODULES.aC()
-local CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
+local CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
 local PreRender = __DARKLUA_BUNDLE_MODULES.a()
 .RunService.PreRender
 
@@ -64007,7 +64251,7 @@ local CONFIRM = 0.4
 
 local passed: { [number]: number } = {}
 
-local function open(options: Options__DARKLUA_TYPE_eP): { Target__DARKLUA_TYPE_eO}
+local function open(options: Options__DARKLUA_TYPE_eR): { Target__DARKLUA_TYPE_eQ}
 	local now = os.clock()
 	local root = State.Root.Position
 	local list = {}
@@ -64049,7 +64293,7 @@ local function stopped(): boolean
 	return Context.Cancelled == true or Context.Cancelled2 == true or State.Humanoid.Health <= 0
 end
 
-return function(options: Options__DARKLUA_TYPE_eP): (boolean, number?)
+return function(options: Options__DARKLUA_TYPE_eR): (boolean, number?)
 	State.Steer = nil
 
 Context.Priority = Manager.Priorities.preciseavoid
@@ -64085,7 +64329,7 @@ local id = choice.id
 	end
 	return false, last
 end
-end __DARKLUA_BUNDLE_MODULES.dC=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dC if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dC=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dD=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dD if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dD=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -64093,15 +64337,15 @@ const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Flame
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const Walk = __DARKLUA_BUNDLE_MODULES.dC()
-const Reachable = __DARKLUA_BUNDLE_MODULES.dB()
+const Walk = __DARKLUA_BUNDLE_MODULES.dD()
+const Reachable = __DARKLUA_BUNDLE_MODULES.dC()
 .Reachable
 
 const RANGE = 15
@@ -64257,7 +64501,7 @@ if
 return if best_pos then FarmParticle(best_pos, 5) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dD=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dD if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dD=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dE=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dE if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dE=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -64265,7 +64509,7 @@ const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Precise
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
@@ -64354,7 +64598,7 @@ WaitWhile(function()
 return true
 end, true, { "Avoid", "Loot", "Range", "Origin" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dE=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dE if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dE=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.dF=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dF if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dF=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
@@ -64366,12 +64610,12 @@ const Collected = Items.PreciseCollected
 const Group = Items.PreciseGroup
 const Bucket = Items.Precise
 
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
-const Reachable = __DARKLUA_BUNDLE_MODULES.dB()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
+const Reachable = __DARKLUA_BUNDLE_MODULES.dC()
 .Reachable
 const Skirt = __DARKLUA_BUNDLE_MODULES.aC()
-const Steer = __DARKLUA_BUNDLE_MODULES.cD()
+const Steer = __DARKLUA_BUNDLE_MODULES.cE()
 
 const function wait_in_middle(context): boolean
 	const center, size = State.FieldPosition, State.FieldSize
@@ -64518,7 +64762,7 @@ if id and nearest_action and nearest then
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dF=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dF if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dF=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.dG=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dG if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dG=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
@@ -64542,19 +64786,19 @@ for _, entry in Manager.Fallback do
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dG=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dG if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dG=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dH=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dH if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dH=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 const State = __DARKLUA_BUNDLE_MODULES.f()
-const Farm = __DARKLUA_BUNDLE_MODULES.du()
+const Farm = __DARKLUA_BUNDLE_MODULES.dv()
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const function distance(from: Vector3, to: Vector3): number
 	const dx, dz = to.X - from.X, to.Z - from.Z
 	return math.sqrt(dx * dx + dz * dz)
 end
 
-const function can_arrive(target: Target__DARKLUA_TYPE_eQ, arrival: number, background: boolean?): boolean
+const function can_arrive(target: Target__DARKLUA_TYPE_eS, arrival: number, background: boolean?): boolean
 	return arrival < target.ArriveTime and (not background or target.EndTime - arrival <= 1)
 end
 
@@ -64563,8 +64807,8 @@ const function better_route(catches: number, finish: number, other_catches: numb
 end
 
 return function(
-	context: Context__DARKLUA_TYPE_bZ,
-	bucket: { [Vector3]: ShowerData__DARKLUA_TYPE_an? },
+	context: Context__DARKLUA_TYPE_b_,
+	bucket: { [Vector3]: ShowerData__DARKLUA_TYPE_ao? },
 	field: string,
 	fall_dur: number,
 	range_sq: number,
@@ -64580,7 +64824,7 @@ while not context.Cancelled and not context.Cancelled2 do
 
 const now = os.clock()
 		const avoid = context.Avoid
-		const targets: { Target__DARKLUA_TYPE_eQ } = {}
+		const targets: { Target__DARKLUA_TYPE_eS } = {}
 
 for pos, data in bucket do
 			const arrive_time = math.min(data.Start + fall_dur, data.End)
@@ -64593,7 +64837,7 @@ if GetField(pos, data, bucket, pos) == field then
 			end
 		end
 
-table.sort(targets, function(a: Target__DARKLUA_TYPE_eQ, b: Target__DARKLUA_TYPE_eQ)
+table.sort(targets, function(a: Target__DARKLUA_TYPE_eS, b: Target__DARKLUA_TYPE_eS)
 			return a.EndTime < b.EndTime
 		end)
 
@@ -64684,12 +64928,12 @@ if not Farm(context, bucket, best_pos, range_sq, background) then
 
 return true
 end
-end __DARKLUA_BUNDLE_MODULES.dH=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dH if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dH=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dI=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dI if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dI=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Shower
-const Route = __DARKLUA_BUNDLE_MODULES.dH()
+const Route = __DARKLUA_BUNDLE_MODULES.dI()
 
 Manager.Add("showers", function(context, background: boolean?)
 	if not next(Bucket) then
@@ -64703,13 +64947,13 @@ const field = State.FieldName
 return Route(context, Bucket, field, 1.75, 25, true, background)
 end, true, { "Loot", "NoWait" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dI=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dI if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dI=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dJ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dJ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dJ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const SPACING = 3
 const BOUNDARY_DIST_SQUARED = (SPACING * 2) ^ 2
 const FLOOR_OFFSET = 1
 
-const function connect_waypoints(connections: Connections__DARKLUA_TYPE_aV, serial1: number, serial2: number)
+const function connect_waypoints(connections: Connections__DARKLUA_TYPE_aW, serial1: number, serial2: number)
 	connections[serial1][serial2] = ""
 	connections[serial2][serial1] = ""
 end
@@ -64721,7 +64965,7 @@ const function get_axis_bounds(center: number, size: number): (number, number)
 	return start, steps + 1
 end
 
-const function hit(zones: { AvoidZone__DARKLUA_TYPE_eR }, point: Vector3): boolean
+const function hit(zones: { AvoidZone__DARKLUA_TYPE_eT }, point: Vector3): boolean
 	const px, py, pz = point.X, point.Y, point.Z
 
 for _, zone in zones do
@@ -64737,16 +64981,16 @@ if dx * dx + dy * dy + dz * dz < zone.RadiusSquared then
 return false
 end
 
-return function(field_pos: Vector3, field_size: Vector3, avoid: AvoidMap__DARKLUA_TYPE_bW?)
+return function(field_pos: Vector3, field_size: Vector3, avoid: AvoidMap__DARKLUA_TYPE_bX?)
 	const start_x, cols = get_axis_bounds(field_pos.X, field_size.X)
 	const start_z, rows = get_axis_bounds(field_pos.Z, field_size.Z)
 	const floor_y = math.floor(field_pos.Y - field_size.Y * 0.5 + FLOOR_OFFSET)
 
-const waypoints: Waypoints__DARKLUA_TYPE_aW= {}
-	const connections: Connections__DARKLUA_TYPE_aV= {}
+const waypoints: Waypoints__DARKLUA_TYPE_aX= {}
+	const connections: Connections__DARKLUA_TYPE_aW= {}
 
 const grid: { { number? } } = {}
-	const avoid_zones: { AvoidZone__DARKLUA_TYPE_eR } = {}
+	const avoid_zones: { AvoidZone__DARKLUA_TYPE_eT } = {}
 
 if avoid then
 		for target, radius in avoid do
@@ -64867,13 +65111,13 @@ if dx * dx + dy * dy + dz * dz < BOUNDARY_DIST_SQUARED then
 
 return waypoints, connections
 end
-end __DARKLUA_BUNDLE_MODULES.dJ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dJ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dJ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dK=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dK if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dK=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const GenerateMesh = __DARKLUA_BUNDLE_MODULES.dJ()
+const GenerateMesh = __DARKLUA_BUNDLE_MODULES.dK()
 
-local cached: CachedMesh__DARKLUA_TYPE_eS?
+local cached: CachedMesh__DARKLUA_TYPE_eU?
 
-const function matches(mesh: CachedMesh__DARKLUA_TYPE_eS, field_pos: Vector3, field_size: Vector3, avoid: AvoidMap__DARKLUA_TYPE_bW?): boolean
+const function matches(mesh: CachedMesh__DARKLUA_TYPE_eU, field_pos: Vector3, field_size: Vector3, avoid: AvoidMap__DARKLUA_TYPE_bX?): boolean
 	if mesh.FieldPosition ~= field_pos or mesh.FieldSize ~= field_size then
 		return false
 	end
@@ -64896,7 +65140,7 @@ if
 return count == mesh.AvoidCount
 end
 
-return function(field_pos: Vector3, field_size: Vector3, avoid: AvoidMap__DARKLUA_TYPE_bW?): CachedMesh__DARKLUA_TYPE_eS
+return function(field_pos: Vector3, field_size: Vector3, avoid: AvoidMap__DARKLUA_TYPE_bX?): CachedMesh__DARKLUA_TYPE_eU
 	const old = cached
 	if old and matches(old, field_pos, field_size, avoid) then
 		return old
@@ -64921,7 +65165,7 @@ for id in waypoints do
 		table.insert(point_ids, id)
 	end
 
-const mesh: CachedMesh__DARKLUA_TYPE_eS = {
+const mesh: CachedMesh__DARKLUA_TYPE_eU = {
 		FieldPosition = field_pos,
 		FieldSize = field_size,
 		Avoid = if avoid then table.clone(avoid) else {},
@@ -64935,19 +65179,19 @@ const mesh: CachedMesh__DARKLUA_TYPE_eS = {
 cached = mesh
 	return mesh
 end
-end __DARKLUA_BUNDLE_MODULES.dK=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dK if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dK=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dL=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dL if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dL=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const Walk = __DARKLUA_BUNDLE_MODULES.dC()
+const Walk = __DARKLUA_BUNDLE_MODULES.dD()
 
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Precise
 const Collected = Items.PreciseCollected
 
-const GetMesh = __DARKLUA_BUNDLE_MODULES.dK()
+const GetMesh = __DARKLUA_BUNDLE_MODULES.dL()
 const GetPath = __DARKLUA_BUNDLE_MODULES.aB().GetPath
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
@@ -65037,7 +65281,7 @@ context.Priority = Manager.Priorities.preciseavoid
 return last == nil
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dL=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dL if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dL=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dM=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dM if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dM=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -65045,7 +65289,7 @@ const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.DupedSmiley
 
 const Config = __DARKLUA_BUNDLE_MODULES.h()
-const Smiley = __DARKLUA_BUNDLE_MODULES.bf()
+const Smiley = __DARKLUA_BUNDLE_MODULES.bh()
 const BearMorphIcons = __DARKLUA_BUNDLE_MODULES.N()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
@@ -65053,8 +65297,8 @@ const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const RunService = Services.RunService
@@ -65198,7 +65442,7 @@ while
 return not context.Cancelled and not context.Cancelled2
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dM=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dM if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dM=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dN=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dN if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dN=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -65210,8 +65454,8 @@ const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const RunService = Services.RunService
@@ -65292,15 +65536,15 @@ while
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dN=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dN if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dN=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.dO=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dO if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dO=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().Values
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Field
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 Manager.Add("petals", function(context)
 	const field_name = State.FieldName
@@ -65349,19 +65593,19 @@ id = pos
 return if nearest and id then FarmParticle(nearest, 5, bucket, id, true) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dO=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dO if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dO=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dP=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dP if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dP=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.DupedTokens
-const Tokens = __DARKLUA_BUNDLE_MODULES.a5()
+const Tokens = __DARKLUA_BUNDLE_MODULES.a7()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const RunService = Services.RunService
@@ -65444,14 +65688,14 @@ while
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dP=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dP if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dP=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dQ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dQ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dQ=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Coconut
 
-const Route = __DARKLUA_BUNDLE_MODULES.dH()
+const Route = __DARKLUA_BUNDLE_MODULES.dI()
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const CoreStats = Services.LocalPlayer.CoreStats
@@ -65486,13 +65730,13 @@ return Route(
 	)
 end, true, { "Loot", "NoWait" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dQ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dQ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dQ=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dR=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dR if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dR=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Field
@@ -65548,13 +65792,13 @@ end, true, { "IgnorePrio" })
 
 Manager.EnabledTasks.tokenlink = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.dR=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dR if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dR=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dS=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dS if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dS=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 const GetBuffTile = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffTile
 
@@ -65696,13 +65940,13 @@ end, true, { "IgnorePrio" })
 
 Manager.EnabledTasks.prioritytoken = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.dS=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dS if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dS=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.dT=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dT if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dT=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Cloud
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
@@ -65761,7 +66005,7 @@ id = i
 return if nearest and id then FarmParticle(nearest, 8, Bucket, id, nil, nil, true, true) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dT=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dT if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dT=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dU=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dU if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dU=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -65773,7 +66017,7 @@ const ConfigValues = Config.Values
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const function get_bloom_prio(petals: { string }?): number?
 	if not petals or #petals == 0 then
@@ -65856,13 +66100,13 @@ if nearest then
 return true
 end, true, { "Avoid", "Loot", "Range", "Origin" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dU=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dU if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dU=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dV=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Fuzzbomb
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
@@ -65909,7 +66153,7 @@ id = i
 return if nearest and id then FarmParticle(nearest, 2, Bucket, id, true, nil, true) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dV=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dW=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -65921,8 +66165,8 @@ const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 Manager.Add("bubbles", function(context)
 	if not next(Bucket) then
@@ -65973,15 +66217,15 @@ id = i
 return if nearest and id then FarmParticle(nearest, 8.5, Bucket, id, true) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dW=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.dX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dX=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Flame
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
@@ -66069,7 +66313,7 @@ if
 return if best_pos then FarmParticle(best_pos, 5) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dX=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dY=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -66083,10 +66327,10 @@ const Marks = Items.Mark
 const BALLOON_RADIUS = 10
 const CHECK_INTERVAL = 0.25
 
-local active_zones: { Zone__DARKLUA_TYPE_eT }?
+local active_zones: { Zone__DARKLUA_TYPE_eV }?
 local next_check = 0
 
-const function get_min_dist_sq(origin: Vector3, group: { Zone__DARKLUA_TYPE_eT }): number
+const function get_min_dist_sq(origin: Vector3, group: { Zone__DARKLUA_TYPE_eV }): number
 	local min_dist = math.huge
 	const ox = origin.X
 	const oz = origin.Z
@@ -66104,7 +66348,7 @@ if distance < min_dist then
 return min_dist
 end
 
-const function add_zone(zone_data: ZoneData__DARKLUA_TYPE_eU, pos: Vector3, radius: number)
+const function add_zone(zone_data: ZoneData__DARKLUA_TYPE_eW, pos: Vector3, radius: number)
 	const index = zone_data.count + 1
 	zone_data.count = index
 	zone_data.x[index] = pos.X
@@ -66113,7 +66357,7 @@ const function add_zone(zone_data: ZoneData__DARKLUA_TYPE_eU, pos: Vector3, radi
 	zone_data.counts[index] = 1
 end
 
-const function collect_zones(field: string): ZoneData__DARKLUA_TYPE_eU
+const function collect_zones(field: string): ZoneData__DARKLUA_TYPE_eW
 	const zone_data = {
 		x = {},
 		z = {},
@@ -66143,7 +66387,7 @@ if StateConfig.marks then
 return zone_data
 end
 
-const function build_group(zone_data: ZoneData__DARKLUA_TYPE_eU, center_index: number, expected_count: number): { Zone__DARKLUA_TYPE_eT }
+const function build_group(zone_data: ZoneData__DARKLUA_TYPE_eW, center_index: number, expected_count: number): { Zone__DARKLUA_TYPE_eV }
 	const x, z, r = zone_data.x, zone_data.z, zone_data.r
 	const center_x = x[center_index]
 	const center_z = z[center_index]
@@ -66179,7 +66423,7 @@ if distance < radius_sum * radius_sum then
 return group
 end
 
-const function find_best_overlap(zone_data: ZoneData__DARKLUA_TYPE_eU): { Zone__DARKLUA_TYPE_eT }?
+const function find_best_overlap(zone_data: ZoneData__DARKLUA_TYPE_eW): { Zone__DARKLUA_TYPE_eV }?
 	const total_zones = zone_data.count
 	if total_zones == 0 then
 		return nil
@@ -66291,30 +66535,30 @@ active_zones = find_best_overlap(collect_zones(field))
 end, true, { "Loot" })
 
 return CheckOverlap
-end __DARKLUA_BUNDLE_MODULES.dY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dY=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dZ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
-const CheckOverlap = __DARKLUA_BUNDLE_MODULES.dY()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
+const CheckOverlap = __DARKLUA_BUNDLE_MODULES.dZ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Field
 const TokensIdMap = Items.TokensIdMap
 
 const function get_token(
-	context: Context__DARKLUA_TYPE_bZ,
-	field: FieldBucket__DARKLUA_TYPE_aR,
+	context: Context__DARKLUA_TYPE_b_,
+	field: FieldBucket__DARKLUA_TYPE_aS,
 	nearestd: number?,
 	start_pos: Vector3,
 	speed: number,
 	now: number
-): (TokenBucket__DARKLUA_TYPE_aP?, number?, Vector3?, number?)
-	local id_bucket: TokenBucket__DARKLUA_TYPE_aP?
+): (TokenBucket__DARKLUA_TYPE_aQ?, number?, Vector3?, number?)
+	local id_bucket: TokenBucket__DARKLUA_TYPE_aQ?
 	local id, nearest
 
 if context.Loot2 or not context.Loot and (StateConfig.honey_tokens or (context.QuestTokens and context.QuestTokens.Honey)) then
@@ -66501,7 +66745,7 @@ end, true)
 
 Manager.EnabledTasks.token = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.dZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dZ=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.d_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d_=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -66512,11 +66756,11 @@ const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 const RunService = __DARKLUA_BUNDLE_MODULES.a()
 .RunService
 
-const CheckOverlap = __DARKLUA_BUNDLE_MODULES.dY()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
+const CheckOverlap = __DARKLUA_BUNDLE_MODULES.dZ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const Hit = __DARKLUA_BUNDLE_MODULES.dt()
+const Hit = __DARKLUA_BUNDLE_MODULES.du()
 
 Manager.Add("leaves", function(context)
 	if not next(Bucket) then
@@ -66574,15 +66818,15 @@ while not context.Cancelled and not context.Cancelled2 and id and Bucket[id] do
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.d_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d_=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.d0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d0=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
-const CheckOverlap = __DARKLUA_BUNDLE_MODULES.dY()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dA()
+const CheckOverlap = __DARKLUA_BUNDLE_MODULES.dZ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.dB()
 const WaitWhile = __DARKLUA_BUNDLE_MODULES.a()
 .WaitWhile
 
-const GetMesh = __DARKLUA_BUNDLE_MODULES.dK()
+const GetMesh = __DARKLUA_BUNDLE_MODULES.dL()
 const GetPath = __DARKLUA_BUNDLE_MODULES.aB().GetPath
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 
@@ -66671,9 +66915,9 @@ end, true, { "IgnoreFlower" })
 
 Manager.EnabledTasks.flower = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.d0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d0=v end return v.c end end do local function __modImpl()local Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.d1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d1=v end return v.c end end do local function __modImpl()local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
-local Catch = __DARKLUA_BUNDLE_MODULES.dw()
+local Catch = __DARKLUA_BUNDLE_MODULES.dx()
 
 Manager.Add("lobs_near", function(context)
 	if not next(Items.Lob) then
@@ -66683,13 +66927,13 @@ Manager.Add("lobs_near", function(context)
 	return Catch(context, false)
 end, true, {"Loot", "NoWait"}, assert(Manager.Priorities.prioritytoken) + 1)
 return true
-end __DARKLUA_BUNDLE_MODULES.d1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d1=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.d2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d2=v end return v.c end end do local function __modImpl()
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
 local Field = __DARKLUA_BUNDLE_MODULES.i()
-local Windy = __DARKLUA_BUNDLE_MODULES.cK()
-local AvoidContext = __DARKLUA_BUNDLE_MODULES.dm()
+local Windy = __DARKLUA_BUNDLE_MODULES.cL()
+local AvoidContext = __DARKLUA_BUNDLE_MODULES.dn()
 
 local RADIUS = 13
 local RANGE = 32
@@ -66714,57 +66958,56 @@ Manager.Add("avoidwindy", function(context)
 	return true
 end, true, {"IgnoreField"}, assert(Manager.Priorities.avoidvicious) + 1)
 return true
-end __DARKLUA_BUNDLE_MODULES.d2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d2=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.cm()
-__DARKLUA_BUNDLE_MODULES.cn()
+end __DARKLUA_BUNDLE_MODULES.d3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d3=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.cn()
 __DARKLUA_BUNDLE_MODULES.co()
-__DARKLUA_BUNDLE_MODULES.cs()
+__DARKLUA_BUNDLE_MODULES.cp()
 __DARKLUA_BUNDLE_MODULES.ct()
 __DARKLUA_BUNDLE_MODULES.cu()
 __DARKLUA_BUNDLE_MODULES.cv()
-__DARKLUA_BUNDLE_MODULES.cx()
+__DARKLUA_BUNDLE_MODULES.cw()
 __DARKLUA_BUNDLE_MODULES.cy()
-__DARKLUA_BUNDLE_MODULES.cA()
-__DARKLUA_BUNDLE_MODULES.cC()
-__DARKLUA_BUNDLE_MODULES.z()__DARKLUA_BUNDLE_MODULES.cF()
-__DARKLUA_BUNDLE_MODULES.cH()
-__DARKLUA_BUNDLE_MODULES.cJ()
-__DARKLUA_BUNDLE_MODULES.cL()
+__DARKLUA_BUNDLE_MODULES.cz()
+__DARKLUA_BUNDLE_MODULES.cB()
+__DARKLUA_BUNDLE_MODULES.cD()
+__DARKLUA_BUNDLE_MODULES.z()__DARKLUA_BUNDLE_MODULES.cG()
+__DARKLUA_BUNDLE_MODULES.cI()
+__DARKLUA_BUNDLE_MODULES.cK()
 __DARKLUA_BUNDLE_MODULES.cM()
 __DARKLUA_BUNDLE_MODULES.cN()
 __DARKLUA_BUNDLE_MODULES.cO()
 __DARKLUA_BUNDLE_MODULES.cP()
 __DARKLUA_BUNDLE_MODULES.cQ()
-__DARKLUA_BUNDLE_MODULES.cS()
-__DARKLUA_BUNDLE_MODULES.cU()
-__DARKLUA_BUNDLE_MODULES.cZ()
-__DARKLUA_BUNDLE_MODULES.c0()
-__DARKLUA_BUNDLE_MODULES.c2()
-__DARKLUA_BUNDLE_MODULES.c4()
-__DARKLUA_BUNDLE_MODULES.c6()
-__DARKLUA_BUNDLE_MODULES.c8()
-__DARKLUA_BUNDLE_MODULES.da()
+__DARKLUA_BUNDLE_MODULES.cR()
+__DARKLUA_BUNDLE_MODULES.cT()
+__DARKLUA_BUNDLE_MODULES.cV()
+__DARKLUA_BUNDLE_MODULES.c_()
+__DARKLUA_BUNDLE_MODULES.c1()
+__DARKLUA_BUNDLE_MODULES.c3()
+__DARKLUA_BUNDLE_MODULES.c5()
+__DARKLUA_BUNDLE_MODULES.c7()
+__DARKLUA_BUNDLE_MODULES.c9()
 __DARKLUA_BUNDLE_MODULES.db()
 __DARKLUA_BUNDLE_MODULES.dc()
-__DARKLUA_BUNDLE_MODULES.de()
-__DARKLUA_BUNDLE_MODULES.dh()
-__DARKLUA_BUNDLE_MODULES.dj()
+__DARKLUA_BUNDLE_MODULES.dd()
+__DARKLUA_BUNDLE_MODULES.df()
+__DARKLUA_BUNDLE_MODULES.di()
 __DARKLUA_BUNDLE_MODULES.dk()
 __DARKLUA_BUNDLE_MODULES.dl()
-__DARKLUA_BUNDLE_MODULES.dn()
+__DARKLUA_BUNDLE_MODULES.dm()
 __DARKLUA_BUNDLE_MODULES.dp()
 __DARKLUA_BUNDLE_MODULES.dq()
 __DARKLUA_BUNDLE_MODULES.dr()
 __DARKLUA_BUNDLE_MODULES.ds()
-__DARKLUA_BUNDLE_MODULES.dv()
-__DARKLUA_BUNDLE_MODULES.dx()
+__DARKLUA_BUNDLE_MODULES.dt()
+__DARKLUA_BUNDLE_MODULES.dw()
 __DARKLUA_BUNDLE_MODULES.dy()
 __DARKLUA_BUNDLE_MODULES.dz()
-__DARKLUA_BUNDLE_MODULES.dD()
+__DARKLUA_BUNDLE_MODULES.dA()
 __DARKLUA_BUNDLE_MODULES.dE()
 __DARKLUA_BUNDLE_MODULES.dF()
 __DARKLUA_BUNDLE_MODULES.dG()
-__DARKLUA_BUNDLE_MODULES.dI()
-__DARKLUA_BUNDLE_MODULES.dL()
+__DARKLUA_BUNDLE_MODULES.dH()
+__DARKLUA_BUNDLE_MODULES.dJ()
 __DARKLUA_BUNDLE_MODULES.dM()
 __DARKLUA_BUNDLE_MODULES.dN()
 __DARKLUA_BUNDLE_MODULES.dO()
@@ -66783,9 +67026,10 @@ __DARKLUA_BUNDLE_MODULES.d_()
 __DARKLUA_BUNDLE_MODULES.d0()
 __DARKLUA_BUNDLE_MODULES.d1()
 __DARKLUA_BUNDLE_MODULES.d2()
+__DARKLUA_BUNDLE_MODULES.d3()
 
 return true
-end __DARKLUA_BUNDLE_MODULES.d3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d3=v end return v.c end end end
+end __DARKLUA_BUNDLE_MODULES.d4=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d4 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d4=v end return v.c end end end
 
 while not game:IsLoaded() do
 	task.wait()
@@ -66810,13 +67054,13 @@ const ok, loaded = xpcall(function()
 		return
 	end
 
-const LibraryConfigActions = __DARKLUA_BUNDLE_MODULES.bu()
+const LibraryConfigActions = __DARKLUA_BUNDLE_MODULES.bw()
 __DARKLUA_BUNDLE_MODULES.i().Load()
 
-const ConfigSchema = __DARKLUA_BUNDLE_MODULES.bI()
+const ConfigSchema = __DARKLUA_BUNDLE_MODULES.bK()
 	const Config = __DARKLUA_BUNDLE_MODULES.h()
 Config.GenerateDefaults(ConfigSchema)
-	Config.GenerateDefaults(__DARKLUA_BUNDLE_MODULES.bs()
+	Config.GenerateDefaults(__DARKLUA_BUNDLE_MODULES.bu()
 .Schemas)
 	const LoadConfig = __DARKLUA_BUNDLE_MODULES.ae()
 .LoadConfig
@@ -66824,8 +67068,8 @@ __DARKLUA_BUNDLE_MODULES.ac()
 .LoadPlayerConfig(LoadConfig)
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
-	const Session = __DARKLUA_BUNDLE_MODULES.bJ().Data
-	const Timeline = __DARKLUA_BUNDLE_MODULES.bK().Slots
+	const Session = __DARKLUA_BUNDLE_MODULES.bL().Data
+	const Timeline = __DARKLUA_BUNDLE_MODULES.bM().Slots
 	const carry = _G.rexCarry
 	_G.rexCarry = nil
 	if carry and carry.Config ~= State.ActiveConfig and LoadConfig(carry.Config) then
@@ -66836,8 +67080,8 @@ const State = __DARKLUA_BUNDLE_MODULES.f()
 		task.spawn(run)
 	end
 
-const Title = __DARKLUA_BUNDLE_MODULES.bL()
-	const Library = __DARKLUA_BUNDLE_MODULES.b9()(Title)
+const Title = __DARKLUA_BUNDLE_MODULES.bN()
+	const Library = __DARKLUA_BUNDLE_MODULES.ca()(Title)
 	Library:Load(ConfigSchema)
 	LibraryConfigActions(Library)
 	return true
@@ -66850,9 +67094,9 @@ if not loaded then
 	return
 end
 
-const ClaimHive = __DARKLUA_BUNDLE_MODULES.ca()
+const ClaimHive = __DARKLUA_BUNDLE_MODULES.cb()
 ClaimHive()
-__DARKLUA_BUNDLE_MODULES.cl()
-__DARKLUA_BUNDLE_MODULES.d3()
-__DARKLUA_BUNDLE_MODULES.cw()
+__DARKLUA_BUNDLE_MODULES.cm()
+__DARKLUA_BUNDLE_MODULES.d4()
+__DARKLUA_BUNDLE_MODULES.cx()
 .Start()
