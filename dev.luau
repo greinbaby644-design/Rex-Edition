@@ -415,6 +415,21 @@ type StateConfig__DARKLUA_TYPE_e = {
 	printer: boolean,
 	printer_eggs: { [string]: boolean? },
 	prog: boolean,
+	prog_quests: boolean,
+	prog_level: boolean,
+	prog_npcs: { [string]: boolean? },
+	prog_rejoin: boolean,
+	prog_restart_file: string,
+	prog_slots: boolean,
+	prog_slots_target: number,
+	prog_fill: boolean,
+	prog_buy_eggs: boolean,
+	prog_queue_enabled: boolean,
+	prog_queue_pick: "Rake" | "Clippers" | "Magnet" | "Vacuum" | "Super-Scooper" | "Pulsar" | "Electro-Magnet" | "Scissors" | "Honey Dipper" | "Bubble Wand" | "Scythe" | "Golden Rake" | "Spark Staff" | "Porcelain Dipper" | "Petal Wand" | "Tide Popper" | "Dark Scythe" | "Gummyballer" | "Bubble Mask" | "Fire Mask" | "Honey Mask" | "Diamond Mask" | "Demon Mask" | "Gummy Mask" | "Jar" | "Backpack" | "Canister" | "Mega-Jug" | "Compressor" | "Elite Barrel" | "Port-O-Hive" | "Red Port-O-Hive" | "Blue Port-O-Hive" | "Porcelain Port-O-Hive" | "Coconut Canister" | "Helmet" | "Propeller Hat" | "Beekeeper's Mask" | "Belt Pocket" | "Belt Bag" | "Mondo Belt Bag" | "Honeycomb Belt" | "Petal Belt" | "Coconut Belt" | "Basic Boots" | "Hiking Boots" | "Beekeeper's Boots" | "Coconut Clogs" | "Gummy Boots" | "Brave Guard" | "Hasty Guard" | "Bomber Guard" | "Looker Guard" | "Blue Guard" | "Red Guard" | "Elite Blue Guard" | "Elite Red Guard" | "Bucko Guard" | "Riley Guard" | "Cobalt Guard" | "Crimson Guard" | "Parachute" | "Glider" | "Basic Sprinkler" | "Silver Soakers" | "Golden Gushers" | "Diamond Drenchers" | "The Supreme Saturator",
+	prog_queue: string,
+	prog_items: { [string]: boolean? },
+	prog_keep_honey: string,
+	prog_equip: boolean,
 	dapper: boolean,
 	dapper_slots: number,
 	bq_del: boolean,
@@ -530,6 +545,8 @@ type StateConfig__DARKLUA_TYPE_e = {
 	webhook_graph_url: string,
 	dashboard: boolean,
 	dashboard_key: string,
+	field_tween: boolean,
+	field_tween_speed: number,
 	cannon: boolean,
 	jump_shortcuts: boolean,
 	use_glider: boolean,
@@ -1442,6 +1459,7 @@ type Waypoint__DARKLUA_TYPE_a6 = {
 	read Position: Vector3,
 	read Label: string,
 	read Id: number?,
+	read FromId: number?,
 }
 
 type Path__DARKLUA_TYPE_a7 = { Waypoint__DARKLUA_TYPE_a6 }
@@ -3098,6 +3116,7 @@ Task1: Task__DARKLUA_TYPE_f?,
 
 Field: BasePart?,
 	FieldPosition: Vector3?,
+	RuneField: string?,
 	FieldName: string?,
 	FieldSize: Vector3?,
 
@@ -3404,6 +3423,7 @@ Task1: Task__DARKLUA_TYPE_f?,
 
 Field: BasePart?,
 	FieldPosition: Vector3?,
+	RuneField: string?,
 	FieldName: string?,
 	FieldSize: Vector3?,
 
@@ -3938,6 +3958,7 @@ type Waypoint__DARKLUA_TYPE_d0 = {
 	read Position: Vector3,
 	read Label: string,
 	read Id: number?,
+	read FromId: number?,
 }
 
 type Path__DARKLUA_TYPE_d1 = { Waypoint__DARKLUA_TYPE_d0 }
@@ -5652,6 +5673,13 @@ or string.find(npc, "Gummy Bear", 1, true) and StateConfig.quest_gummybear
 		or string.find(npc, "Bee Bear", 1, true) and StateConfig.quest_beebear
 end
 
+local function questEnabled(npc: string, repeatable: boolean, theme: string?)
+	if theme == "Xmas" then
+		return StateConfig.quest_xmas
+	end
+	return npc_enabled(npc, repeatable)
+end
+
 const function get_quest_type(task_info: QuestTask__DARKLUA_TYPE_bU): string?
 	if LobKind(task_info) then
 		return if StateConfig.quest_lobs then "Lob" else nil
@@ -5767,8 +5795,7 @@ local function readyToClaim()
 		if not quest or not quest.NPC or quest.Hidden then continue end
 		local npc = quest.NPC
 		local name = if npc:match"^Bee Bear %d+$"then "Bee Bear" else npc
-		if not selected[name] and not (fallback and npc_enabled(npc, quest.Repeatable)
-			and (quest.Theme ~= "Xmas" or StateConfig.quest_xmas)) then continue end
+		if not selected[name] and not (fallback and questEnabled(npc, quest.Repeatable, quest.Theme)) then continue end
 		local ok, done = pcall(completed, active, data, quest)
 		if ok and done then ready[name] = active.Name end
 	end
@@ -5796,8 +5823,7 @@ if
 			quest_data
 			and quest_data.NPC
 			and not quest_data.Hidden
-			and (StateConfig.quest_xmas and quest_data.Theme == "Xmas" or quest_data.Theme ~= "Xmas")
-			and npc_enabled(quest_data.NPC, quest_data.Repeatable)
+			and questEnabled(quest_data.NPC, quest_data.Repeatable, quest_data.Theme)
 		then
 			order[quest_data.NPC] = order[quest_data.NPC] or index
 			local tasks = quest_data.Tasks
@@ -6556,7 +6582,7 @@ pos = root.Position
 return false
 end
 
-local function Recover(character: Model, humanoid: Humanoid, root: BasePart, target: Vector3, side: number): boolean
+local function Recover(character: Model, humanoid: Humanoid, root: BasePart, target: Vector3, side: number, jumpAfter: boolean?): boolean
 	if character ~= State.Character or Stopped(humanoid) or not WaitUntilLanded(character, humanoid) then
 		return false
 	end
@@ -6571,7 +6597,7 @@ local function Recover(character: Model, humanoid: Humanoid, root: BasePart, tar
 		elapsed += PreRender:Wait()
 	end
 	if Stopped(humanoid) or character ~= State.Character then return false end
-	if not InAir(character, humanoid) then
+	if jumpAfter ~= false and not InAir(character, humanoid) then
 		Jump()
 		if not MoveTowardFor(humanoid, root, target, 0.25) then return false end
 	end
@@ -9221,10 +9247,9 @@ const parent = node.Parent
 const point = {
 			Position = waypoints[serial],
 			Label = node.Label,
+			Id = serial,
+			FromId = parent,
 		}
-do
-point.Id = serial
-end
 
 serial = parent
 		node = nodes[serial]
@@ -43120,6 +43145,8 @@ const JumpLinks = __DARKLUA_BUNDLE_MODULES.az() :: Connections__DARKLUA_TYPE_d2
 local cannon_enabled = false
 local jump_enabled = false
 local fieldRetryAt = 0
+local failedEdges: {[number]: {[number]: number}} = {}
+local FAILED_EDGE_SECONDS = 90
 const transportLabels: {[string]: boolean} = {}
 for _, links in CannonLinks do
 	for _, label in links do
@@ -43162,7 +43189,26 @@ const use_jump = jump_shortcuts == true
 
 const waypoints = custom_waypoints or Waypoints
 	const connections = custom_connections or Connections
-	const blocked = if not custom_connections then Blocked(EdgeRules, NodeRules) else nil
+	local blocked = if not custom_connections then Blocked(EdgeRules, NodeRules) else nil
+	if not custom_connections then
+		local edges = if blocked and blocked.Edges then blocked.Edges else {}
+		local now = os.clock()
+		for from, row in failedEdges do
+			for to, expires in row do
+				if expires <= now then
+					row[to] = nil
+				else
+					edges[from] = edges[from] or {}
+					edges[from][to] = true
+				end
+			end
+			if not next(row) then failedEdges[from] = nil end
+		end
+		if next(edges) then
+			blocked = blocked or {}
+			blocked.Edges = edges
+		end
+	end
 
 const from, to = FindNodes(start, destination, waypoints, blocked and blocked.Nodes)
 	if not from or not to then return nil end
@@ -43177,7 +43223,7 @@ const cannon_links = if cannon and not custom_connections then CannonLinks else 
 return Search(waypoints, connections, from, to, start, destination, cannon_links, blocked, start_blocked, fieldTrip)
 end
 
-local function follow(waypoint: Vector3, name: string?, waypoints: Path__DARKLUA_TYPE_d1?, fieldTrip: boolean?): (boolean, Vector3?)
+local function follow(waypoint: Vector3, name: string?, waypoints: Path__DARKLUA_TYPE_d1?, fieldTrip: boolean?): (boolean, Vector3?, number?, number?)
 	const character = State.Character
 	const humanoid = State.Humanoid
 	const root = State.Root
@@ -43202,6 +43248,8 @@ const draw_route = if StateConfig.dev_draw_paths
 const overlay = if draw_route then draw_route.Draw(root.Position, path) else nil
 	local success = true
 	local stalledAt: Vector3?
+	local failedFrom: number?
+	local failedTo: number?
 	local resume = 1
 
 for i, point in path do
@@ -43231,6 +43279,9 @@ if label ~= "" and not should_jump then
 					fieldRetryAt = os.clock() + 30
 				end
 				success = false
+				if not Stopped(humanoid) then
+					stalledAt, failedFrom, failedTo = point.Position, point.FromId, point.Id
+				end
 				break
 			end
 		else
@@ -43260,8 +43311,9 @@ if distance > 16 or math.abs(start_y - target.Y) > 2 then
 			end
 
 const next_point = path[i + 1]
-			if not WalkTo(humanoid, root, target, 4, false, next_point and next_point.Position, start_y) then
+			if not WalkTo(humanoid, root, target, 4, should_jump, next_point and next_point.Position, start_y) then
 				stalledAt = target
+				failedFrom, failedTo = point.FromId, point.Id
 				success = false
 				break
 			end
@@ -43273,15 +43325,20 @@ humanoid:Move(Vector3.zero, false)
 if draw_route then
 		draw_route.Clear(overlay)
 	end
-	return success, stalledAt
+	return success, stalledAt, failedFrom, failedTo
 end
 
 local function Pathfind(waypoint: Vector3, name: string?, waypoints: Path__DARKLUA_TYPE_d1?, fieldTrip: boolean?): boolean
 	local character, humanoid, root = State.Character, State.Humanoid, State.Root
-	for attempt = 1, 3 do
-		local ok, target = follow(waypoint, name, waypoints, fieldTrip)
-		if ok or not target or attempt == 3 or Stopped(humanoid) then return ok end
-		if not Walk.Recover(character, humanoid, root, target, if attempt == 1 then 1 else -1) then return false end
+	for attempt = 1, 4 do
+		local ok, target, from, to = follow(waypoint, name, waypoints, fieldTrip)
+		if ok or not target or Stopped(humanoid) then return ok end
+		if from and to and Connections[from] and Connections[from][to] then
+			failedEdges[from] = failedEdges[from] or {}
+			failedEdges[from][to] = os.clock() + FAILED_EDGE_SECONDS
+		end
+		if attempt == 4 then return false end
+		if not Walk.Recover(character, humanoid, root, target, if attempt % 2 == 1 then 1 else -1, not (from and to)) then return false end
 
 waypoints = nil
 	end
@@ -47024,10 +47081,10 @@ local Picture = __DARKLUA_BUNDLE_MODULES.a0()
 local Player = Services.LocalPlayer
 local NEAR = 70
 local SWITCH = "hive_combos_show"
-local GREEN = Color3.fromRGB(80, 230, 110)
-local GOLD = Color3.fromRGB(255, 214, 90)
-local GREY = Color3.fromRGB(200, 200, 200)
-local RED = Color3.fromRGB(255, 95, 85)
+local GREEN = Color3.fromRGB(163, 195, 164)
+local GOLD = Color3.fromRGB(214, 188, 132)
+local GREY = Utils.DimColor
+local RED = Color3.fromRGB(214, 144, 137)
 
 local COLORS = {
 	Color3.fromRGB(255, 170, 40), Color3.fromRGB(70, 190, 255), Color3.fromRGB(255, 110, 200),
@@ -47177,7 +47234,7 @@ local function text(parent: Instance, order: number, value: string, color: Color
 	local label = Instance.new"TextLabel"
 label.AutomaticSize = Enum.AutomaticSize.Y
 	label.BackgroundTransparency = 1
-	label.Font = Utils.FontBold
+	label.Font = if size and size >= 15 then Utils.FontBold else Utils.Font
 	label.LayoutOrder = order
 	label.Size = UDim2.fromScale(1, 0)
 	label.Text = value
@@ -47217,13 +47274,13 @@ end
 local function button(parent: Instance, value: string, position: UDim2, size: UDim2, fn: () -> ())
 	local item = Instance.new"TextButton"
 item.BorderSizePixel = 0
-	item.Font = Utils.FontBold
+	item.Font = Utils.Font
 	item.Position, item.Size = position, size
 	item.Text = value
 	item.TextColor3 = Color3.new(1, 1, 1)
-	item.TextSize = 14
+	item.TextSize = 13
 	Utils.AddCorner(item, 4)
-	Utils.BindMainColor(item)
+	item.BackgroundColor3 = Utils.ObjectLightColor
 	item.Activated:Connect(fn)
 	item.Parent = parent
 end
@@ -47396,8 +47453,8 @@ local function drawPlan(info): boolean
 	local frame, swaps = newPanel(), current.fit.swaps
 	if info.other then
 		text(frame, 1, `Hive of {info.other.Name}`, GREY, 12)
-		text(frame, 2, current.def.PlainName, GOLD, 18)
-		if type(current.def.Display) == "string" and current.def.Display ~= "" then text(frame, 3, "Boost: " .. current.def.Display, GREEN, 13) end
+		text(frame, 2, current.def.PlainName, Utils.TextColor, 15)
+		if type(current.def.Display) == "string" and current.def.Display ~= "" then text(frame, 3, "Boost: " .. current.def.Display, Utils.TextColor, 13) end
 		drawPicture(frame, 4, current, info)
 		text(frame, 5, `First swap: the two cells marked 1 ({swaps[1].beeA.type} and {swaps[1].beeB.type})`, COLORS[1], 14)
 		text(frame, 6, `Swaps for this combo: {#swaps}. Only the owner can move these bees.`, GREY, 12)
@@ -47406,8 +47463,8 @@ local function drawPlan(info): boolean
 		return true
 	end
 	text(frame, 1, `Plan for {plan.goal}: combo {index} of {#plan.steps}`, GREY, 12)
-	text(frame, 2, current.def.PlainName, GOLD, 18)
-	if type(current.def.Display) == "string" and current.def.Display ~= "" then text(frame, 3, "Boost: " .. current.def.Display, GREEN, 13) end
+	text(frame, 2, current.def.PlainName, Utils.TextColor, 15)
+	if type(current.def.Display) == "string" and current.def.Display ~= "" then text(frame, 3, "Boost: " .. current.def.Display, Utils.TextColor, 13) end
 	drawPicture(frame, 4, current, info)
 	text(frame, 5, `Do now: use a Slot-Swapper on the two cells marked 1 ({swaps[1].beeA.type} and {swaps[1].beeB.type})`, COLORS[1], 14)
 	text(frame, 6, `Swaps for this combo: {#swaps}  ·  Combos left: {left}  ·  Slot-Swappers: {info.swappers}`,
@@ -47431,7 +47488,7 @@ local function drawHelper(): boolean
 	end
 	local frame, folder = newPanel(), cellsFolder()
 	text(frame, 1, `Hive Helper: {advice.build.name}`, GREY, 12)
-	text(frame, 2, `{advice.result.score}% done`, GOLD, 18)
+	text(frame, 2, `{advice.result.score}% done`, Utils.TextColor, 15)
 	for i, item in marks do
 		local wait = not item.safe
 		local color = if wait then GOLD else RED
@@ -47501,8 +47558,8 @@ local open = Picture.Open(item.def, {item.need})
 	selected = def.Name
 	local new = not info.discovered[def.Name]
 	text(frame, 1, `Hive combo {index} of {#list}`, GREY, 12)
-	text(frame, 2, def.PlainName .. (if new then "  ·  NEW" else ""), if new then GOLD else nil, 18)
-	if type(def.Display) == "string" and def.Display ~= "" then text(frame, 3, "Boost: " .. def.Display, GREEN, 13) end
+	text(frame, 2, def.PlainName .. (if new then "  ·  NEW" else ""), if new then GOLD else nil, 15)
+	if type(def.Display) == "string" and def.Display ~= "" then text(frame, 3, "Boost: " .. def.Display, Utils.TextColor, 13) end
 	local gift = if new then Guide.Reward(def) else nil
 	if gift then text(frame, 4, "Reward: " .. gift, GOLD, 13) end
 	drawPicture(frame, 5, current, info)
@@ -47963,9 +48020,9 @@ local Picture = __DARKLUA_BUNDLE_MODULES.a0()
 local Config = __DARKLUA_BUNDLE_MODULES.h()local Runner = __DARKLUA_BUNDLE_MODULES.a4()
 local OpenJelly = __DARKLUA_BUNDLE_MODULES.a5()
 
-local GREEN = Color3.fromRGB(110, 255, 140)
-local GOLD = Color3.fromRGB(255, 214, 90)
-local GREY = Color3.fromRGB(190, 190, 190)
+local GREEN = Color3.fromRGB(163, 195, 164)
+local GOLD = Color3.fromRGB(214, 188, 132)
+local GREY = Utils.DimColor
 local MAX_ALMOST = 40
 local ME = "My hive"
 local modal_instance: Frame?
@@ -47989,14 +48046,14 @@ end
 local function button(parent: Instance, text: string, order: number, fn: () -> ())
 	local item = Instance.new"TextButton"
 item.BorderSizePixel = 0
-	item.Font = Utils.FontBold
+	item.Font = Utils.Font
 	item.LayoutOrder = order
 	item.Size = UDim2.new(1, 0, 0, 22)
 	item.Text = text
 	item.TextColor3 = Color3.new(1, 1, 1)
 	item.TextSize = 12
 	Utils.AddCorner(item, 4)
-	Utils.BindMainColor(item)
+	item.BackgroundColor3 = Utils.ObjectLightColor
 	item.Activated:Connect(fn)
 	item.Parent = parent
 	return item
@@ -48005,11 +48062,11 @@ end
 local function card(parent: Instance, order: number): Frame
 	local frame = Instance.new"Frame"
 frame.AutomaticSize = Enum.AutomaticSize.Y
-	frame.BackgroundColor3 = Utils.ObjectColor
+	frame.BackgroundColor3 = Utils.CardColor
 	frame.BorderSizePixel = 0
 	frame.LayoutOrder = order
 	frame.Size = UDim2.new(1, 0, 0, 0)
-	Utils.AddCorner(frame, 4)
+	Utils.AddCorner(frame, 2)
 	Utils.AddPadding(frame, {Left = 8, Right = 8, Top = 6, Bottom = 6})
 	local layout = Utils.AddListLayout(frame, 3)
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -48028,7 +48085,7 @@ return function(library: UI__DARKLUA_TYPE_9, other: boolean?)
 		modal_instance:Destroy()
 		return
 	end
-	local modal = CreateModal(library.Screen, library.Main, "Possible Hive Combos", Vector2.new(320, 240))
+	local modal = CreateModal(library.Screen, library.Main, "Hive Combos", Vector2.new(346, 310))
 	modal_instance = modal.Instance
 	local box = modal.Box
 	box.UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -48102,23 +48159,23 @@ local items = {}
 			label(frame, if #names > 0 then "Active now: " .. table.concat(names, ", ") else "No active combos", 2, GREEN)
 		else
 			label(frame, `Active: {activeCount}  ·  Can build: {#possible}  ·  Discovered: {found}/{#info.defs}`, 1, nil, 13, true)
-			label(frame, `Slot-Swappers: {info.swappers}. One swap uses one. Rex only shows what to move.`, 2, GREY)
+			label(frame, `Slot-Swappers: {info.swappers} (one per manual swap)`, 2, GREY)
 		end
-		label(frame, if foreign then "Their items and discoveries are not visible, so only the bees count." elseif result.preset ~= "Off" then `Preset: {result.preset}. Community picks, ranked approximately; recipes and bonuses come from the game.` elseif aimed then `Goal: {result.goal}. Only combos that help it are shown.` else "Goal: Any. Choose Combo Goal in Toys > Hive to get advice for your field.",
+		label(frame, if foreign then "Their items and discoveries are not visible, so only the bees count." elseif result.preset ~= "Off" then `Preset: {result.preset}. Community picks, ranked approximately; recipes and bonuses come from the game.` elseif aimed then `Goal: {result.goal}. Only combos that help it are shown.` else "Goal: Any (Toys > Hive)",
 			3, if aimed then GOLD else GREY)
 		if better then
 			local offer = card(frame, 4)
-			label(offer, `Better hive for {result.goal}`, 1, GOLD, 14, true)
+			label(offer, `Better hive for {result.goal}`, 1, GOLD, 13, true)
 			label(offer, `Fit: {result.current} now, {better.points} after (rough estimate)`, 2, GREEN)
 			label(offer, `{better.total} swaps, you have {info.swappers}`, 3, if better.total <= info.swappers then GREEN else GOLD)
 			for i, step in better.steps do
 				local order = 10 + i * 3
 				label(offer, `{i}. {step.def.PlainName}` .. (if info.active[step.def.Name] then " (you have it)" else ` · {#step.swaps} swaps`), order)
 				picture(offer, order + 1, step.def, step.slots)
-				if type(step.def.Display) == "string" and step.def.Display ~= "" then label(offer, "Boost: " .. step.def.Display, order + 2, GREEN) end
+				if type(step.def.Display) == "string" and step.def.Display ~= "" then label(offer, "Boost: " .. step.def.Display, order + 2, Utils.TextColor) end
 			end
 			if #better.lost > 0 then
-				label(offer, "Gives up: " .. table.concat(better.lost, ", "), 1000, Color3.fromRGB(255, 120, 120))
+				label(offer, "Gives up: " .. table.concat(better.lost, ", "), 1000, Color3.fromRGB(214, 144, 137))
 			end
 			button(offer, "Show on hive", 1001, function() Overlay.Show(nil, better) end)
 		elseif aimed then
@@ -48126,13 +48183,13 @@ local items = {}
 		end
 		if #steps > 1 then
 			local plan = card(frame, 5)
-			label(plan, `Without breaking anything: {#steps} combos at once`, 1, GOLD, 14, true)
+			label(plan, `Keep active combos · Add {#steps}`, 1, GOLD, 13, true)
 			label(plan, if foreign then `{total} swaps` else `{total} swaps, you have {info.swappers}`, 2, if foreign or total <= info.swappers then GREEN else GOLD)
 			for i, step in steps do
 				local order = 10 + i * 3
 				label(plan, `{i}. {step.def.PlainName} · {#step.swaps} swaps`, order)
 				picture(plan, order + 1, step.def, step.slots)
-				if type(step.def.Display) == "string" and step.def.Display ~= "" then label(plan, "Boost: " .. step.def.Display, order + 2, GREEN) end
+				if type(step.def.Display) == "string" and step.def.Display ~= "" then label(plan, "Boost: " .. step.def.Display, order + 2, Utils.TextColor) end
 			end
 			button(plan, "Show on hive", 1001, function()
 				if foreign then
@@ -48147,17 +48204,17 @@ local function add(item, order: number, build: (Frame) -> ())
 			local def = item.def
 			local panel = card(frame, order)
 			local new = not foreign and not info.discovered[def.Name]
-			label(panel, (if result.quest[def.Name] then "QUEST  " else "") .. (if new then "NEW  " else "") .. def.PlainName, 1, if new then GOLD else nil, 14, true)
+			label(panel, (if result.quest[def.Name] then "QUEST  " else "") .. (if new then "NEW  " else "") .. def.PlainName, 1, if new then GOLD else nil, 13, true)
 			picture(panel, 2, def, item.fit and item.fit.slots, item.needs or (item.need and {item.need}))
 			label(panel, Guide.Recipe(def), 2, GREY)
-			if type(def.Display) == "string" and def.Display ~= "" then label(panel, "Boost: " .. def.Display, 3, GREEN) end
+			if type(def.Display) == "string" and def.Display ~= "" then label(panel, "Boost: " .. def.Display, 3, Utils.TextColor) end
 			local gift = if new then Guide.Reward(def) else nil
 			if gift then label(panel, "Discovery reward: " .. gift, 4, GOLD) end
 			build(panel)
 			table.insert(items, {frame = panel, text = string.lower(`{def.PlainName} {Guide.Recipe(def)} {def.Display}`)})
 		end
 
-label(frame, "Can build now", 100, GREEN, 14, true)
+label(frame, "Can build now", 100, GREEN, 13, true)
 		if #possible == 0 then label(frame, "Nothing yet. See what is one bee away below.", 101, GREY) end
 		for i, item in possible do
 			add(item, 101 + i, function(panel)
@@ -48175,7 +48232,7 @@ label(frame, "Can build now", 100, GREEN, 14, true)
 			end)
 		end
 
-label(frame, "One bee away", 1000, GOLD, 14, true)
+label(frame, "One bee away", 1000, GOLD, 13, true)
 		for i, item in almost do
 			if i > MAX_ALMOST then break end
 			add(item, 1000 + i, function(panel)
@@ -48189,7 +48246,7 @@ label(frame, "One bee away", 1000, GOLD, 14, true)
 		if #almost > MAX_ALMOST then label(frame, `and {#almost - MAX_ALMOST} more`, 2000, GREY) end
 
 if #result.far > 0 then
-			label(frame, "Two bees away, best first", 3000, GOLD, 14, true)
+			label(frame, "Two bees away, best first", 3000, GOLD, 13, true)
 			for i, item in result.far do
 				if i > 12 then break end
 				add(item, 3000 + i, function(panel)
@@ -52264,7 +52321,7 @@ UI.Dropdown("Goo Method", "quest_goo_method", {
 			"Gumdrops",
 		}, "Passive", { Tooltip = "Gumdrops spends inventory while farming a matching goo objective." }),
 
-UI.Switch("Do Xmas Quests", "quest_xmas", false, { ShowIf = { Id = IsBeesmas } }),
+UI.Switch("Do Xmas Quests", "quest_xmas", false, { Tooltip = "Follow active Beesmas quests from all NPCs, including Bee Bear, regardless of regular NPC switches. Requires Auto Complete Quests and Autofarm.", ShowIf = { Id = IsBeesmas } }),
 		UI.Switch("Prioritise Xmas Quests", "quest_xmas_prio", false, { ShowIf = { Id = IsBeesmas } }),
 		UI.Switch("Farm Pollen", "quest_pollen", true),
 		UI.Switch("Farm Goo", "quest_goo", true),
@@ -52596,6 +52653,16 @@ const Field = __DARKLUA_BUNDLE_MODULES.i()
 const IsBeesmas = __DARKLUA_BUNDLE_MODULES.d()
 .IsBeesmas
 
+const progressionItems = {
+	"Rake", "Clippers", "Magnet", "Vacuum", "Super-Scooper", "Pulsar", "Electro-Magnet", "Scissors",
+	"Honey Dipper", "Bubble Wand", "Scythe", "Golden Rake", "Spark Staff", "Porcelain Dipper", "Petal Wand", "Tide Popper", "Dark Scythe", "Gummyballer",
+	"Bubble Mask", "Fire Mask", "Honey Mask", "Diamond Mask", "Demon Mask", "Gummy Mask",
+	"Jar", "Backpack", "Canister", "Mega-Jug", "Compressor", "Elite Barrel", "Port-O-Hive", "Red Port-O-Hive", "Blue Port-O-Hive", "Porcelain Port-O-Hive", "Coconut Canister",
+	"Helmet", "Propeller Hat", "Beekeeper's Mask", "Belt Pocket", "Belt Bag", "Mondo Belt Bag", "Honeycomb Belt", "Petal Belt", "Coconut Belt", "Basic Boots", "Hiking Boots", "Beekeeper's Boots", "Coconut Clogs", "Gummy Boots",
+	"Brave Guard", "Hasty Guard", "Bomber Guard", "Looker Guard", "Blue Guard", "Red Guard", "Elite Blue Guard", "Elite Red Guard", "Bucko Guard", "Riley Guard", "Cobalt Guard", "Crimson Guard", "Parachute", "Glider",
+	"Basic Sprinkler", "Silver Soakers", "Golden Gushers", "Diamond Drenchers", "The Supreme Saturator",
+}
+
 return UI.Tab("Toys", "rbxassetid://10747361919", {
 	UI.Folder("Toys", {
 		UI.Switch("Auto Toys", "toys_enabled", false),
@@ -52754,18 +52821,28 @@ UI.Switch("Auto Sticker Printer", "printer", false),
 	}),
 
 UI.Folder("Progression", {
-		UI.Label"Documentation and hive features are not done yet",
-		UI.Label"Default route is blue.",
-
-UI.Switch("Auto Progression", "prog", false),
-		UI.TextBox("Import Route", "prog_import", nil, { Clear = true, Width = 200 }),
-		UI.Button("Export Route", "prog_export"),
-		UI.Button("Reset Route", "prog_reset"),
-		UI.Space(10),
-
-UI.Label("Next hive slot: 0?", "prog_next_slot"),
-		UI.Label("Next item: ?", "prog_next_item"),
-		UI.Label("Requirements: ?", "prog_reqs"),
+		UI.Switch("Auto Progression", "prog", false, { Tooltip = "Runs farming, selected quests and selected purchases using this profile." }),
+		UI.Switch("Run Quests", "prog_quests", true),
+		UI.Switch("Level Hive Using Hive Settings", "prog_level", false),
+		UI.Dropdown("Quest NPCs", "prog_npcs", {"Black Bear", "Brown Bear", "Mother Bear", "Science Bear", "Panda Bear", "Polar Bear", "Honey Bee", "Bucko Bee", "Riley Bee", "Spirit Bear", "Dapper Bear", "Bee Bear", "Onett"}, nil, {Multiple = true, QuestIcons = true}),
+		UI.Switch("Auto Rejoin On Network Loss", "prog_rejoin", true),
+		UI.TextBox("Restart Script File", "prog_restart_file", "", { Width = 250, Tooltip = "Executor workspace path to the release script. Required to restart it after teleport." }),
+		UI.Switch("Buy Hive Slots", "prog_slots", false),
+		UI.Slider("Target Hive Slots", "prog_slots_target", 25, 50, 35),
+		UI.Switch("Fill Empty Hive Slots With Basic Eggs", "prog_fill", false),
+		UI.Switch("Buy Basic Eggs When Needed", "prog_buy_eggs", false),
+		UI.Switch("Use Purchase Queue", "prog_queue_enabled", false, { Tooltip = "An empty queue pauses progression purchases. Turn off to use Equipment To Buy." }),
+		UI.Dropdown("Queue Item", "prog_queue_pick", progressionItems, "Rake", { Width = 250 }),
+		UI.Button("Add To Purchase Queue", "prog_queue_add"),
+		UI.Button("Remove Last From Queue", "prog_queue_pop"),
+		UI.Button("Clear Purchase Queue", "prog_queue_clear"),
+		UI.TextBox("Purchase Queue (comma separated)", "prog_queue", "", { Width = 250, Tooltip = "Items are bought in this order. Already owned items are skipped; the first unavailable item waits." }),
+		UI.Label"Queue mode ignores Equipment To Buy, even when empty.",
+		UI.Dropdown("Equipment To Buy (without queue)", "prog_items", progressionItems, nil, { Multiple = true, Width = 250 }),
+		UI.TextBox("Keep Honey", "prog_keep_honey", "0"),
+		UI.Switch("Equip After Purchase", "prog_equip", true),
+		UI.Label("Status: waiting", "prog_status"),
+		UI.Label"Use Hive settings to level bees and manage treat spending.",
 	}),
 
 UI.Folder("Dapper Bear Shop", {
@@ -52910,7 +52987,7 @@ UI.Folder("Rune Automation", {
 			Tooltip = "When a Rune has no matching active Hive Combo and its change timer ends, visits it and changes its shape. Requires Autofarm.",
 		}),
 		UI.Switch("Auto Anomalies", "runes_anomalies", false, {
-			Tooltip = "Farms active anomalies started by any player. Follows the good Sunflower beam and tries Bamboo parkour when the token unlocks. In the Rose Field it farms the brambles one by one and dodges waves and thorns. Requires Autofarm.",
+			Tooltip = "Farms active anomalies started by any player. Follows the good Sunflower beam and grows bamboo, then visits each reachable shoot before the final token. In the Rose Field it farms the brambles one by one and dodges waves and thorns. Requires Autofarm.",
 		}),
 		UI.Label("Anomalies: checking...", "runes_anomaly_status"),
 		UI.Switch("Record Anomalies", "runes_record", false, {
@@ -53127,6 +53204,12 @@ const keys = {"None", "Semicolon", "Insert", "Home", "End", "RightShift", "Right
 
 return UI.Tab("Settings", Utils.SettingsIcon, {
 	UI.Folder("Movement", {
+		UI.Switch("Tween To Field And Hive (Test)", "field_tween", false, {
+			Confirm = "ВНИМАНИЕ: ЭТОТ TWEEN НЕ БЕЗОПАСЕН И МОЖЕТ ДЕТЕКТИТЬСЯ АНТИЧИТОМ. ИСПОЛЬЗУЙ НА СВОЙ СТРАХ И РИСК. Нажми ещё раз для включения.",
+			ConfirmOn = "Enable",
+			Tooltip = "Moves directly to the farming field and back to the hive for conversion.",
+		}),
+		UI.Slider("Tween Speed (studs/sec)", "field_tween_speed", 10, 200, 40, { Step = 5, ShowIf = { Id = "field_tween" } }),
 		UI.Switch("Use Cannons", "cannon", true, {
 			Tooltip = "Prefer cannon shortcuts on field trips of 120 studs or more. Also enables portals and the slingshot.",
 		}),
@@ -56508,27 +56591,21 @@ b.BackgroundColor3 = Utils.ObjectColor
 	b.TextColor3 = Color3.fromRGB(235, 235, 240)
 	b.Text = text
 	b.Position = UDim2.fromOffset(x, 0)
-	b.Size = UDim2.fromOffset(width, 32)
-	Utils.AddCorner(b, 5)
-	if width > 0 and text ~= "★" then Utils.Edge(b) end
+	b.Size = UDim2.new(0, width, 1, 0)
+	Utils.AddCorner(b, 3)
 	b.Parent = parent
 	return b
 end
 
 return function(ui: UI__DARKLUA_TYPE_9, items: { SearchItem__DARKLUA_TYPE_6})
-	local tab = CreateTab(ui, "Favorites")
+	local tab = CreateTab(ui, "Favorites", "rbxassetid://10734966248")
 	tab.Button.LayoutOrder = -1
 if not Utils.Hive then tab.Button.TextLabel.TextSize = 11 end
-	local glyph = button(tab.Button, "★", if Utils.Hive then 10 else 2, 19)
-	glyph.BackgroundTransparency = 1
-	glyph.TextColor3 = Color3.fromRGB(255, 203, 86)
-	glyph.Size = UDim2.new(0, 19, 1, 0)
-	glyph.Activated:Connect(tab.Select)
 	local page = tab.Left
 	local box = page.Frame
 	local function row()
 		local frame = Instance.new"Frame"
-frame.Size = UDim2.new(1, -6, 0, 32)
+frame.Size = UDim2.new(1, -6, 0, 28)
 		frame.BackgroundTransparency = 1
 		frame.Parent = box
 		return frame
@@ -56540,21 +56617,25 @@ frame.Size = UDim2.new(1, -6, 0, 32)
 input.Size = UDim2.new(1, -90, 1, 0)
 	input.Position = UDim2.fromOffset(90, 0)
 	input.BackgroundColor3 = Utils.ObjectColor
-	input.PlaceholderText = "Search all settings to add ★"
+	input.PlaceholderText = "Search settings"
 	input.ClearTextOnFocus = false
 	input.Text = ""
 	input.Font = Utils.FontLight
 	input.TextSize = 13
 	input.TextColor3 = Color3.new(1, 1, 1)
-	Utils.AddCorner(input, 5)
+	input.BorderSizePixel = 0
+	Utils.AddCorner(input, 3)
 	input.Parent = header
 
-	local hint = button(row(), "", 0, 0)
-	hint.Size = UDim2.fromScale(1, 1)
+	local empty = row()
+	local hint = Instance.new"TextLabel"
+hint.Size = UDim2.fromScale(1, 1)
+	hint.Font = Utils.Font
 	hint.TextSize = 12
 	hint.TextWrapped = true
 	hint.BackgroundTransparency = 1
-	hint.TextColor3 = Color3.fromRGB(183, 187, 200)
+	hint.TextColor3 = Utils.DimColor
+	hint.Parent = empty
 	local rows: {Frame} = {}
 	local all = false
 	local limit = 30
@@ -56566,7 +56647,6 @@ input.Size = UDim2.new(1, -90, 1, 0)
 		local query = string.lower(input.Text)
 		local browse = all or query ~= ""
 		mode.Text = if browse then "Pinned" else "Browse all"
-		hint.Text = if browse then "★  Pin a setting    ·    Select its name to open it" else "★  Remove    ·    Select a name to open its settings"
 		local seen = {}
 		for _, item in items do
 			local id = item.ID
@@ -56588,16 +56668,22 @@ input.Size = UDim2.new(1, -90, 1, 0)
 			end
 			local frame = row()
 			table.insert(rows, frame)
-			local star = button(frame, if pinned[id] then "★" else "☆", 0, 32)
-			star.TextSize = 19
-			if pinned[id] then star.TextColor3 = glyph.TextColor3 end
+			local star = button(frame, if pinned[id] then "★" else "☆", 0, 28)
+			frame.BackgroundTransparency = 0
+			frame.BackgroundColor3 = Utils.CardColor
+			frame.BorderSizePixel = 0
+			Utils.AddCorner(frame, 3)
+			star.BackgroundTransparency = 1
+			star.TextSize = 16
+			star.TextColor3 = if pinned[id] then Utils.MainColor() else Utils.DimColor
 			star.Activated:Connect(function()
 				local saved = table.clone(Config.Values.favorites :: { [string]: boolean? })
 				saved[id] = if saved[id] then nil else true
 				Config.Set("favorites", saved)
 			end)
-			local open = button(frame, "  " .. item.Title .. "   ·   " .. item.Path, 37, 0)
-			open.Size = UDim2.new(1, -102, 1, 0)
+			local open = button(frame, "  " .. item.Title .. "   ·   " .. item.Path, 30, 0)
+			open.BackgroundTransparency = 1
+			open.Size = UDim2.new(1, -90, 1, 0)
 			open.TextXAlignment = Enum.TextXAlignment.Left
 			open.TextTruncate = Enum.TextTruncate.AtEnd
 			local quick = button(frame, "Open", 0, 60)
@@ -56611,11 +56697,8 @@ input.Size = UDim2.new(1, -90, 1, 0)
 				quick.Text = "Hidden"
 				open.TextColor3 = Color3.fromRGB(147, 147, 150)
 			elseif toggle then
-				quick.Text = if Config.Values[id] then "ON" else "OFF"
-				if Config.Values[id] then
-					Utils.BindMainColor(quick)
-					if Utils.Hive then quick.TextColor3 = Utils.MainColor() end
-				end
+				quick.Text = if Config.Values[id] then "On" else "Off"
+				quick.TextColor3 = if Config.Values[id] then Utils.MainColor() else Utils.DimColor
 				quick.Activated:Connect(function()
 					if item.IsAvailable() then toggle() end
 					refresh()
@@ -56624,7 +56707,8 @@ input.Size = UDim2.new(1, -90, 1, 0)
 				quick.Activated:Connect(navigate)
 			end
 		end
-		if #rows == 0 then
+		empty.Visible = #rows == 0
+		if empty.Visible then
 			hint.Text = if browse then "No matching settings" else "Browse all or search above, then press ☆ to pin a setting."
 		end
 	end
@@ -56689,9 +56773,6 @@ local Utils = __DARKLUA_BUNDLE_MODULES.aF()
 local Format = __DARKLUA_BUNDLE_MODULES.ci()
 local data = __DARKLUA_BUNDLE_MODULES.bW().Data
 local Config = __DARKLUA_BUNDLE_MODULES.h()
-local gold = Color3.fromRGB(255, 201, 88)
-local mint = Color3.fromRGB(111, 230, 190)
-local muted = Color3.fromRGB(182, 188, 203)
 local render: ((number) -> ())?
 
 local function panel(parent: Instance, height: number, transparent: boolean?)
@@ -56700,8 +56781,7 @@ f.BorderSizePixel = 0
 	f.Size = UDim2.new(1, -6, 0, height)
 	f.BackgroundColor3 = Utils.CardColor
 	f.BackgroundTransparency = if transparent then 1 else 0
-	Utils.AddCorner(f, 7)
-	if not transparent then Utils.Edge(f, Utils.EdgeColor) end
+	if not transparent then Utils.AddCorner(f, 3) end
 	f.Parent = parent
 	return f
 end
@@ -56720,33 +56800,26 @@ l.BackgroundTransparency = 1
 end
 
 local function create(ui: UI__DARKLUA_TYPE_9)
-	local tab = CreateTab(ui, "Dashboard")
-	for i, height in {5, 11, 8} do
-		local tick = Instance.new"Frame"
-tick.BorderSizePixel = 0
-		tick.BackgroundColor3 = gold
-		tick.Position = if Utils.Hive then UDim2.fromOffset(13 + (i-1)*5, 19-height) else UDim2.fromOffset(5 + (i-1)*5, 17-height)
-		tick.Size = UDim2.fromOffset(3, height)
-		tick.Parent = tab.Button
-	end
+	local tab = CreateTab(ui, "Dashboard", "rbxassetid://10709773755")
 	tab.Button.LayoutOrder = -2
 if not Utils.Hive then tab.Button.TextLabel.TextSize = 10 end
 	local box = tab.Left.Frame
 	local values: {TextLabel} = {}
-	local colors = { gold, gold, mint, Color3.fromRGB(182, 162, 255) }
-	local rows = {panel(box, 57, true), panel(box, 57, true)}
+	local summary = panel(box, 104)
 	for i, title in { "Session honey", "Honey per hour", "Tokens collected", "Mobs defeated" } do
-		local row = rows[math.ceil(i / 2)]
-		local card = panel(row, 57)
-		card.Size = UDim2.new(0.5, -3, 1, 0)
-		if i % 2 == 0 then card.Position = UDim2.new(0.5, 3, 0, 0) end
-		label(card, title, 5, 12, muted)
-		values[i] = label(card, "0", 23, 21, colors[i])
+		local top = 5 + (i - 1) * 25
+		local caption = label(summary, title, top, 13, Utils.TextColor)
+		caption.Size = UDim2.new(0.55, -10, 0, 19)
+		local value = label(summary, "0", top, 13, Color3.fromRGB(235, 235, 235))
+		value.Position = UDim2.new(0.55, 0, 0, top)
+		value.Size = UDim2.new(0.45, -10, 0, 19)
+		value.TextXAlignment = Enum.TextXAlignment.Right
+		values[i] = value
 	end
 
 	local chart = panel(box, 151)
-	label(chart, "Honey / minute", 7, 13, gold)
-	local peak = label(chart, "", 7, 12, muted)
+	label(chart, "Honey / minute", 7, 13, Utils.TextColor)
+	local peak = label(chart, "", 7, 12, Utils.DimColor)
 	peak.TextXAlignment = Enum.TextXAlignment.Right
 	local plot = panel(chart, 88, true)
 	plot.Size = UDim2.new(1, -20, 0, 88)
@@ -56765,17 +56838,16 @@ line.Size = UDim2.new(1, 0, 0, 1)
 bar.AnchorPoint = Vector2.new(0, 1)
 		bar.Position = UDim2.fromScale((i-1)/30, 1)
 		bar.BorderSizePixel = 0
-		bar.BackgroundColor3 = if i == 30 then mint else gold
-		Utils.AddCorner(bar, 2)
+		bar.BackgroundColor3 = if i == 30 then Utils.TextColor else Utils.DimColor
 		bar.Parent = plot
 		bars[i] = bar
 	end
-	label(chart, "29 min ago", 126, 11, muted)
-	local current = label(chart, "", 126, 11, mint)
+	label(chart, "29 min ago", 126, 11, Utils.DimColor)
+	local current = label(chart, "", 126, 11, Utils.TextColor)
 	current.TextXAlignment = Enum.TextXAlignment.Right
 
-	local footer = panel(box, 36)
-	local stats = label(footer, "", 9, 12, muted)
+	local footer = panel(box, 36, true)
+	local stats = label(footer, "", 9, 12, Utils.DimColor)
 	stats.Size = UDim2.new(1, -82, 0, 18)
 	local reset = Instance.new"TextButton"
 reset.Size = UDim2.fromOffset(60, 24)
@@ -56786,8 +56858,7 @@ reset.Size = UDim2.fromOffset(60, 24)
 	reset.TextSize = 12
 	reset.Text = "Reset"
 	reset.BackgroundColor3 = Utils.ObjectLightColor
-	Utils.AddCorner(reset, 5)
-	Utils.Edge(reset)
+	Utils.AddCorner(reset, 3)
 	reset.Parent = footer
 	local CreateConfirm = __DARKLUA_BUNDLE_MODULES.be()
 	local confirm = CreateConfirm("Reset stats", "Press again to reset session totals and chart.", nil)
@@ -60255,6 +60326,16 @@ if not settings.auto_rejoin then return end
 					if not State.Active or not settings.auto_rejoin or teleporting then return end
 					local current = gui:GetErrorMessage()
 					if current == "" or not disconnected(current) then return end
+					if settings.prog and settings.prog_rejoin and settings.prog_restart_file ~= "" then
+						local path = settings.prog_restart_file
+						local queue = queue_on_teleport or (syn and syn.queue_on_teleport)
+						if type(queue) ~= "function" or not isfile(path) then
+							if State.Console then State.Console.Warn"Progression restart unavailable: check script file and executor teleport support."end
+							return
+						end
+						local queued = pcall(queue, "local p=" .. string.format("%q", path) .. "; if isfile(p) then loadstring(readfile(p))() end")
+						if not queued then return end
+					end
 					pcall(function() Services.TeleportService:Teleport(game.PlaceId,player) end)
 				end
 			end)
@@ -60276,8 +60357,6 @@ const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const EnabledTasks = Manager.EnabledTasks
 const Queue = Manager.Queue
 const Fallback = Manager.Fallback
-
-Manager.PrioritizeAfter("menus", {"sunflower_anomaly", "bamboo_parkour", "bramble_anomaly", "anomaly_field"})
 
 const IsPlayerFrozen = __DARKLUA_BUNDLE_MODULES.d()
 .IsPlayerFrozen
@@ -60377,6 +60456,8 @@ return run_fallback()
 end
 
 const function Start()
+
+Manager.PrioritizeAfter("menus", {"sunflower_anomaly", "bamboo_parkour", "bramble_anomaly", "anomaly_field"})
 	Tasks.Add("farm", function()
 		while RunService.Heartbeat:Wait() do
 			if State.Humanoid.Health == 0 then
@@ -62039,6 +62120,7 @@ end
 
 Manager.Add(NAME, function(context)
 	if not settings.runes_anomalies or context.NoInterrupt then return true end
+	if State.RuneField and State.RuneField ~= FIELD then return true end
 	local folder = Source.Anomaly(FIELD)
 	if not folder or folder:GetAttribute"Ending"== true then
 		clear()
@@ -62835,6 +62917,7 @@ end
 
 Manager.Add("sunflower_anomaly", function(context)
 	if not settings.runes_anomalies or context.NoInterrupt then return true end
+	if State.RuneField and State.RuneField ~= FIELD then return true end
 	local folder = Source.Anomaly(FIELD)
 	if not folder or folder:GetAttribute"Ending"== true then return true end
 	local zone = workspace.FlowerZones:FindFirstChild(FIELD)
@@ -62896,10 +62979,10 @@ refresh()
 return true
 end __DARKLUA_BUNDLE_MODULES.c7=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c7 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c7=v end return v.c end end do local function __modImpl()
 
-local function reachable(from: Platform__DARKLUA_TYPE_e5, to: Platform__DARKLUA_TYPE_e5, speed: number, gravity: number, springHeight: number): boolean
+local function reachable(from: Platform__DARKLUA_TYPE_e5, to: Platform__DARKLUA_TYPE_e5, speed: number, gravity: number, springHeight: number, descend: boolean?): boolean
 	if speed <= 0 or gravity <= 0 or springHeight <= 0 then return false end
 	local rise = to.y - from.y
-	if rise < -3 or rise > springHeight - 3 then return false end
+	if (not descend and rise < -3) or rise > springHeight - 3 then return false end
 	local v = math.sqrt(2 * gravity * springHeight)
 	local discriminant = v * v - 2 * gravity * rise
 	if discriminant <= 0 then return false end
@@ -62909,7 +62992,7 @@ local function reachable(from: Platform__DARKLUA_TYPE_e5, to: Platform__DARKLUA_
 	return travel <= speed * flight * 0.75
 end
 
-local function route(platforms: {Platform__DARKLUA_TYPE_e5}, start: number?, groundY: number, jumpHeight: number, speed: number, gravity: number, springHeight: number): {number}?
+local function route(platforms: {Platform__DARKLUA_TYPE_e5}, start: number?, groundY: number, jumpHeight: number, speed: number, gravity: number, springHeight: number, landed: {[number]: boolean}?): {number}?
 	local queue, visited, previous = {}, {}, {}
 	if start then
 		if not platforms[start] then return nil end
@@ -62925,22 +63008,34 @@ local function route(platforms: {Platform__DARKLUA_TYPE_e5}, start: number?, gro
 		end
 	end
 	local head = 1
-	while head <= #queue do
+	local best, goal
+while head <= #queue do
 		local i = queue[head]
 		head += 1
-		if platforms[i].goal then
-			local path = {}
-			while i do table.insert(path, 1, i) i = previous[i] end
-			return path
+		local node = platforms[i]
+		if node.goal then
+			goal = goal or i
+			if not landed then break end
+			if i ~= start then continue end
+		elseif landed and not landed[node.id] and (not best or node.y < platforms[best].y - 1) then
+
+best = i
 		end
 		for j, target in platforms do
-			if not visited[j] and reachable(platforms[i], target, speed, gravity, springHeight) then
+			if not visited[j] and reachable(platforms[i], target, speed, gravity, springHeight, landed ~= nil) then
 				visited[j], previous[j] = true, i
 				table.insert(queue, j)
 			end
 		end
 	end
-	return nil
+	local index = best or goal
+	if not index then return nil end
+	local path = {}
+	while index do
+		table.insert(path, 1, index)
+		index = previous[index]
+	end
+	return path
 end
 
 return { Reachable = reachable, Route = route }
@@ -62955,6 +63050,7 @@ local Movement = __DARKLUA_BUNDLE_MODULES.aD()
 local Pathfind = __DARKLUA_BUNDLE_MODULES.aB().Pathfind
 local Walk = __DARKLUA_BUNDLE_MODULES.D()
 local Source = __DARKLUA_BUNDLE_MODULES.cN()
+local Steer = __DARKLUA_BUNDLE_MODULES.cR()
 local Plan = __DARKLUA_BUNDLE_MODULES.c8()
 
 local PreRender = Services.RunService.PreRender
@@ -62993,6 +63089,7 @@ if type(id) ~= "number" or not model:GetAttribute"Solid"or not part or not part:
 	end)
 	return result
 end
+
 
 local function standing(nodes, root: BasePart): number?
 	local pos = root.Position
@@ -63051,6 +63148,7 @@ humanoid.Jump = false
 	return false
 end
 
+
 local function leap(folder, context, target, fromGround: boolean): boolean
 	local root, humanoid, character = State.Root, State.Humanoid, State.Character
 	local started, launched, airborne = os.clock(), false, false
@@ -63106,15 +63204,64 @@ local distance = direction.Magnitude
 	return false
 end
 
+local session: Instance?
+local landed: {[number]: boolean} = {}
+local lastMeter, lastGain ,growing= -1, 0
+local skipped: {[number]: number} = {}
+
+local function grow(folder, context)
+	local root = State.Root
+	if State.FieldName ~= FIELD then Field.Set(FIELD) end
+	context.ForceConvert = 97
+	if Field.Find(root.Position) ~= FIELD then return "farm" end
+	local now = os.clock()
+	local score ,target,id,meter,need= math.huge
+	for _, shoot in folder:GetChildren() do
+		local key, amount, limit = shoot:GetAttribute"ShootID", shoot:GetAttribute"Meter", shoot:GetAttribute"Need"
+local top = shoot:FindFirstChild"Top"or shoot:FindFirstChild"Platform"
+if type(key) ~= "number" or type(limit) ~= "number" or limit <= 0 or shoot:GetAttribute"Locked"
+or not top or not top:IsA"BasePart"or (skipped[key] or 0) > now then continue end
+		amount = if type(amount) == "number" then amount else 0
+		if amount >= limit then continue end
+		local column = shoot:GetAttribute"Column"
+local rank = if key == growing then -1 else (column or 0) * 1000 + (root.Position - top.Position).Magnitude
+		if rank < score then target, id, meter, need, score = top.Position, key, amount, limit, rank end
+	end
+	if not target then return "farm" end
+	if growing ~= id or meter ~= lastMeter then
+		growing, lastMeter, lastGain = id, meter, now
+	elseif now - lastGain > 10 then
+		skipped[id] = now + 6
+		growing = nil
+		return "farm"
+	end
+	assert(State.Console).Status(true, string.format("Bamboo · growing #%d · %d/%d", id, meter, need))
+
+PreRender:Wait()
+	if not active(folder, context) then return false end
+	local offset = Vector3.new(target.X - root.Position.X, 0, target.Z - root.Position.Z)
+	Steer(if offset.Magnitude > 0.8 then offset.Unit else Vector3.zero)
+	return false
+end
+
 Manager.Add("bamboo_parkour", function(context)
-	if not settings.runes_anomalies or os.clock() < retryAt or context.NoInterrupt then return true end
+	if not settings.runes_anomalies or not settings.autofarm or context.NoInterrupt then return true end
+	if State.RuneField and State.RuneField ~= FIELD then return true end
 	local folder = Source.Anomaly(FIELD)
-	local prize = token()
-	if not folder or not prize then failures = 0 return true end
+	if folder ~= session then
+		session, growing, retryAt, failures = folder, nil, 0, 0
+		table.clear(landed)
+		table.clear(skipped)
+	end
+	if not folder or folder:GetAttribute"Ending"or os.clock() < retryAt or not active(folder, context) then return true end
 	local done, total = folder:GetAttribute"ColumnsDone", folder:GetAttribute"Columns"
-if type(done) ~= "number" or type(total) ~= "number" or total <= 0 or done < total then return true end
+if type(done) ~= "number" or type(total) ~= "number" or total <= 0 then return true end
 	local zone = workspace.FlowerZones:FindFirstChild(FIELD)
 	if not zone or not zone:IsA"BasePart"then return true end
+	if done < total then return grow(folder, context) end
+	if growing then growing = nil State.Steer = nil end
+	local prize = token()
+	if not prize then return true end
 	assert(State.Console).Status(true, "Bamboo anomaly · parkour")
 	local root, humanoid = State.Root, State.Humanoid
 	local nodes = platforms(folder, root.Position)
@@ -63141,7 +63288,8 @@ if not settle(folder, context, nodes[current]) then
 
 if settled ~= (current ~= nil) then return false end
 	local groundY = root.Position.Y - (if humanoid.RigType == Enum.HumanoidRigType.R6 then 3 else humanoid.HipHeight + root.Size.Y / 2)
-	local path = Plan.Route(nodes, current, groundY, jumpHeight(humanoid), humanoid.WalkSpeed, workspace.Gravity, SPRING_HEIGHT)
+	if current then landed[nodes[current].id] = true end
+	local path = Plan.Route(nodes, current, groundY, jumpHeight(humanoid), humanoid.WalkSpeed, workspace.Gravity, SPRING_HEIGHT, landed)
 	if not path then
 		retryAt = os.clock() + 10
 		if State.Console then State.Console.Warn"Bamboo parkour: no reachable route with current jump and speed."end
@@ -63158,7 +63306,12 @@ if settled ~= (current ~= nil) then return false end
 	if not current and not moveToStart(folder, context, target) then
 		failures += 1
 	else
-		if leap(folder, context, target, current == nil) then failures = 0 else failures += 1 end
+		if leap(folder, context, target, current == nil) then
+			if target.id then landed[target.id] = true end
+			failures = 0
+		else
+			failures += 1
+		end
 	end
 	if failures >= 3 then
 		failures = 0
@@ -63243,18 +63396,27 @@ retry[rune.id] = { at = os.clock() + (if count >= 3 then 1800 else 90), count = 
 	assert(State.Console).Warn(`Rune in {rune.field}: {reason}`)
 end
 
+local function activate(rune, model)
+	run = { field = rune.field, name = rune.anomaly, started = os.clock() }
+	State.RuneField = rune.field
+	Remotes.Button("Runes", false, Services.LocalPlayer, model)
+end
+
 Manager.Add("runes", function(context)
+	if not settings.autofarm then return true end
 	local now = os.clock()
 	if run then
 		local current = run
 		local folder = Source.Anomaly(current.field)
 		if folder then current.seen = now end
 		local over = if current.seen then now - current.seen > 4 else now - current.started > 25
-		if over or now - current.started > LONGEST or not settings.runes_auto or not settings.runes_anomalies then
+		if over or (not folder and now - current.started > LONGEST) or not settings.runes_auto then
 			assert(State.Console).Log(if current.seen then `{current.name} is over` else `{current.name} did not appear`)
 			run = nil
+			State.RuneField = nil
 			return true
 		end
+		if not settings.runes_anomalies then return true end
 		if State.FieldName ~= current.field then Field.Set(current.field) end
 		context.ForceConvert = 97
 		assert(State.Console).Status(true, `Anomaly · {current.name}`)
@@ -63310,8 +63472,10 @@ for _, current in Source.List() do if current.id == rune.id then fresh = current
 		return false
 	end
 	local previousShape = fresh.shape
-	Remotes.Button("Runes", false, Services.LocalPlayer, rune.model)
-	if action == "change" then
+	if action == "activate" then
+		activate(rune, rune.model)
+	else
+		Remotes.Button("Runes", false, Services.LocalPlayer, rune.model)
 		local changed = false
 		Services.WaitWhile(function()
 			for _, other in Source.List() do
@@ -63319,11 +63483,40 @@ for _, current in Source.List() do if current.id == rune.id then fresh = current
 			end
 			return not changed and not context.Cancelled
 		end, 10)
+		if context.Cancelled or not settings.autofarm then return false end
 		if not changed then failed(rune, "shape change was not confirmed") return false end
 		retry[rune.id] = nil
 		console.Log(`Changed the Rune shape in {rune.field}`)
 		if State.Notify then State.Notify("Rune shape changed", rune.field, { Type = "success", Duration = 8 }) end
-		return false
+		wake = 0
+		if not settings.runes_auto then return false end
+
+local updated: Rune__DARKLUA_TYPE_eK?
+Services.WaitWhile(function()
+			if context.Cancelled or not settings.autofarm or not settings.runes_auto then return false end
+			for _, other in Source.List() do
+				if other.id == rune.id and other.field == rune.field and other.shape ~= previousShape
+					and other.model and not other.active then
+					updated = other
+					return false
+				end
+			end
+			return true
+		end, 5)
+		local nextRune = updated
+		if not nextRune or context.Cancelled or not settings.autofarm or not settings.runes_auto then return false end
+		local nextCombo = Runes.Match(nextRune.shape, Guide.Scan())
+		if not nextCombo or nextRune.left > 0 then
+			console.Log(if not nextCombo then "Rune: no active combo matches the new shape" else "Rune: activation cooldown still running")
+			return false
+		end
+		if not nextRune.position or Source.Anomaly(rune.field) then return false end
+		local offset = State.Root.Position - nextRune.position
+		if Vector3.new(offset.X, 0, offset.Z).Magnitude > REACH + 1 or math.abs(offset.Y) > HEIGHT then return false end
+		local prompt, tint = Remotes.Button("Runes", true, Services.LocalPlayer, nextRune.model)
+		if prompt ~= READY or tint == "Red" or context.Cancelled or not settings.autofarm or not settings.runes_auto then return false end
+		combo = nextCombo.PlainName
+		activate(nextRune, nextRune.model)
 	end
 
 local started = false
@@ -63334,6 +63527,7 @@ local started = false
 		started = started or Source.Anomaly(rune.field) ~= nil
 		return not started and not context.Cancelled
 	end, 10)
+	if not started and (context.Cancelled or not settings.autofarm) then return false end
 	if not started then
 		failed(rune, "the anomaly did not start")
 		return false
@@ -63341,8 +63535,8 @@ local started = false
 	retry[rune.id] = nil
 	console.Log(`Activated the Rune in {rune.field} with {combo}`)
 	if State.Notify then State.Notify("Rune activated", `{rune.anomaly} in {rune.field}`, { Type = "success", Duration = 8 }) end
-	if settings.runes_anomalies then run = { field = rune.field, name = rune.anomaly, started = os.clock() } end
-	return false
+
+return false
 end, nil, { "Passive" })
 
 local function noticed(child: Instance)
@@ -63357,9 +63551,12 @@ end
 local function refresh()
 	wake = 0
 	table.clear(retry)
-	if not settings.runes_auto then run = nil end
+	if not settings.runes_auto then run = nil State.RuneField = nil end
 	Manager.Cancel("runes", (settings.runes_auto or settings.runes_change) and Source.Available and Guide.Available, State.Task1, "Cancelled", true)
 end
+Config.Subscribe("autofarm", function(enabled)
+	if enabled then refresh() end
+end)
 Config.OnChange("runes_auto", refresh)
 Config.OnChange("runes_change", refresh)
 refresh()
@@ -65964,6 +66161,311 @@ Config.OnChange("stickers_travel", refresh)
 refresh()
 return true
 end __DARKLUA_BUNDLE_MODULES.dA=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dA if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dA=v end return v.c end end do local function __modImpl()
+local function parse(text: string, route: {any}): ({any}?, string?)
+	if type(text) ~= "string" then return nil, "invalid queue" end
+	if text:match"^%s*$"then return {}, nil end
+	local known, used, result = {}, {}, {}
+	for _, entry in route do known[string.lower(entry[1])] = entry end
+	for part in (text .. ","):gmatch"(.-),"do
+		local name = part:match"^%s*(.-)%s*$"
+if name == "" then return nil, "empty queue entry" end
+		local key = string.lower(name)
+		local entry = known[key]
+		if not entry then return nil, "unknown item: " .. name end
+		if used[key] then return nil, "duplicate item: " .. entry[1] end
+		used[key] = true
+		table.insert(result, entry)
+	end
+	return result, nil
+end
+
+local function nextPending(entries: {any}, check: (any) -> string): (any?, string?)
+	for _, entry in entries do
+		local state = check(entry)
+		if state ~= "owned" then return entry, state end
+	end
+	return nil, nil
+end
+
+return { Parse = parse, Next = nextPending }
+end __DARKLUA_BUNDLE_MODULES.dB=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dB if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dB=v end return v.c end end do local function __modImpl()
+local Config = __DARKLUA_BUNDLE_MODULES.h()
+local settings = Config.State
+local Manager = __DARKLUA_BUNDLE_MODULES.g()
+local State = __DARKLUA_BUNDLE_MODULES.f()
+local Services = __DARKLUA_BUNDLE_MODULES.a()
+local Remotes = __DARKLUA_BUNDLE_MODULES.d()
+local Shops = __DARKLUA_BUNDLE_MODULES.ag()
+local Move = __DARKLUA_BUNDLE_MODULES.aD().Move
+local Packages = require(Services.ReplicatedStorage.ItemPackages)
+local UseOnCell = __DARKLUA_BUNDLE_MODULES.a3()
+local Queue = __DARKLUA_BUNDLE_MODULES.dB()
+
+local route = {
+	{"Rake", "Collector", "BasicShop"}, {"Clippers", "Collector", "BasicShop"},
+	{"Magnet", "Collector", "BasicShop"}, {"Vacuum", "Collector", "BasicShop"},
+	{"Super-Scooper", "Collector", "ProShop"}, {"Pulsar", "Collector", "ProShop"},
+	{"Electro-Magnet", "Collector", "ProShop"}, {"Scissors", "Collector", "ProShop"},
+	{"Honey Dipper", "Collector", "ProShop"},
+	{"Bubble Wand", "Collector", "BlueHQ"}, {"Scythe", "Collector", "RedHQ"},
+	{"Golden Rake", "Collector", "Mountaintop"}, {"Spark Staff", "Collector", "Mountaintop"},
+	{"Porcelain Dipper", "Collector", "Mountaintop"}, {"Petal Wand", "Collector", "Petal Shop"},
+	{"Tide Popper", "Collector", "BlueHQ"}, {"Dark Scythe", "Collector", "RedHQ"}, {"Gummyballer", "Collector", "GummyBearShop"},
+	{"Bubble Mask", "Accessory", "BlueHQ"}, {"Fire Mask", "Accessory", "RedHQ"},
+	{"Honey Mask", "Accessory", "MasterRoomShop"}, {"Diamond Mask", "Accessory", "DiamondMaskShop"},
+	{"Demon Mask", "Accessory", "LavaShop"}, {"Gummy Mask", "Accessory", "GummyBearShop"},
+	{"Jar", "Accessory", "BasicShop"}, {"Backpack", "Accessory", "BasicShop"},
+	{"Canister", "Accessory", "BasicShop"}, {"Mega-Jug", "Accessory", "ProShop"},
+	{"Compressor", "Accessory", "ProShop"}, {"Elite Barrel", "Accessory", "ProShop"},
+	{"Port-O-Hive", "Accessory", "ProShop"}, {"Red Port-O-Hive", "Accessory", "RedHQ"},
+	{"Blue Port-O-Hive", "Accessory", "BlueHQ"}, {"Porcelain Port-O-Hive", "Accessory", "Mountaintop"},
+	{"Coconut Canister", "Accessory", "CoconutShop"},
+	{"Helmet", "Accessory", "BasicShop"}, {"Propeller Hat", "Accessory", "ProShop"}, {"Beekeeper's Mask", "Accessory", "Mountaintop"},
+	{"Belt Pocket", "Accessory", "BasicShop"}, {"Belt Bag", "Accessory", "ProShop"},
+	{"Mondo Belt Bag", "Accessory", "Mountaintop"}, {"Honeycomb Belt", "Accessory", "MasterRoomShop"},
+	{"Petal Belt", "Accessory", "Petal Shop"}, {"Coconut Belt", "Accessory", "CoconutShop"},
+	{"Basic Boots", "Accessory", "BasicShop"}, {"Hiking Boots", "Accessory", "ProShop"},
+	{"Beekeeper's Boots", "Accessory", "Mountaintop"}, {"Coconut Clogs", "Accessory", "CoconutShop"},
+	{"Gummy Boots", "Accessory", "GummyBearShop"},
+	{"Blue Guard", "Accessory", "BlueHQ"}, {"Red Guard", "Accessory", "RedHQ"},
+	{"Elite Blue Guard", "Accessory", "BlueHQ"}, {"Elite Red Guard", "Accessory", "RedHQ"},
+	{"Bucko Guard", "Accessory", "BlueHQ"}, {"Riley Guard", "Accessory", "RedHQ"},
+	{"Brave Guard", "Accessory", "ProShop"}, {"Hasty Guard", "Accessory", "ProShop"},
+	{"Bomber Guard", "Accessory", "ProShop"}, {"Looker Guard", "Accessory", "ProShop"},
+	{"Cobalt Guard", "Accessory", "MasterRoomShop"}, {"Crimson Guard", "Accessory", "MasterRoomShop"},
+	{"Parachute", "Parachute", "ProShop"}, {"Glider", "Parachute", "Mountaintop"},
+	{"Basic Sprinkler", "Sprinkler", "BadgeBearersGuild"}, {"Silver Soakers", "Sprinkler", "BadgeBearersGuild"},
+	{"Golden Gushers", "Sprinkler", "BadgeBearersGuild"}, {"Diamond Drenchers", "Sprinkler", "BadgeBearersGuild"},
+	{"The Supreme Saturator", "Sprinkler", "BadgeBearersGuild"},
+}
+local wake = 0
+
+local function refreshCache()
+	local module = require(Services.ReplicatedStorage.ClientStatCache)
+	pcall(Remotes.SecureCall, module.Update, Services.ReplicatedStorage.ClientStatCache, module)
+end
+
+local function status(message)
+	local update = Config.GetUpdateEvent"prog_status"
+if update then update("Status: " .. message) end
+end
+
+local function ready(item, cache, reserve)
+	local ok, result = pcall(function()
+		local function call(name, ...)
+			return Remotes.SecureCall(Packages[name], Services.ReplicatedStorage.ItemPackages, ...)
+		end
+		if item.Category ~= "HiveSlot" and item.Category ~= "Eggs" and call("PlayerHas", item, cache) then return "owned" end
+		if not call("CanPurchase", item, cache, Services.LocalPlayer) or not call("CanGive", item, cache) then return "requirements" end
+		local requirements = call("PurchaseRequirements", item, cache, Services.LocalPlayer)
+		if requirements and not Remotes.StatTools.CheckReqs(cache, requirements) then return "requirements" end
+		local cost = call("GetCost", item, cache, Services.LocalPlayer)
+		if type(cost) ~= "table" then return "cost unavailable" end
+		for _, part in if cost[1] then cost else {cost} do
+			if not call("PlayerHas", part, cache, Services.LocalPlayer) then return "resources" end
+			if part.Category == "Honey" and (cache.Honey or 0) - (part.Amount or 0) < reserve then return "honey reserve" end
+		end
+		return "ready"
+	end)
+	return if ok then result else "check failed"
+end
+
+local function emptyCell(cache)
+	local reference = Services.LocalPlayer:FindFirstChild"Honeycomb"
+local hive = reference and reference.Value
+	local cells = hive and hive:FindFirstChild"Cells"
+if not cells or not cache.Honeycomb then return nil end
+	for _, cell in cells:GetChildren() do
+		local locked = cell:FindFirstChild"CellLocked"
+local kind = cell:FindFirstChild"CellType"
+local x, y = cell.Name:match"^C(%d+),(%d+)$"
+if x and y and locked and locked.Value == false and kind and kind.Value == "Empty" then
+			local column = cache.Honeycomb["x" .. x]
+			if not column or not column["y" .. y] then return tonumber(x), tonumber(y) end
+		end
+	end
+	return nil
+end
+
+local function firstPending(entries, cache, reserve)
+	return Queue.Next(entries, function(entry)
+		local item = {Category = entry[2], Type = entry[1]}
+		return ready(item, cache, reserve)
+	end)
+end
+
+Manager.Add("progression", function(context)
+	if not settings.prog or context.NoInterrupt or os.clock() < wake then return true end
+	wake = os.clock() + 60
+	local reserve = tonumber(settings.prog_keep_honey)
+	if not reserve or reserve < 0 or reserve ~= reserve then status"enter a valid honey reserve"; return true end
+	local cache = Remotes.Cache()
+	if not cache then status"waiting for player data"; return true end
+	local queueText = settings.prog_queue or ""
+	local queueActive = settings.prog_queue_enabled == true
+	local queue, queueError = Queue.Parse(if queueActive then queueText else "", route)
+	if not queue then status("queue: " .. queueError); return true end
+	if queueActive and #queue == 0 then status"purchase queue is empty"; return true end
+	local queueNext, queueState = firstPending(queue, cache, reserve)
+	if queueNext and queueState ~= "ready" then
+		status("waiting for " .. queueNext[1] .. ": " .. queueState)
+		return true
+	end
+	local x, y
+	if not queueNext and settings.prog_fill then x, y = emptyCell(cache) end
+	if x and y then
+		if (cache.Eggs.Basic or 0) > 0 then
+			status"traveling to fill an empty hive slot"
+local spawn = Services.LocalPlayer:FindFirstChild"SpawnPos"
+if not spawn or not Move(spawn.Value.Position, "Hive") or context.Cancelled then return false end
+			cache = Remotes.Cache()
+			local nextX, nextY = emptyCell(cache)
+			if not settings.prog or not settings.prog_fill or x ~= nextX or y ~= nextY or (cache.Eggs.Basic or 0) < 1 then return false end
+			local ok, hatched = pcall(UseOnCell, x, y, "Basic", 1)
+			status(if ok and hatched then "hatched a basic egg" else "could not hatch basic egg")
+			wake = os.clock() + 30
+			return false
+		elseif settings.prog_buy_eggs then
+			local item = {Category = "Eggs", Type = "Basic", Amount = 1}
+			if ready(item, cache, reserve) == "ready" then
+				status"traveling to buy a basic egg"
+if not Move(Shops.BasicEggShop, "Basic Egg Shop") or context.Cancelled then return false end
+				cache = Remotes.Cache()
+				reserve = tonumber(settings.prog_keep_honey)
+				if not settings.prog or not settings.prog_fill or not settings.prog_buy_eggs or not reserve or reserve < 0 or reserve ~= reserve
+					or not emptyCell(cache) or (cache.Eggs.Basic or 0) > 0 or ready(item, cache, reserve) ~= "ready" then return false end
+				local ok, bought = pcall(Remotes.Event.ItemPackageEvent, "Purchase", item)
+				refreshCache()
+				status(if ok and bought then "purchased a basic egg" else "basic egg purchase failed")
+				wake = os.clock() + 60
+				return false
+			end
+		end
+	end
+	if not queueNext and settings.prog_slots and (cache.UnlockedCells or 50) < settings.prog_slots_target then
+		local item = {Category = "HiveSlot", Amount = 1}
+		if ready(item, cache, reserve) == "ready" then
+			status"traveling to buy a hive slot"
+if not Move(Shops.Mountaintop, "Hive slot") or context.Cancelled then return false end
+			cache = Remotes.Cache()
+			reserve = tonumber(settings.prog_keep_honey)
+			if not settings.prog or not settings.prog_slots or not reserve or reserve < 0 or reserve ~= reserve
+				or (cache.UnlockedCells or 50) >= settings.prog_slots_target or ready(item, cache, reserve) ~= "ready" then return false end
+			local ok, bought = pcall(Remotes.Event.ItemPackageEvent, "Purchase", item)
+			refreshCache()
+			status(if ok and bought then "purchased a hive slot" else "hive slot purchase failed")
+			wake = os.clock() + 120
+			return false
+		end
+	end
+	local selected, pending = 0, 0
+	for _, entry in if queueActive then queue else route do
+		local name, category, shop = table.unpack(entry)
+		if not queueActive and (not settings.prog_items or not settings.prog_items[name]) then continue end
+		selected += 1
+		local item = {Category = category, Type = name}
+		local state = ready(item, cache, reserve)
+		if state == "owned" then continue end
+		pending += 1
+		if state ~= "ready" then
+			status(name .. ": " .. state)
+			if queueActive then return true end
+			continue
+		end
+		status("traveling to " .. name)
+		if not Move(Shops[shop], name) or context.Cancelled then return false end
+		cache = Remotes.Cache()
+		reserve = tonumber(settings.prog_keep_honey)
+		if not settings.prog or settings.prog_queue ~= queueText or (settings.prog_queue_enabled == true) ~= queueActive or not reserve or reserve < 0 or reserve ~= reserve
+			or ready(item, cache, reserve) ~= "ready" then return false end
+		if queueActive then
+			local first = firstPending(queue, cache, reserve)
+			if not first or first[1] ~= name then return false end
+		elseif not settings.prog_items or not settings.prog_items[name] then return false end
+		local ok, bought = pcall(Remotes.Event.ItemPackageEvent, "Purchase", item)
+		refreshCache()
+		if ok and bought then
+			status("purchased " .. name)
+			assert(State.Console).Log("Progression purchased:", name)
+			if settings.prog_equip and not context.Cancelled then
+				pcall(Remotes.Event.ItemPackageEvent, "Equip", item)
+			end
+		else
+			status("purchase failed: " .. name)
+		end
+		wake = os.clock() + 120
+		return false
+	end
+	if selected == 0 then status"select equipment"elseif pending == 0 then status(if queueActive then "purchase queue complete" else "selected equipment owned") end
+	return true
+end, nil, {"Passive"})
+
+local function applyMode()
+	wake = 0
+	if not settings.prog then return end
+	Config.Set("autofarm", true)
+	Config.Set("auto_rejoin", settings.prog_rejoin)
+	Config.Set("hive_lvl_up", settings.prog_level)
+	Config.Set("quest_enabled", settings.prog_quests)
+	Config.Set("auto_claim", settings.prog_quests)
+	if settings.prog_quests then
+		Config.Set("quest_claim", table.clone(settings.prog_npcs))
+	end
+	local npcKeys = {
+		["Black Bear"] = {"quest_blackbear", "quest_blackbear2"}, ["Brown Bear"] = {"quest_brownbear"},
+		["Mother Bear"] = {"quest_motherbear"}, ["Science Bear"] = {"quest_sciencebear"},
+		["Panda Bear"] = {"quest_pandabear"}, ["Polar Bear"] = {"quest_polarbear"},
+		["Honey Bee"] = {"quest_honeybee"}, ["Bucko Bee"] = {"quest_buckobee"},
+		["Riley Bee"] = {"quest_rileybee"}, ["Spirit Bear"] = {"quest_spiritbear"},
+		["Dapper Bear"] = {"quest_dapperbear"}, ["Bee Bear"] = {"quest_beebear"}, Onett={"quest_onett"},
+	}
+	for npc, keys in npcKeys do
+		for _, key in keys do Config.Set(key, settings.prog_quests and settings.prog_npcs[npc] == true) end
+	end
+end
+Config.Subscribe("prog", function(enabled)
+	if enabled then
+		applyMode()
+	else
+		Config.Set("autofarm", false)
+		Config.Set("quest_enabled", false)
+		Config.Set("auto_claim", false)
+		Config.Set("hive_lvl_up", false)
+	end
+end)
+for _, key in {"prog_quests", "prog_npcs", "prog_rejoin", "prog_level"} do
+	Config.Subscribe(key, applyMode)
+end
+for _, key in {"prog_items", "prog_queue", "prog_queue_enabled", "prog_keep_honey", "prog_equip", "prog_slots", "prog_slots_target", "prog_fill", "prog_buy_eggs"} do
+	Config.Subscribe(key, function() wake = 0 end)
+end
+Config.OnChange("prog_queue_add", function()
+	local queue, err = Queue.Parse(settings.prog_queue or "", route)
+	if not queue then status("queue: " .. err); return end
+	local name = settings.prog_queue_pick
+	local picked = type(name) == "string" and Queue.Parse(name, route)
+	if not picked or #picked ~= 1 then status"select a valid queue item"; return end
+	name = picked[1][1]
+	for _, entry in queue do if entry[1] == name then status("already in queue: " .. name); return end end
+	local names = {}
+	for _, entry in queue do table.insert(names, entry[1]) end
+	table.insert(names, name)
+	Config.Set("prog_queue_enabled", true)
+	Config.Set("prog_queue", table.concat(names, ", "))
+	status("added to queue: " .. name)
+end)
+Config.OnChange("prog_queue_pop", function()
+	local queue, err = Queue.Parse(settings.prog_queue or "", route)
+	if not queue then status("queue: " .. err); return end
+	if #queue > 0 then table.remove(queue) end
+	local names = {}
+	for _, entry in queue do table.insert(names, entry[1]) end
+	Config.Set("prog_queue", table.concat(names, ", "))
+end)
+Config.OnChange("prog_queue_clear", function() Config.Set("prog_queue", "") end)
+applyMode()
+return true
+end __DARKLUA_BUNDLE_MODULES.dC=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dC if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dC=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
@@ -65982,8 +66484,9 @@ end
 
 Manager.Add("anomaly_field", function(context)
 	if not settings.runes_anomalies or context.NoInterrupt then return true end
-	local target
-if settings.quest_enabled then
+	local target = State.RuneField
+	if target and not active(target) then return true end
+	if not target and settings.quest_enabled then
 		for field in Quests.State.Anomalies do
 			if active(field) then target = field break end
 		end
@@ -66005,6 +66508,7 @@ local happenings = workspace:FindFirstChild"Happenings"
 if happenings then
 	Listeners.Add("anomaly_field_spawn", happenings.ChildAdded:Connect(function(child)
 		if not settings.runes_anomalies then return end
+		if State.RuneField and child.Name ~= Source.Folders[State.RuneField] then return end
 		for _, name in Source.Folders do
 			if child.Name == name then Manager.CancelTask1"anomaly_field"break end
 		end
@@ -66017,7 +66521,7 @@ end
 Config.Subscribe("runes_anomalies", refresh)
 refresh()
 return true
-end __DARKLUA_BUNDLE_MODULES.dB=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dB if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dB=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dD=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dD if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dD=v end return v.c end end do local function __modImpl()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local settings = Config.State
 local Field = __DARKLUA_BUNDLE_MODULES.i()
@@ -66197,7 +66701,7 @@ end
 return {Select = selectRoute}
 
 
-end __DARKLUA_BUNDLE_MODULES.dC=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dC if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dC=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dE=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dE if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dE=v end return v.c end end do local function __modImpl()
 
 local settings = __DARKLUA_BUNDLE_MODULES.h().State
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
@@ -66240,7 +66744,7 @@ local function sidestep(pos: Vector3, body: Vector3, velocity: Vector3, center: 
 end
 
 return {Zone = ZONE, Phase = phase, Sidestep = sidestep}
-end __DARKLUA_BUNDLE_MODULES.dD=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dD if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dD=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dF=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dF if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dF=v end return v.c end end do local function __modImpl()
 
 local settings = __DARKLUA_BUNDLE_MODULES.h().State
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
@@ -66258,14 +66762,14 @@ return function()
 		Items.QuestSprouts = wants.Sprout
 		ToggleSprouts()
 	end
-end end __DARKLUA_BUNDLE_MODULES.dE=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dE if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dE=v end return v.c end end do local function __modImpl()
+end end __DARKLUA_BUNDLE_MODULES.dG=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dG if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dG=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Field = __DARKLUA_BUNDLE_MODULES.i()
 const State = __DARKLUA_BUNDLE_MODULES.f()
-const Route = __DARKLUA_BUNDLE_MODULES.dC()
-const Snail = __DARKLUA_BUNDLE_MODULES.dD()
-const SyncWants = __DARKLUA_BUNDLE_MODULES.dE()
+const Route = __DARKLUA_BUNDLE_MODULES.dE()
+const Snail = __DARKLUA_BUNDLE_MODULES.dF()
+const SyncWants = __DARKLUA_BUNDLE_MODULES.dG()
 
 Manager.Add("setfield", function(context)
 	const phase = Snail.Phase(os.clock(), workspace:GetServerTimeNow())
@@ -66307,7 +66811,7 @@ end)
 
 Manager.EnabledTasks.setfield = true
 return true
-end __DARKLUA_BUNDLE_MODULES.dF=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dF if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dF=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dH=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dH if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dH=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 local _=__DARKLUA_BUNDLE_MODULES.h()
 .State
 
@@ -66406,7 +66910,87 @@ return {
 	Equip = Equip,
 
 }
-end __DARKLUA_BUNDLE_MODULES.dG=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dG if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dG=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dI=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dI if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dI=v end return v.c end end do local function __modImpl()
+local State = __DARKLUA_BUNDLE_MODULES.f()
+local settings = __DARKLUA_BUNDLE_MODULES.h().State
+local Services = __DARKLUA_BUNDLE_MODULES.a()
+
+local activeCleanup
+
+return function(target: Vector3, field: string?, context): boolean
+	if activeCleanup then activeCleanup(false) end
+	local character, humanoid, root = State.Character, State.Humanoid, State.Root
+	local taskAtStart, fallbackAtStart = State.Task1, State.Task2
+	local speed = math.clamp(tonumber(settings.field_tween_speed) or 40, 10, 200)
+	local destination = target
+	local zone = State.Field
+	if field and zone and zone:IsA"BasePart"then
+		destination = Vector3.new(target.X, zone.Position.Y + zone.Size.Y / 2 + humanoid.HipHeight + root.Size.Y / 2 + 0.5, target.Z)
+	end
+	local duration = math.max(0.1, (destination - root.Position).Magnitude / speed)
+	local proxy = Instance.new"CFrameValue"
+proxy.Value = root.CFrame
+	local goal = CFrame.new(destination) * (root.CFrame - root.Position)
+	local tween = Services.TweenService:Create(proxy, TweenInfo.new(duration, Enum.EasingStyle.Linear), {Value = goal})
+	local collisions = {}
+	local previousPlatformStand = humanoid.PlatformStand
+	local heartbeat, added
+	local finished, success = false, false
+	local deadline = os.clock() + duration + 5
+
+local function remember(part)
+		if part:IsA"BasePart"and collisions[part] == nil then
+			collisions[part] = part.CanCollide
+			part.CanCollide = false
+		end
+	end
+	local function cleanup(ok)
+		if finished then return end
+		finished, success = true, ok == true
+		if heartbeat then heartbeat:Disconnect() end
+		if added then added:Disconnect() end
+		pcall(function() tween:Cancel() end)
+		for part, original in collisions do
+			pcall(function() if part.Parent then part.CanCollide = original end end)
+		end
+		pcall(function() if humanoid.Parent then humanoid.PlatformStand = previousPlatformStand end end)
+		pcall(function() proxy:Destroy() end)
+		if activeCleanup == cleanup then activeCleanup = nil end
+	end
+	activeCleanup = cleanup
+
+local ok, err = pcall(function()
+		for _, part in character:GetDescendants() do remember(part) end
+		added = character.DescendantAdded:Connect(remember)
+		humanoid:Move(Vector3.zero, false)
+		humanoid.PlatformStand = true
+		State.Steer = nil
+		tween:Play()
+		heartbeat = Services.RunService.Heartbeat:Connect(function()
+			local tickOk = pcall(function()
+				if not State.Active or not settings.autofarm or not settings.field_tween or context.Cancelled or context.Cancelled2
+					or State.Character ~= character or State.Root ~= root or State.Task1 ~= taskAtStart or State.Task2 ~= fallbackAtStart
+					or (field and State.FieldName ~= field) or humanoid.Health <= 0 or not root.Parent or os.clock() > deadline then
+					cleanup(false)
+					return
+				end
+				for part in collisions do if part.Parent then part.CanCollide = false end end
+				root.AssemblyLinearVelocity = Vector3.zero
+				root.AssemblyAngularVelocity = Vector3.zero
+				root.CFrame = proxy.Value
+				if tween.PlaybackState == Enum.PlaybackState.Completed then cleanup(true) end
+			end)
+			if not tickOk then cleanup(false) end
+		end)
+	end)
+	if not ok then
+		cleanup(false)
+		if State.Console then State.Console.Warn("Field tween failed:", err) end
+	end
+	while not finished do Services.RunService.Heartbeat:Wait() end
+	return success
+end
+end __DARKLUA_BUNDLE_MODULES.dJ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dJ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dJ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
@@ -66418,8 +67002,9 @@ const Shops = __DARKLUA_BUNDLE_MODULES.ag()
 const Materials = __DARKLUA_BUNDLE_MODULES.bl()
 .Run
 const FindField = __DARKLUA_BUNDLE_MODULES.i().Find
-const Equip = __DARKLUA_BUNDLE_MODULES.dG().Equip
-const Move = __DARKLUA_BUNDLE_MODULES.aD().Move
+const Equip = __DARKLUA_BUNDLE_MODULES.dI().Equip
+const Movement = __DARKLUA_BUNDLE_MODULES.aD()const Move = Movement.Move
+const FieldTween = __DARKLUA_BUNDLE_MODULES.dJ()
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Context = State.Context
@@ -66460,7 +67045,8 @@ const function whirligig(times: CacheNumberMap__DARKLUA_TYPE_bl): boolean
 
 const now = workspace:GetServerTimeNow()
 	const last = times.Whirligig
-	if (not last or now - last > 180) and (spawn_pos - root.Position).Magnitude > 9 then
+
+if (not last or now - last > 180) and (spawn_pos - root.Position).Magnitude > 9 then
 		Remotes.Event.PlayerActivesCommand{
 			Name = "Whirligig",
 		}
@@ -66567,6 +67153,12 @@ const function should_convert(instant: boolean?, converting: boolean?): ("honey"
 	end
 
 const bag_percentage = get_bag_percentage()
+
+const taskName = State.Task1 and State.Task1.Name
+	if instant and Context.ForceConvert and (taskName == "anomaly_field" or taskName == "runes"
+		or taskName == "bamboo_parkour" or taskName == "bramble_anomaly") and bag_percentage < Context.ForceConvert then
+		return nil
+	end
 	const cache = if instant then Cache() else nil
 	const times = if cache then cache.PlayerActiveTimes else nil
 	const now = workspace:GetServerTimeNow()
@@ -66680,7 +67272,18 @@ const console = assert(State.Console)
 	console.Status(true, "Converting", if rbc then "honey for rbc" else item)
 
 while should_convert(nil, true) and RunService.Heartbeat:Wait() do
-		if not Move(Player.SpawnPos.Value.Position, "Hive") then
+		const destination = Player.SpawnPos.Value.Position
+		local arrived: boolean
+		if StateConfig.field_tween then
+			arrived = Movement.GummyLeave()
+			if arrived and (State.Root.Position - destination).Magnitude > 9 then
+				arrived = FieldTween(destination, nil, context)
+					and (State.Root.Position - destination).Magnitude <= 9
+			end
+		else
+			arrived = Move(destination, "Hive")
+		end
+		if not arrived then
 			return false
 		end
 
@@ -66729,9 +67332,9 @@ end, true, { "ComboField", "IgnoreField", "IgnoreConvert" })
 
 Manager.EnabledTasks.convert = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.dH=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dH if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dH=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dK=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dK if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dK=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
-const Equip = __DARKLUA_BUNDLE_MODULES.dG().Equip
+const Equip = __DARKLUA_BUNDLE_MODULES.dI().Equip
 
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Config = __DARKLUA_BUNDLE_MODULES.h()
@@ -66783,13 +67386,15 @@ refresh()
 Config.OnChange("convert_honey_mask", refresh)
 Config.Subscribe("quest_enabled", refresh)
 return nil
-end __DARKLUA_BUNDLE_MODULES.dI=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dI if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dI=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dL=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dL if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dL=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Movement = __DARKLUA_BUNDLE_MODULES.aD()
 const Pathfind = __DARKLUA_BUNDLE_MODULES.aB().Pathfind
 const Field = __DARKLUA_BUNDLE_MODULES.i()
+const Settings = __DARKLUA_BUNDLE_MODULES.h().State
+const FieldTween = __DARKLUA_BUNDLE_MODULES.dJ()
 
 Manager.Add("movetofield", function(context)
 	const root = State.Root
@@ -66814,7 +67419,8 @@ if field == "Coconut Field" then
 		pos += Vector3.new(0, 0, -10)
 	end
 
-if not Pathfind(pos, field, nil, true) then
+local moved = if Settings.field_tween then FieldTween(pos, field, context) else Pathfind(pos, field, nil, true)
+	if not moved then
 		return false
 	end
 
@@ -66823,7 +67429,7 @@ end, true, { "IgnoreField" })
 
 Manager.EnabledTasks.movetofield = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.dJ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dJ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dJ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dM=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dM if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dM=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 return function(context: Context__DARKLUA_TYPE_cc): AvoidMap__DARKLUA_TYPE_b9
 const avoid = context.Avoid or {}
@@ -66838,7 +67444,7 @@ context.IgnoreMask = true
 
 return avoid
 end
-end __DARKLUA_BUNDLE_MODULES.dK=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dK if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dK=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dN=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dN if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dN=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -66847,7 +67453,7 @@ const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 
 const Materials = __DARKLUA_BUNDLE_MODULES.bl()
 .Run
-const AvoidContext = __DARKLUA_BUNDLE_MODULES.dK()
+const AvoidContext = __DARKLUA_BUNDLE_MODULES.dN()
 
 const FAR, CLOSE = 40, 26
 
@@ -66897,7 +67503,7 @@ context.Range = nil
 	return true
 end, true, { "IgnoreField" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dL=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dL if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dL=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dO=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dO if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dO=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
@@ -66907,8 +67513,8 @@ const Player = __DARKLUA_BUNDLE_MODULES.a()
 
 const Materials = __DARKLUA_BUNDLE_MODULES.bl()
 .Run
-const AvoidContext = __DARKLUA_BUNDLE_MODULES.dK()
-const Snail = __DARKLUA_BUNDLE_MODULES.dD()
+const AvoidContext = __DARKLUA_BUNDLE_MODULES.dN()
+const Snail = __DARKLUA_BUNDLE_MODULES.dF()
 const Steer = __DARKLUA_BUNDLE_MODULES.cR()
 const Listeners = __DARKLUA_BUNDLE_MODULES.e()
 const RunService = __DARKLUA_BUNDLE_MODULES.a()
@@ -67013,11 +67619,11 @@ const t2 = State.Task2
 	end
 end))
 return nil
-end __DARKLUA_BUNDLE_MODULES.dM=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dM if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dM=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.dP=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dP if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dP=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
-const AvoidContext = __DARKLUA_BUNDLE_MODULES.dK()
+const AvoidContext = __DARKLUA_BUNDLE_MODULES.dN()
 
 Manager.Add("avoidvicious", function(context)
 	const vicious = Items.Vicious
@@ -67051,12 +67657,12 @@ if thorn and thorn:IsA"BasePart"and (thorn.Position-vicious.Root.Position).Magni
 return true
 end, true, { "IgnoreField" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dN=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dN if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dN=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dQ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dQ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dQ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
-const AvoidContext = __DARKLUA_BUNDLE_MODULES.dK()
+const AvoidContext = __DARKLUA_BUNDLE_MODULES.dN()
 const Aphids = __DARKLUA_BUNDLE_MODULES.v().Items.Aphid
 
 local current_aphid: Instance?
@@ -67094,7 +67700,7 @@ context.Origin = data.Root.Position
 return true
 end, true, { "IgnoreField" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dO=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dO if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dO=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dR=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dR if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dR=v end return v.c end end do local function __modImpl()
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local State = __DARKLUA_BUNDLE_MODULES.f()
@@ -67102,7 +67708,7 @@ local mobs = __DARKLUA_BUNDLE_MODULES.v().Items.Mob
 local player = __DARKLUA_BUNDLE_MODULES.a()
 .LocalPlayer
 local groups = __DARKLUA_BUNDLE_MODULES.dm()
-local avoidContext = __DARKLUA_BUNDLE_MODULES.dK()
+local avoidContext = __DARKLUA_BUNDLE_MODULES.dN()
 local Steer = __DARKLUA_BUNDLE_MODULES.cR()
 
 local function ordinary(name)
@@ -67154,7 +67760,7 @@ if not body or not body:IsA"BasePart"or not target or not target:IsA"ObjectValue
 end,true,{"IgnoreField","IgnoreAvoidMobs"})
 Manager.EnabledTasks.avoidmobs = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.dP=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dP if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dP=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dS=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dS if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dS=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Context = __DARKLUA_BUNDLE_MODULES.f()
 .Context
@@ -67203,7 +67809,7 @@ if dx_path * dx_path + dy_path * dy_path + dz_path * dz_path < radius_sq then
 
 return false
 end
-end __DARKLUA_BUNDLE_MODULES.dQ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dQ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dQ=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.dT=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dT if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dT=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const RunService = __DARKLUA_BUNDLE_MODULES.a()
 .RunService
@@ -67263,18 +67869,18 @@ while not context.Cancelled and not context.Cancelled2 and bucket[target] do
 
 return true
 end
-end __DARKLUA_BUNDLE_MODULES.dR=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dR if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dR=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.dU=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dU if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dU=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.ComboCoconut
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
-const Farm = __DARKLUA_BUNDLE_MODULES.dR()
+const Farm = __DARKLUA_BUNDLE_MODULES.dU()
 
 Manager.Add("combo", function(context, background: boolean?)
 	if not next(Bucket) then
@@ -67331,7 +67937,7 @@ if not nearest then
 return Farm(context, Bucket, nearest, 64, background)
 end, true, { "Loot", "NoWait" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dS=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dS if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dS=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dV=v end return v.c end end do local function __modImpl()
 
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local settings = __DARKLUA_BUNDLE_MODULES.h().State
@@ -67339,7 +67945,7 @@ local Services = __DARKLUA_BUNDLE_MODULES.a()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
 local Lobs = __DARKLUA_BUNDLE_MODULES.w()
 local Quests = __DARKLUA_BUNDLE_MODULES.x()
-local Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+local Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 local module = Services.ReplicatedStorage:FindFirstChild"LobPath"
 local Path = if module then require(module) else nil
@@ -67413,11 +68019,11 @@ target = if important then choose(context, important) else nil
 	end
 	return true
 end
-end __DARKLUA_BUNDLE_MODULES.dT=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dT if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dT=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dW=v end return v.c end end do local function __modImpl()
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local Config = __DARKLUA_BUNDLE_MODULES.h()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
-local Catch = __DARKLUA_BUNDLE_MODULES.dT()
+local Catch = __DARKLUA_BUNDLE_MODULES.dW()
 
 Manager.Add("lobs", function(context)
 	if not next(Items.Lob) then
@@ -67431,7 +68037,7 @@ Config.OnChange("lobs", function(enabled)
 	if not enabled then table.clear(Items.Lob) end
 end)
 return true
-end __DARKLUA_BUNDLE_MODULES.dU=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dU if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dU=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dX=v end return v.c end end do local function __modImpl()
 
 local function distance2(a: Vector3, b: Vector3): number
 	local x, z = a.X - b.X, a.Z - b.Z
@@ -67478,7 +68084,7 @@ if #chosen ~= count then return nil end
 end
 
 return { Plan = plan, Covered = covered }
-end __DARKLUA_BUNDLE_MODULES.dV=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dV if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dV=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dY=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
@@ -67486,7 +68092,7 @@ const StateFollow = __DARKLUA_BUNDLE_MODULES.X()
 
 const Walk = __DARKLUA_BUNDLE_MODULES.D()
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const Plan = __DARKLUA_BUNDLE_MODULES.dV()
+const Plan = __DARKLUA_BUNDLE_MODULES.dY()
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 
 const Remotes = __DARKLUA_BUNDLE_MODULES.d()
@@ -67629,7 +68235,7 @@ State.SprinklersField = field
 	return true
 end, true, { "ComboField", "Loot", "IgnoreSprinklers" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.dW=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dW if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dW=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.dZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dZ=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const Materials = __DARKLUA_BUNDLE_MODULES.bl()
 .Run
@@ -67657,7 +68263,7 @@ refresh()
 Config.OnChange("materials", refresh)
 Config.Subscribe("quest_enabled", refresh)
 return nil
-end __DARKLUA_BUNDLE_MODULES.dX=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dX if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dX=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.d_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d_=v end return v.c end end do local function __modImpl()
 return function(pos: Vector3, origin: Vector3?, range: number?)
 	if origin and range then
 		const ox = pos.X - origin.X
@@ -67671,7 +68277,7 @@ if dist > range * range then
 
 return true
 end
-end __DARKLUA_BUNDLE_MODULES.dY=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dY if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dY=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.d0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d0=v end return v.c end end do local function __modImpl()
 
 local TOUCH = 4.25
 local PASS = 2
@@ -67709,15 +68315,15 @@ if count >= 4 then return end
 end
 
 return { First = first, Reachable = reachable, Pass = PASS, Touch = TOUCH }
-end __DARKLUA_BUNDLE_MODULES.dZ=function()local v=__DARKLUA_BUNDLE_MODULES.cache.dZ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.dZ=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.d1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d1=v end return v.c end end do local function __modImpl()
 
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
-local Route = __DARKLUA_BUNDLE_MODULES.dZ()
-local Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+local Route = __DARKLUA_BUNDLE_MODULES.d1()
+local Hit = __DARKLUA_BUNDLE_MODULES.dT()
 local Skirt = __DARKLUA_BUNDLE_MODULES.aC()
-local CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
+local CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
 local PreRender = __DARKLUA_BUNDLE_MODULES.a()
 .RunService.PreRender
 
@@ -67808,7 +68414,7 @@ local id = choice.id
 	end
 	return false, last
 end
-end __DARKLUA_BUNDLE_MODULES.d_=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d_ if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d_=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.d2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d2=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -67816,15 +68422,15 @@ const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Flame
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const Walk = __DARKLUA_BUNDLE_MODULES.d_()
-const Reachable = __DARKLUA_BUNDLE_MODULES.dZ()
+const Walk = __DARKLUA_BUNDLE_MODULES.d2()
+const Reachable = __DARKLUA_BUNDLE_MODULES.d1()
 .Reachable
 
 const RANGE = 15
@@ -67980,7 +68586,7 @@ if
 return if best_pos then FarmParticle(best_pos, 5) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.d0=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d0 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d0=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.d3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d3=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -67988,7 +68594,7 @@ const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Precise
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
@@ -68077,7 +68683,7 @@ WaitWhile(function()
 return true
 end, true, { "Avoid", "Loot", "Range", "Origin" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.d1=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d1 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d1=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.d4=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d4 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d4=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
@@ -68089,9 +68695,9 @@ const Collected = Items.PreciseCollected
 const Group = Items.PreciseGroup
 const Bucket = Items.Precise
 
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
-const Reachable = __DARKLUA_BUNDLE_MODULES.dZ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
+const Reachable = __DARKLUA_BUNDLE_MODULES.d1()
 .Reachable
 const Skirt = __DARKLUA_BUNDLE_MODULES.aC()
 const Steer = __DARKLUA_BUNDLE_MODULES.cR()
@@ -68241,7 +68847,7 @@ if id and nearest_action and nearest then
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.d2=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d2 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d2=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.d5=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d5 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d5=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
@@ -68265,12 +68871,12 @@ for _, entry in Manager.Fallback do
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.d3=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d3 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d3=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.d6=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d6 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d6=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 const State = __DARKLUA_BUNDLE_MODULES.f()
-const Farm = __DARKLUA_BUNDLE_MODULES.dR()
+const Farm = __DARKLUA_BUNDLE_MODULES.dU()
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const function distance(from: Vector3, to: Vector3): number
 	const dx, dz = to.X - from.X, to.Z - from.Z
@@ -68407,12 +69013,12 @@ if not Farm(context, bucket, best_pos, range_sq, background) then
 
 return true
 end
-end __DARKLUA_BUNDLE_MODULES.d4=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d4 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d4=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.d7=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d7 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d7=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Shower
-const Route = __DARKLUA_BUNDLE_MODULES.d4()
+const Route = __DARKLUA_BUNDLE_MODULES.d7()
 
 Manager.Add("showers", function(context, background: boolean?)
 	if not next(Bucket) then
@@ -68426,7 +69032,7 @@ const field = State.FieldName
 return Route(context, Bucket, field, 1.75, 25, true, background)
 end, true, { "Loot", "NoWait" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.d5=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d5 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d5=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.d8=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d8 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d8=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const SPACING = 3
 const BOUNDARY_DIST_SQUARED = (SPACING * 2) ^ 2
@@ -68590,9 +69196,9 @@ if dx * dx + dy * dy + dz * dz < BOUNDARY_DIST_SQUARED then
 
 return waypoints, connections
 end
-end __DARKLUA_BUNDLE_MODULES.d6=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d6 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d6=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.d9=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d9 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d9=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
-const GenerateMesh = __DARKLUA_BUNDLE_MODULES.d6()
+const GenerateMesh = __DARKLUA_BUNDLE_MODULES.d9()
 
 local cached: CachedMesh__DARKLUA_TYPE_fl?
 
@@ -68658,19 +69264,19 @@ const mesh: CachedMesh__DARKLUA_TYPE_fl = {
 cached = mesh
 	return mesh
 end
-end __DARKLUA_BUNDLE_MODULES.d7=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d7 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d7=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ea=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ea if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ea=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const Walk = __DARKLUA_BUNDLE_MODULES.d_()
+const Walk = __DARKLUA_BUNDLE_MODULES.d2()
 
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Precise
 const Collected = Items.PreciseCollected
 
-const GetMesh = __DARKLUA_BUNDLE_MODULES.d7()
+const GetMesh = __DARKLUA_BUNDLE_MODULES.ea()
 const GetPath = __DARKLUA_BUNDLE_MODULES.aB().GetPath
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
@@ -68760,7 +69366,7 @@ context.Priority = Manager.Priorities.preciseavoid
 return last == nil
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.d8=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d8 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d8=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.eb=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eb if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eb=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -68776,8 +69382,8 @@ const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const RunService = Services.RunService
@@ -68921,7 +69527,7 @@ while
 return not context.Cancelled and not context.Cancelled2
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.d9=function()local v=__DARKLUA_BUNDLE_MODULES.cache.d9 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d9=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ec=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ec if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ec=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -68933,8 +69539,8 @@ const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const RunService = Services.RunService
@@ -69015,15 +69621,15 @@ while
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.ea=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ea if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ea=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.ed=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ed if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ed=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().Values
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Field
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 Manager.Add("petals", function(context)
 	const field_name = State.FieldName
@@ -69072,7 +69678,7 @@ id = pos
 return if nearest and id then FarmParticle(nearest, 5, bucket, id, true) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.eb=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eb if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eb=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ee=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ee if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ee=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -69083,8 +69689,8 @@ const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const RunService = Services.RunService
@@ -69167,14 +69773,14 @@ while
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.ec=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ec if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ec=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ef=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ef if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ef=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Coconut
 
-const Route = __DARKLUA_BUNDLE_MODULES.d4()
+const Route = __DARKLUA_BUNDLE_MODULES.d7()
 
 const Services = __DARKLUA_BUNDLE_MODULES.a()
 const CoreStats = Services.LocalPlayer.CoreStats
@@ -69209,13 +69815,13 @@ return Route(
 	)
 end, true, { "Loot", "NoWait" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.ed=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ed if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ed=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.eg=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eg if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eg=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Field
@@ -69271,13 +69877,13 @@ end, true, { "IgnorePrio" })
 
 Manager.EnabledTasks.tokenlink = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.ee=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ee if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ee=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.eh=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eh if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eh=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 const GetBuffTile = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffTile
 
@@ -69419,13 +70025,13 @@ end, true, { "IgnorePrio" })
 
 Manager.EnabledTasks.prioritytoken = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.ef=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ef if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ef=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.ei=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ei if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ei=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Cloud
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
@@ -69484,7 +70090,7 @@ id = i
 return if nearest and id then FarmParticle(nearest, 8, Bucket, id, nil, nil, true, true) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.eg=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eg if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eg=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ej=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ej if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ej=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -69496,7 +70102,7 @@ const ConfigValues = Config.Values
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const function get_bloom_prio(petals: { string }?): number?
 	if not petals or #petals == 0 then
@@ -69579,13 +70185,13 @@ if nearest then
 return true
 end, true, { "Avoid", "Loot", "Range", "Origin" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.eh=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eh if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eh=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ek=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ek if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ek=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Fuzzbomb
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
@@ -69632,7 +70238,7 @@ id = i
 return if nearest and id then FarmParticle(nearest, 2, Bucket, id, true, nil, true) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.ei=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ei if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ei=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.el=function()local v=__DARKLUA_BUNDLE_MODULES.cache.el if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.el=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -69644,8 +70250,8 @@ const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 Manager.Add("bubbles", function(context)
 	if not next(Bucket) then
@@ -69696,15 +70302,15 @@ id = i
 return if nearest and id then FarmParticle(nearest, 8.5, Bucket, id, true) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.ej=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ej if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ej=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.em=function()local v=__DARKLUA_BUNDLE_MODULES.cache.em if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.em=v end return v.c end end do local function __modImpl()const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const Bucket = __DARKLUA_BUNDLE_MODULES.v().Items.Flame
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 const GetBuffInfo = __DARKLUA_BUNDLE_MODULES.d()
 .GetBuffInfo
@@ -69792,7 +70398,7 @@ if
 return if best_pos then FarmParticle(best_pos, 5) else true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.ek=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ek if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ek=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.en=function()local v=__DARKLUA_BUNDLE_MODULES.cache.en if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.en=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -70014,7 +70620,7 @@ active_zones = find_best_overlap(collect_zones(field))
 end, true, { "Loot" })
 
 return CheckOverlap
-end __DARKLUA_BUNDLE_MODULES.el=function()local v=__DARKLUA_BUNDLE_MODULES.cache.el if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.el=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.eo=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eo if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eo=v end return v.c end end do local function __modImpl()
 
 local REACH = 4
 local SPARE = 0.3
@@ -70064,17 +70670,17 @@ value += 1 / (0.6 + time)
 end
 
 return { Choose = choose }
-end __DARKLUA_BUNDLE_MODULES.em=function()local v=__DARKLUA_BUNDLE_MODULES.cache.em if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.em=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
+end __DARKLUA_BUNDLE_MODULES.ep=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ep if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ep=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.b()
 
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
-const CheckOverlap = __DARKLUA_BUNDLE_MODULES.el()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
+const CheckOverlap = __DARKLUA_BUNDLE_MODULES.eo()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
-const Route = __DARKLUA_BUNDLE_MODULES.em()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
+const Route = __DARKLUA_BUNDLE_MODULES.ep()
 
 const Items = __DARKLUA_BUNDLE_MODULES.v().Items
 const Bucket = Items.Field
@@ -70163,7 +70769,7 @@ end, true)
 
 Manager.EnabledTasks.token = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.en=function()local v=__DARKLUA_BUNDLE_MODULES.cache.en if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.en=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.eq=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eq if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eq=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
@@ -70174,11 +70780,11 @@ const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 const RunService = __DARKLUA_BUNDLE_MODULES.a()
 .RunService
 
-const CheckOverlap = __DARKLUA_BUNDLE_MODULES.el()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
+const CheckOverlap = __DARKLUA_BUNDLE_MODULES.eo()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
 
 const GetField = __DARKLUA_BUNDLE_MODULES.F()
-const Hit = __DARKLUA_BUNDLE_MODULES.dQ()
+const Hit = __DARKLUA_BUNDLE_MODULES.dT()
 
 Manager.Add("leaves", function(context)
 	if not next(Bucket) then
@@ -70236,7 +70842,7 @@ while not context.Cancelled and not context.Cancelled2 and id and Bucket[id] do
 return true
 end, true, { "Loot" })
 return nil
-end __DARKLUA_BUNDLE_MODULES.eo=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eo if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eo=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.er=function()local v=__DARKLUA_BUNDLE_MODULES.cache.er if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.er=v end return v.c end end do local function __modImpl()
 local LENGTHS = { 14, 24, 36 }
 local WAYS = 16
 local CELL = 4
@@ -70271,7 +70877,7 @@ sum += full(px, pz) + 0.5 * (full(px - sin * CELL, pz + cos * CELL) + full(px + 
 end
 
 return { Choose = choose }
-end __DARKLUA_BUNDLE_MODULES.ep=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ep if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ep=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.es=function()local v=__DARKLUA_BUNDLE_MODULES.cache.es if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.es=v end return v.c end end do local function __modImpl()
 
 local CELL = 4
 local DEPTH = 2.4
@@ -70322,24 +70928,24 @@ if field ~= gridField or stale and os.clock() - builtAt > 15 then
 		return math.clamp(1 - (current.top - flower.Position.Y) / DEPTH, 0, 1)
 	end
 end
-end __DARKLUA_BUNDLE_MODULES.eq=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eq if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eq=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.et=function()local v=__DARKLUA_BUNDLE_MODULES.cache.et if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.et=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 
-const CheckOverlap = __DARKLUA_BUNDLE_MODULES.el()
-const CheckRange = __DARKLUA_BUNDLE_MODULES.dY()
+const CheckOverlap = __DARKLUA_BUNDLE_MODULES.eo()
+const CheckRange = __DARKLUA_BUNDLE_MODULES.d0()
 const WaitWhile = __DARKLUA_BUNDLE_MODULES.a()
 .WaitWhile
 
-const GetMesh = __DARKLUA_BUNDLE_MODULES.d7()
+const GetMesh = __DARKLUA_BUNDLE_MODULES.ea()
 const GetPath = __DARKLUA_BUNDLE_MODULES.aB().GetPath
 const FarmParticle = __DARKLUA_BUNDLE_MODULES.aD().FarmParticle
 
 const StateConfig = __DARKLUA_BUNDLE_MODULES.h().State
 const PreRender = __DARKLUA_BUNDLE_MODULES.a()
 .RunService.PreRender
-const Wander = __DARKLUA_BUNDLE_MODULES.ep()
-const FlowerGrid = __DARKLUA_BUNDLE_MODULES.eq()
+const Wander = __DARKLUA_BUNDLE_MODULES.es()
+const FlowerGrid = __DARKLUA_BUNDLE_MODULES.et()
 const ATTEMPTS = 100
 
 local heading = Vector3.zero
@@ -70497,9 +71103,9 @@ end, true, { "IgnoreFlower" })
 
 Manager.EnabledTasks.flower = true
 return nil
-end __DARKLUA_BUNDLE_MODULES.er=function()local v=__DARKLUA_BUNDLE_MODULES.cache.er if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.er=v end return v.c end end do local function __modImpl()local Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.eu=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eu if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eu=v end return v.c end end do local function __modImpl()local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
-local Catch = __DARKLUA_BUNDLE_MODULES.dT()
+local Catch = __DARKLUA_BUNDLE_MODULES.dW()
 
 Manager.Add("lobs_near", function(context)
 	if not next(Items.Lob) then
@@ -70509,12 +71115,12 @@ Manager.Add("lobs_near", function(context)
 	return Catch(context, false)
 end, true, {"Loot", "NoWait"}, assert(Manager.Priorities.prioritytoken) + 1)
 return true
-end __DARKLUA_BUNDLE_MODULES.es=function()local v=__DARKLUA_BUNDLE_MODULES.cache.es if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.es=v end return v.c end end do local function __modImpl()local Manager = __DARKLUA_BUNDLE_MODULES.g()
+end __DARKLUA_BUNDLE_MODULES.ev=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ev if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ev=v end return v.c end end do local function __modImpl()local Manager = __DARKLUA_BUNDLE_MODULES.g()
 local State = __DARKLUA_BUNDLE_MODULES.f()
 local Items = __DARKLUA_BUNDLE_MODULES.v().Items
 local Field = __DARKLUA_BUNDLE_MODULES.i()
 local Windy = __DARKLUA_BUNDLE_MODULES.cZ()
-local AvoidContext = __DARKLUA_BUNDLE_MODULES.dK()
+local AvoidContext = __DARKLUA_BUNDLE_MODULES.dN()
 
 local RADIUS = 13
 local RANGE = 32
@@ -70539,7 +71145,7 @@ Manager.Add("avoidwindy", function(context)
 	return true
 end, true, {"IgnoreField"}, assert(Manager.Priorities.avoidvicious) + 1)
 return true
-end __DARKLUA_BUNDLE_MODULES.et=function()local v=__DARKLUA_BUNDLE_MODULES.cache.et if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.et=v end return v.c end end do local function __modImpl()
+end __DARKLUA_BUNDLE_MODULES.ew=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ew if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ew=v end return v.c end end do local function __modImpl()
 const Manager = __DARKLUA_BUNDLE_MODULES.g()
 const State = __DARKLUA_BUNDLE_MODULES.f()
 const Settings = __DARKLUA_BUNDLE_MODULES.h().State
@@ -70656,7 +71262,7 @@ end, true, {"IgnoreField", "Loot"}, assert(Manager.Priorities.precisemaintain) +
 
 Manager.EnabledTasks.festive_mark = true
 return true
-end __DARKLUA_BUNDLE_MODULES.eu=function()local v=__DARKLUA_BUNDLE_MODULES.cache.eu if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.eu=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.cz()
+end __DARKLUA_BUNDLE_MODULES.ex=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ex if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ex=v end return v.c end end do local function __modImpl()__DARKLUA_BUNDLE_MODULES.cz()
 __DARKLUA_BUNDLE_MODULES.cA()
 __DARKLUA_BUNDLE_MODULES.cC()
 __DARKLUA_BUNDLE_MODULES.cG()
@@ -70691,28 +71297,26 @@ __DARKLUA_BUNDLE_MODULES.dw()
 __DARKLUA_BUNDLE_MODULES.dx()
 __DARKLUA_BUNDLE_MODULES.dy()
 __DARKLUA_BUNDLE_MODULES.dA()
-__DARKLUA_BUNDLE_MODULES.dB()
-__DARKLUA_BUNDLE_MODULES.dF()
+__DARKLUA_BUNDLE_MODULES.dC()
+__DARKLUA_BUNDLE_MODULES.dD()
 __DARKLUA_BUNDLE_MODULES.dH()
-__DARKLUA_BUNDLE_MODULES.dI()
-__DARKLUA_BUNDLE_MODULES.dJ()
+__DARKLUA_BUNDLE_MODULES.dK()
 __DARKLUA_BUNDLE_MODULES.dL()
 __DARKLUA_BUNDLE_MODULES.dM()
-__DARKLUA_BUNDLE_MODULES.dN()
 __DARKLUA_BUNDLE_MODULES.dO()
 __DARKLUA_BUNDLE_MODULES.dP()
+__DARKLUA_BUNDLE_MODULES.dQ()
+__DARKLUA_BUNDLE_MODULES.dR()
 __DARKLUA_BUNDLE_MODULES.dS()
-__DARKLUA_BUNDLE_MODULES.dU()
-__DARKLUA_BUNDLE_MODULES.dW()
+__DARKLUA_BUNDLE_MODULES.dV()
 __DARKLUA_BUNDLE_MODULES.dX()
-__DARKLUA_BUNDLE_MODULES.d0()
-__DARKLUA_BUNDLE_MODULES.d1()
-__DARKLUA_BUNDLE_MODULES.d2()
+__DARKLUA_BUNDLE_MODULES.dZ()
+__DARKLUA_BUNDLE_MODULES.d_()
 __DARKLUA_BUNDLE_MODULES.d3()
+__DARKLUA_BUNDLE_MODULES.d4()
 __DARKLUA_BUNDLE_MODULES.d5()
+__DARKLUA_BUNDLE_MODULES.d6()
 __DARKLUA_BUNDLE_MODULES.d8()
-__DARKLUA_BUNDLE_MODULES.d9()
-__DARKLUA_BUNDLE_MODULES.ea()
 __DARKLUA_BUNDLE_MODULES.eb()
 __DARKLUA_BUNDLE_MODULES.ec()
 __DARKLUA_BUNDLE_MODULES.ed()
@@ -70724,15 +71328,18 @@ __DARKLUA_BUNDLE_MODULES.ei()
 __DARKLUA_BUNDLE_MODULES.ej()
 __DARKLUA_BUNDLE_MODULES.ek()
 __DARKLUA_BUNDLE_MODULES.el()
+__DARKLUA_BUNDLE_MODULES.em()
 __DARKLUA_BUNDLE_MODULES.en()
 __DARKLUA_BUNDLE_MODULES.eo()
+__DARKLUA_BUNDLE_MODULES.eq()
 __DARKLUA_BUNDLE_MODULES.er()
-__DARKLUA_BUNDLE_MODULES.es()
-__DARKLUA_BUNDLE_MODULES.et()
 __DARKLUA_BUNDLE_MODULES.eu()
+__DARKLUA_BUNDLE_MODULES.ev()
+__DARKLUA_BUNDLE_MODULES.ew()
+__DARKLUA_BUNDLE_MODULES.ex()
 
 return true
-end __DARKLUA_BUNDLE_MODULES.ev=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ev if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ev=v end return v.c end end end
+end __DARKLUA_BUNDLE_MODULES.ey=function()local v=__DARKLUA_BUNDLE_MODULES.cache.ey if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.ey=v end return v.c end end end
 
 while not game:IsLoaded() do
 	task.wait()
@@ -70802,6 +71409,6 @@ end
 const ClaimHive = __DARKLUA_BUNDLE_MODULES.cn()
 ClaimHive()
 __DARKLUA_BUNDLE_MODULES.cy()
-__DARKLUA_BUNDLE_MODULES.ev()
+__DARKLUA_BUNDLE_MODULES.ey()
 __DARKLUA_BUNDLE_MODULES.cK()
 .Start()
