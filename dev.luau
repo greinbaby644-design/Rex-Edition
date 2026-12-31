@@ -44286,6 +44286,7 @@ const function GetExpandedSize(): Vector2
 return {
 		Bar = Bar,
 		SetCollapsed = SetCollapsed,
+		IsCollapsed = function() return collapsed end,
 
 SetSize = SetSize,
 		GetExpandedSize = GetExpandedSize,
@@ -56935,21 +56936,7 @@ mobile.Name = "RexToggle"
 	Utils.AddCorner(mobile, 12)
 	Utils.BindMainColor(mobile)
 	mobile.Parent = screen
-	local drag = Instance.new"UIDragDetector"
-drag.Parent = mobile
-	local moved = false
-	local first = Vector2.zero
-	drag.DragStart:Connect(function(pos) first = pos moved = false end)
-	drag.DragContinue:Connect(function(pos) moved = moved or (pos-first).Magnitude > 5 end)
-	drag.DragEnd:Connect(function()
-		local pos = mobile.AbsolutePosition
-		mobile.Position = UDim2.fromOffset(math.clamp(pos.X,0,math.max(0,screen.AbsoluteSize.X-48)),
-			math.clamp(pos.Y,0,math.max(0,screen.AbsoluteSize.Y-42)))
-	end)
-	mobile.Activated:Connect(function()
-		if not moved then main.Visible = not main.Visible end
-		moved = false
-	end)
+	mobile.Active = true
 
 	local function appearance()
 		local raw = Settings.window_background or ""
@@ -56974,6 +56961,70 @@ wallpaper.Image = if asset then "rbxassetid://" .. asset else ""
 		local y = math.clamp(p.Y.Offset, 4, math.max(4,size.Y-final.Y-4))
 		main.Position = UDim2.fromOffset(x, y)
 	end
+	local function toggle()
+		if not mobile.Visible then return end
+		if main.Visible and not window.IsCollapsed() then
+			main.Visible = false
+		else
+			main.Visible = true
+			window.SetCollapsed(false)
+			fit()
+		end
+	end
+
+
+local inputs = Services.UserInputService
+	local touch = Enum.UserInputType.Touch
+	local mouse = Enum.UserInputType.MouseButton1
+	local pointer: InputObject?
+local first, origin = Vector2.zero, Vector2.zero
+	local dragging = false
+	local function cancel()
+		pointer = nil
+		dragging = false
+	end
+	mobile.InputBegan:Connect(function(input)
+		if pointer or not mobile.Visible or (input.UserInputType ~= touch and input.UserInputType ~= mouse) then return end
+		pointer = input
+		first = Vector2.new(input.Position.X, input.Position.Y)
+		origin = mobile.AbsolutePosition - screen.AbsolutePosition
+		dragging = false
+	end)
+	local function move(input: InputObject)
+		local down = pointer
+		if not down then return end
+		if down.UserInputType == touch then
+			if input ~= down then return end
+		elseif input.UserInputType ~= Enum.UserInputType.MouseMovement then return end
+		local delta = Vector2.new(input.Position.X, input.Position.Y) - first
+		if not dragging and delta.Magnitude < (if down.UserInputType == touch then 12 else 5) then return end
+		dragging = true
+		local pos = origin + delta
+		local limit = screen.AbsoluteSize - mobile.AbsoluteSize
+		mobile.Position = UDim2.fromOffset(math.clamp(pos.X, 0, math.max(0, limit.X)), math.clamp(pos.Y, 0, math.max(0, limit.Y)))
+	end
+	local movement = inputs.InputChanged:Connect(move)
+	local release = inputs.InputEnded:Connect(function(input)
+		local down = pointer
+		if not down then return end
+		if down.UserInputType == touch then
+			if input ~= down then return end
+			move(input)
+		elseif input.UserInputType ~= mouse then return end
+		local tap = not dragging and input.UserInputState ~= Enum.UserInputState.Cancel
+		cancel()
+		if tap then toggle() end
+	end)
+	local focus = inputs.WindowFocusReleased:Connect(cancel)
+	mobile:GetPropertyChangedSignal"Visible":Connect(cancel)
+	mobile.Activated:Connect(function(input)
+		if input and input.KeyCode == Enum.KeyCode.ButtonA then toggle() end
+	end)
+	mobile.Destroying:Once(function()
+		movement:Disconnect()
+		release:Disconnect()
+		focus:Disconnect()
+	end)
 	local pending: thread?
 	local function save()
 		if not Settings.window_remember then return end
@@ -57024,6 +57075,7 @@ wallpaper.Image = if asset then "rbxassetid://" .. asset else ""
 	Config.OnChange("window_remember",changed)
 	Config.OnChange("window_reset",reset)
 	screen:GetPropertyChangedSignal"AbsoluteSize":Connect(function()
+		cancel()
 		fit()
 		mobile.Position = UDim2.new(0,10,0.5,-21)
 	end)
