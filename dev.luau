@@ -60457,7 +60457,7 @@ end
 
 const function Start()
 
-Manager.PrioritizeAfter("menus", {"sunflower_anomaly", "bamboo_parkour", "bramble_anomaly", "anomaly_field"})
+Manager.PrioritizeAfter("menus", {"sunflower_anomaly", "bamboo_parkour", "bramble_anomaly", "anomaly_field", "runes"})
 	Tasks.Add("farm", function()
 		while RunService.Heartbeat:Wait() do
 			if State.Humanoid.Health == 0 then
@@ -62992,7 +62992,8 @@ local function reachable(from: Platform__DARKLUA_TYPE_e5, to: Platform__DARKLUA_
 	return travel <= speed * flight * 0.75
 end
 
-local function route(platforms: {Platform__DARKLUA_TYPE_e5}, start: number?, groundY: number, jumpHeight: number, speed: number, gravity: number, springHeight: number, landed: {[number]: boolean}?): {number}?
+
+local function route(platforms: {Platform__DARKLUA_TYPE_e5}, start: number?, groundY: number, jumpHeight: number, speed: number, gravity: number, springHeight: number, landed: {[number]: boolean}?, blocked: {[number]: {[number]: number}}?, now: number?): {number}?
 	local queue, visited, previous = {}, {}, {}
 	if start then
 		if not platforms[start] then return nil end
@@ -63022,6 +63023,8 @@ while head <= #queue do
 best = i
 		end
 		for j, target in platforms do
+			local misses = blocked and blocked[node.id]
+			if misses and (misses[target.id] or 0) > (now or 0) then continue end
 			if not visited[j] and reachable(platforms[i], target, speed, gravity, springHeight, landed ~= nil) then
 				visited[j], previous[j] = true, i
 				table.insert(queue, j)
@@ -63051,6 +63054,7 @@ local Pathfind = __DARKLUA_BUNDLE_MODULES.aB().Pathfind
 local Walk = __DARKLUA_BUNDLE_MODULES.D()
 local Source = __DARKLUA_BUNDLE_MODULES.cN()
 local Steer = __DARKLUA_BUNDLE_MODULES.cR()
+local Items = __DARKLUA_BUNDLE_MODULES.v().Items
 local Plan = __DARKLUA_BUNDLE_MODULES.c8()
 
 local PreRender = Services.RunService.PreRender
@@ -63205,9 +63209,63 @@ local distance = direction.Magnitude
 end
 
 local session: Instance?
+local blocked: {[number]: {[number]: number}} = {}
 local landed: {[number]: boolean} = {}
 local lastMeter, lastGain ,growing= -1, 0
 local skipped: {[number]: number} = {}
+local pickup: {id: number, bucket: any, untilTime: number}?
+local nextPickup = 0
+
+local function flatDistance(a: Vector3, b: Vector3): number
+	return math.sqrt((a.X - b.X)^2 + (a.Z - b.Z)^2)
+end
+
+local function pickupTarget(base: Vector3, player: Vector3, now: number): Vector3?
+	local field = Items.Field[FIELD]
+	if not field then return nil end
+	local function position(bucket, id)
+		local entry = bucket[id]
+		if not entry then return nil end
+		if bucket == field.BuffToken then
+			if entry.Skip then return nil end
+			return entry.Pos
+		end
+		return entry
+	end
+	local trip = pickup
+	if trip then
+		local pos = position(trip.bucket, trip.id)
+		if pos and now < trip.untilTime and flatDistance(player, pos) > 2 and flatDistance(base, pos) <= 12 then
+			return pos
+		end
+		pickup, nextPickup = nil, now + 0.65
+		return nil
+	end
+	if now < nextPickup or flatDistance(base, player) > 2 then return nil end
+	nextPickup = now + 0.15
+	local groups = {field.TokenLink, field.PriorityTokenLoot, field.PriorityToken, field.BuffToken, field.Token}
+	if settings.honey_tokens then groups[6] = field.TreatToken end
+	for i = 1, 6 do
+		local bucket = groups[i]
+		if not bucket then continue end
+		local nearest ,best= math.huge
+		for id in bucket do
+			local pos = position(bucket, id)
+			if not pos or math.abs(pos.Y - player.Y) > 6 or flatDistance(base, pos) > 12 then continue end
+			local distance = flatDistance(player, pos)
+			local tokenInfo = Items.TokensIdMap[id]
+			local travel = distance / math.max(1, State.Humanoid.WalkSpeed)
+			if distance <= 2 or distance >= nearest or travel > 1 then continue end
+			if tokenInfo and tokenInfo.End < now + travel + 0.3 then continue end
+			best, nearest = id, distance
+		end
+		if best then
+			pickup = {id = best, bucket = bucket, untilTime = now + 1.2}
+			return position(bucket, best)
+		end
+	end
+	return nil
+end
 
 local function grow(folder, context)
 	local root = State.Root
@@ -63227,7 +63285,8 @@ or not top or not top:IsA"BasePart"or (skipped[key] or 0) > now then continue en
 local rank = if key == growing then -1 else (column or 0) * 1000 + (root.Position - top.Position).Magnitude
 		if rank < score then target, id, meter, need, score = top.Position, key, amount, limit, rank end
 	end
-	if not target then return "farm" end
+	if not target then pickup = nil return "farm" end
+	if growing ~= id then pickup, nextPickup = nil, now + 0.4 end
 	if growing ~= id or meter ~= lastMeter then
 		growing, lastMeter, lastGain = id, meter, now
 	elseif now - lastGain > 10 then
@@ -63239,6 +63298,7 @@ local rank = if key == growing then -1 else (column or 0) * 1000 + (root.Positio
 
 PreRender:Wait()
 	if not active(folder, context) then return false end
+	target = pickupTarget(target, root.Position, os.clock()) or target
 	local offset = Vector3.new(target.X - root.Position.X, 0, target.Z - root.Position.Z)
 	Steer(if offset.Magnitude > 0.8 then offset.Unit else Vector3.zero)
 	return false
@@ -63249,8 +63309,10 @@ Manager.Add("bamboo_parkour", function(context)
 	if State.RuneField and State.RuneField ~= FIELD then return true end
 	local folder = Source.Anomaly(FIELD)
 	if folder ~= session then
+		pickup, nextPickup = nil, 0
 		session, growing, retryAt, failures = folder, nil, 0, 0
 		table.clear(landed)
+		table.clear(blocked)
 		table.clear(skipped)
 	end
 	if not folder or folder:GetAttribute"Ending"or os.clock() < retryAt or not active(folder, context) then return true end
@@ -63258,8 +63320,20 @@ Manager.Add("bamboo_parkour", function(context)
 if type(done) ~= "number" or type(total) ~= "number" or total <= 0 then return true end
 	local zone = workspace.FlowerZones:FindFirstChild(FIELD)
 	if not zone or not zone:IsA"BasePart"then return true end
-	if done < total then return grow(folder, context) end
-	if growing then growing = nil State.Steer = nil end
+
+local unfinished = done < total
+	if not unfinished then
+		for _, shoot in folder:GetChildren() do
+			local need = shoot:GetAttribute"Need"
+if shoot:GetAttribute"ShootID"and not shoot:GetAttribute"Locked"and not shoot:GetAttribute"Solid"
+and type(need) == "number" and (shoot:GetAttribute"Meter"or 0) < need then
+				unfinished = true
+				break
+			end
+		end
+	end
+	if unfinished then return grow(folder, context) end
+	if growing then growing = nil pickup = nil State.Steer = nil end
 	local prize = token()
 	if not prize then return true end
 	assert(State.Console).Status(true, "Bamboo anomaly · parkour")
@@ -63267,14 +63341,14 @@ if type(done) ~= "number" or type(total) ~= "number" or total <= 0 then return t
 	local nodes = platforms(folder, root.Position)
 	local current = standing(nodes, root)
 	if not current and Field.Find(root.Position) ~= FIELD then
-		if not (Movement.GummyLeave() and Pathfind(zone.Position, FIELD, nil, true)) then retryAt = os.clock() + 10 return false end
+		if not (Movement.GummyLeave() and Pathfind(zone.Position, FIELD, nil, true)) then retryAt = os.clock() + 2 return false end
 	end
 	if not active(folder, context) then return false end
 	if current then
 
 if not settle(folder, context, nodes[current]) then
 			failures += 1
-			if failures >= 3 then failures = 0 retryAt = os.clock() + 10 end
+			if failures >= 3 then failures = 0 retryAt = os.clock() + 2 end
 			return false
 		end
 	elseif not Walk.WaitUntilLanded(State.Character, State.Humanoid) then
@@ -63289,9 +63363,14 @@ if not settle(folder, context, nodes[current]) then
 if settled ~= (current ~= nil) then return false end
 	local groundY = root.Position.Y - (if humanoid.RigType == Enum.HumanoidRigType.R6 then 3 else humanoid.HipHeight + root.Size.Y / 2)
 	if current then landed[nodes[current].id] = true end
-	local path = Plan.Route(nodes, current, groundY, jumpHeight(humanoid), humanoid.WalkSpeed, workspace.Gravity, SPRING_HEIGHT, landed)
+	local function plan(exclude)
+		return Plan.Route(nodes, current, groundY, jumpHeight(humanoid), humanoid.WalkSpeed, workspace.Gravity, SPRING_HEIGHT, landed, exclude, os.clock())
+	end
+	local path = plan(blocked)
+
+if not path or nodes[path[#path] ].goal then path = plan(nil) end
 	if not path then
-		retryAt = os.clock() + 10
+		retryAt = os.clock() + 2
 		if State.Console then State.Console.Warn"Bamboo parkour: no reachable route with current jump and speed."end
 		return false
 	end
@@ -63307,25 +63386,34 @@ if settled ~= (current ~= nil) then return false end
 		failures += 1
 	else
 		if leap(folder, context, target, current == nil) then
-			if target.id then landed[target.id] = true end
-			failures = 0
+
+failures = 0
 		else
+			if current and target.id and active(folder, context) then
+				local from = nodes[current].id
+				blocked[from] = blocked[from] or {}
+				blocked[from][target.id] = os.clock() + 12
+			end
 			failures += 1
 		end
 	end
 	if failures >= 3 then
 		failures = 0
-		retryAt = os.clock() + 10
+		retryAt = os.clock() + 2
 		if State.Console then State.Console.Warn"Bamboo parkour: missed or could not jump; retrying shortly."end
 	end
 	return false
 end, nil, {"Passive"})
 
 local function refresh()
+	pickup, growing = nil, nil
+	table.clear(blocked)
+	table.clear(skipped)
 	retryAt, failures = 0, 0
 	Manager.Cancel("bamboo_parkour", settings.runes_anomalies == true, State.Task1, "Cancelled", true)
 end
 Config.Subscribe("runes_anomalies", refresh)
+Config.Subscribe("autofarm", function(enabled) if enabled then refresh() end end)
 refresh()
 return true
 end __DARKLUA_BUNDLE_MODULES.c9=function()local v=__DARKLUA_BUNDLE_MODULES.cache.c9 if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c9=v end return v.c end end do local function __modImpl()
@@ -63352,6 +63440,7 @@ local REACH, HEIGHT = 12, 13
 local LONGEST = 330
 
 local wake = 0
+local pending: {id: number, field: string, shape: string, deadline: number}?
 local retry: { [number]: { at: number, count: number } } = {}
 local run: { field: string, name: string, started: number, seen: number? }?
 
@@ -63397,9 +63486,44 @@ retry[rune.id] = { at = os.clock() + (if count >= 3 then 1800 else 90), count = 
 end
 
 local function activate(rune, model)
+	pending = nil
 	run = { field = rune.field, name = rune.anomaly, started = os.clock() }
 	State.RuneField = rune.field
 	Remotes.Button("Runes", false, Services.LocalPlayer, model)
+end
+
+local function afterChange(context): (Rune__DARKLUA_TYPE_eK?, string?)
+	local request = pending
+	if not request then return nil, nil end
+	local result: Rune__DARKLUA_TYPE_eK?
+local name: string?
+local reason = "waiting for updated model"
+	local poll = 0
+	Services.WaitWhile(function()
+		if context.Cancelled or not settings.autofarm or not settings.runes_auto or Source.Anomaly(request.field) then return false end
+		if os.clock() < poll then return true end
+		poll = os.clock() + 0.2
+		for _, current in Source.List() do
+			if current.field ~= request.field or current.id ~= request.id or current.shape == request.shape then continue end
+			if current.left > 0 then reason = "activation cooldown" return false end
+			if not current.model or not current.position or current.active then continue end
+			local prompt, tint = Remotes.Button("Runes", true, Services.LocalPlayer, current.model)
+			if prompt == READY and tint ~= "Red" then
+				local combo = Runes.Match(current.shape, Guide.Scan())
+				result, name = current, if combo then combo.PlainName else "active hive combo"
+				return false
+			end
+			reason = tostring(prompt)
+		end
+		return true
+	end, math.max(0, request.deadline - os.clock()))
+	if context.Cancelled or not settings.autofarm then return nil, nil end
+	pending = nil
+	wake = 0
+	if not result and settings.runes_auto then
+		assert(State.Console).Log("Rune in " .. request.field .. ": " .. reason)
+	end
+	return result, name
 end
 
 Manager.Add("runes", function(context)
@@ -63423,9 +63547,17 @@ Manager.Add("runes", function(context)
 		return "farm"
 	end
 
-if not (settings.runes_auto or settings.runes_change) or now < wake or context.NoInterrupt then return true end
+if not (settings.runes_auto or settings.runes_change) or (not pending and now < wake) or context.NoInterrupt then return true end
 	wake = now + 5
-	local rune, combo, action = choose(now)
+	local rune, combo, action
+	local resuming = pending ~= nil
+	if pending then
+		rune, combo = afterChange(context)
+		if not rune then return false end
+		action = "activate"
+	else
+		rune, combo, action = choose(now)
+	end
 	if not rune then return true end
 	local zone = workspace.FlowerZones:FindFirstChild(rune.field)
 	local spot = if zone and zone:IsA"BasePart"then spotFor(rune, zone) else nil
@@ -63464,7 +63596,7 @@ for _, current in Source.List() do if current.id == rune.id then fresh = current
 	end
 	local matching = Runes.Match(fresh.shape, Guide.Scan())
 	if (action == "change" and (matching or fresh.change == nil or fresh.change > 0))
-		or (action == "activate" and (not matching or fresh.left > 0)) then return false end
+		or (action == "activate" and ((not matching and not resuming) or fresh.left > 0)) then return false end
 	local text, color = Remotes.Button("Runes", true, Services.LocalPlayer, rune.model)
 	local expected = if action == "change" then CHANGE else READY
 	if text ~= expected or color == "Red" then
@@ -63475,6 +63607,9 @@ for _, current in Source.List() do if current.id == rune.id then fresh = current
 	if action == "activate" then
 		activate(rune, rune.model)
 	else
+		if settings.runes_auto then
+			pending = {id = rune.id, field = rune.field, shape = previousShape, deadline = os.clock() + 15}
+		end
 		Remotes.Button("Runes", false, Services.LocalPlayer, rune.model)
 		local changed = false
 		Services.WaitWhile(function()
@@ -63484,38 +63619,27 @@ for _, current in Source.List() do if current.id == rune.id then fresh = current
 			return not changed and not context.Cancelled
 		end, 10)
 		if context.Cancelled or not settings.autofarm then return false end
-		if not changed then failed(rune, "shape change was not confirmed") return false end
+		if not changed then
+			if pending then
+
+wake = 0
+				return false
+			end
+			failed(rune, "shape change was not confirmed")
+			return false
+		end
 		retry[rune.id] = nil
 		console.Log(`Changed the Rune shape in {rune.field}`)
 		if State.Notify then State.Notify("Rune shape changed", rune.field, { Type = "success", Duration = 8 }) end
 		wake = 0
 		if not settings.runes_auto then return false end
 
-local updated: Rune__DARKLUA_TYPE_eK?
-Services.WaitWhile(function()
-			if context.Cancelled or not settings.autofarm or not settings.runes_auto then return false end
-			for _, other in Source.List() do
-				if other.id == rune.id and other.field == rune.field and other.shape ~= previousShape
-					and other.model and not other.active then
-					updated = other
-					return false
-				end
-			end
-			return true
-		end, 5)
-		local nextRune = updated
-		if not nextRune or context.Cancelled or not settings.autofarm or not settings.runes_auto then return false end
-		local nextCombo = Runes.Match(nextRune.shape, Guide.Scan())
-		if not nextCombo or nextRune.left > 0 then
-			console.Log(if not nextCombo then "Rune: no active combo matches the new shape" else "Rune: activation cooldown still running")
-			return false
-		end
-		if not nextRune.position or Source.Anomaly(rune.field) then return false end
+local nextRune, nextName = afterChange(context)
+		if not nextRune or not nextRune.position or context.Cancelled or not settings.autofarm or not settings.runes_auto then return false end
 		local offset = State.Root.Position - nextRune.position
 		if Vector3.new(offset.X, 0, offset.Z).Magnitude > REACH + 1 or math.abs(offset.Y) > HEIGHT then return false end
-		local prompt, tint = Remotes.Button("Runes", true, Services.LocalPlayer, nextRune.model)
-		if prompt ~= READY or tint == "Red" or context.Cancelled or not settings.autofarm or not settings.runes_auto then return false end
-		combo = nextCombo.PlainName
+		if Source.Anomaly(nextRune.field) then return false end
+		combo = nextName
 		activate(nextRune, nextRune.model)
 	end
 
@@ -63551,7 +63675,9 @@ end
 local function refresh()
 	wake = 0
 	table.clear(retry)
-	if not settings.runes_auto then run = nil State.RuneField = nil end
+	if not settings.runes_auto then
+		pending, run, State.RuneField = nil, nil, nil
+	end
 	Manager.Cancel("runes", (settings.runes_auto or settings.runes_change) and Source.Available and Guide.Available, State.Task1, "Cancelled", true)
 end
 Config.Subscribe("autofarm", function(enabled)
